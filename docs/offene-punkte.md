@@ -1,6 +1,6 @@
 # Offene Punkte
 
-**Stand: 21.10.2026. Keine offene Frage gilt als stillschweigend entschieden.**
+**Stand: 26.11.2026. Keine offene Frage gilt als stillschweigend entschieden.**
 
 ## Bereits entschieden
 
@@ -9,7 +9,13 @@
 - Drei Wege: über EVMS, direkt zum Wallbox-Provider, eigene HA-Automation.
 - Fahrzeug-ID bevorzugt, falls ein Gerät sie tatsächlich liefert; RFID als akzeptierte
   Alternative, sofern extern auswertbar ohne go-e-Zugangsbeschränkung.
-- Vorerst kein Betrieb als „unbekanntes Fahrzeug“.
+- F-01: Ein virtueller HEMS-Ladepunkt je unabhängig steuerbarem Anschluss.
+  EVMS verbindet ihn mit dem Provider-Anschluss. Reales Fahrzeug und virtueller
+  Fahrzeugplatz sind zeitbezogen 1:1 zugeordnet.
+- Ladepunkt- oder Fahrzeugwerte wählbar. Nur bekannte Fahrzeuge oder freier Modus
+  mit Gastladung. Auswertung einschließlich rückwirkender Zuordnung gemäß [Datenmodell](datenmodell.md).
+- F-10: Technische Maximalleistung je Wallbox. Eine gemeinsame Leistungsgrenze
+  für mehrere Ladepunkte liegt außerhalb des aktuellen Umfangs.
 - Langzeitablage mit Data Insight.
 - go-e noch nicht geliefert; Modell und Firmware sind nicht bekannt.
 
@@ -17,16 +23,14 @@
 
 | ID | Frage | Blockiert |
 |---|---|---|
-| F-01 | Dauerhaft ein Ladeziel je Fahrzeug oder ein anderes Modell? Wie werden Ziele in HEMS angelegt? | Fahrzeug-/Zielverwaltung |
 | F-02 | Scan vor/nach Einstecken: Zuordnungsfenster, verspäteter Scan, widersprüchliche Karten, manuelle Korrektur? | RFID-Zustandsautomat |
-| F-03 | Welche Fahrzeugdaten und Grenzen, wie viele Fahrzeuge und Anschlüsse? | Konfiguration |
+| F-03 | Welche weiteren Fahrzeughelfer, Grenzwerte, Bedienung je Vorgang und Auswahl der Anschlüsse werden benötigt? | Konfiguration |
 | F-04 | Sitzung von Anstecken bis Abstecken mit Ladephasen darin? | Sitzungsmodell |
-| F-05 | Auswertung nur Wallboxenergie oder auch Batterieenergie, PV/Netz/Speicher, Kosten? Welche Bilanzierungsregel? | Auswertung |
-| F-06 | Öffentliche Ladungen, Gastfahrzeuge und Importe später erforderlich? | Erweiterungen |
+| F-05 | Zusätzlich zur gemessenen Wallboxenergie auch Batterieenergie, PV/Netz/Speicher, Kosten? Welche Bilanzierungsregel? | Auswertung |
+| F-06 | Öffentliche Ladungen und Importe später erforderlich? | Erweiterungen |
 | F-07 | Auswertungen direkt im EVMS, Grafana ergänzend? | Oberfläche |
 | F-08 | Ladeziele/Abfahrtszeiten bereits im Erstumfang? Wie werden sie Energy Pilot zugänglich? | Planungserweiterung |
 | F-09 | Konfiguration dauerhaft in Data Insight, lokaler Betriebsstand/Puffer: Speichergrenze und Wiederanlauf? | Persistenz |
-| F-10 | Gemeinsame Anschluss-/Phasenlimits mehrerer Ladepunkte und Zuständigkeit dafür? | Mehrfachbetrieb |
 | F-11 | Prüfzeiten und Start-/Stopp-/Phasenwechselstrategie passend zu Fahrzeug und Wallbox? | Provider |
 
 ## Hardwareabhängige Fragen

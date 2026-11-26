@@ -1,6 +1,6 @@
 # Architektur
 
-**Stand: 21.10.2026. Zielbild; EVMS-Laufzeit noch nicht implementiert.**
+**Stand: 26.11.2026. Zielbild; EVMS-Laufzeit noch nicht implementiert.**
 
 ```text
 HEMS ── Wattbudget ──► EVMS ── zugeordnetes Wattbudget ──► Wallbox-Provider ──► Wallbox
@@ -17,16 +17,23 @@ Der Battery-Provider bleibt für stationäre Speicher zuständig.
 
 ## Ladeziele
 
-Der HEMS-Verteiler sieht einen regelbaren Verbraucher in Watt. Noch offen ist,
-ob ein EVMS-Ladeziel dauerhaft je Fahrzeug oder nach einem anderen Modell existiert.
-Eine stabile HEMS-ID ist von Fahrzeug-ID, physischem Anschluss und laufender
-Zuordnung getrennt. Konfiguration und automatische Discovery werden erst nach
-Entscheidung des Nutzers umgesetzt.
+Je unabhängig steuerbarem Anschluss gibt es im HEMS einen virtuellen Ladepunkt.
+EVMS verbindet ihn bei der Einrichtung mit dem physischen Anschluss. Beim
+Anstecken kommt die Zuordnung für den aktuellen Vorgang hinzu. Der virtuelle
+Fahrzeugplatz trägt die Helfer und bleibt bei einem Fahrzeugwechsel bestehen.
+
+Am Ladepunkt wird gewählt, ob Ladepunkt- oder Fahrzeugwerte für Priorität und
+Plan gelten. Der Befehlsweg und die technischen Grenzen gelten in beiden Fällen.
+Die Zugangsart ist separat wählbar. Im freien Modus kann ein Gast mit den
+Ladepunkteinstellungen laden. Im Modus für bekannte Fahrzeuge muss EVMS das Auto
+eindeutig zuordnen können.
+
+[HEMS–EVMS-Vertrag](../contract/contract_hems_evms/contract_hems_evms.md) ·
+[Fahrzeugwechsel und Gasthistorie](datenmodell.md)
 
 ## Zustände und Ausfälle
 
-Die neue HEMS-Seite erwartet vollständige, regelmäßig erneuerte Rückmeldungen.
-Ist kein bekanntes Fahrzeug zugeordnet, veröffentlicht EVMS keine positive Freigabe.
+Das HEMS erwartet vollständige, regelmäßig erneuerte Rückmeldungen.
 Ladepausen, Verbindungsverlust und tatsächliches Abstecken sind getrennte Zustände.
 Ein Messausfall beendet nicht automatisch einen Ladevorgang.
 

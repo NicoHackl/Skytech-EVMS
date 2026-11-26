@@ -8,7 +8,7 @@ Verträge/Dokumentation; finale Implementierung und Hardwaretests nach Lieferung
 | P0 | Repository, Rollen, offene Entscheidungen und Vertragsentwürfe | Vorbereitet |
 | P1 | HEMS: drei explizite Watt-Anbindungen, Rückmeldungen, Ausfallverhalten, Tests und Formular | Implementiert und softwaregeprüft; siehe Prüfstand |
 | P2 | RFID und Watt-Ansteuerung am konkreten go-e-Modell untersuchen | Wartet auf Hardware |
-| P3 | Ladezielmodell und offene Fachfragen entscheiden | Offen, Nutzerentscheidung |
+| P3 | Ladeziel- und Fahrzeugmodell präzisieren | Ausgangsmodell am 26.11.2026 festgelegt. Detailfragen siehe [offene Punkte](offene-punkte.md) |
 | P4 | Provider: Watt-Umsetzung, Phasenwechsel, Quellenauswahl, RFID-Scan-Erkennung | Entwurf, noch nicht implementiert |
 | P5 | EVMS: Add-on, Ingress, Fahrzeugverwaltung, Zuordnung, Routing und Wiederanlauf | Entwurf, noch nicht implementiert |
 | P6 | Data Insight: Rolle, Migrationen, Schreibfunktionen, Leseansichten; EVMS-Puffer | Entwurf, noch nicht implementiert |
