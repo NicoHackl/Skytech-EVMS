@@ -2,6 +2,7 @@
 
 ## Dokumentation — 04.12.2026
 
+- Ausnahme von der Mindestauszeit beim Wechsel von „Überschuss“ auf „Schnell“ im V1-Plan festgelegt.
 - V1-Obergrenze aus technischen Grenzen und optionalem Wallbox- oder Fahrzeuglimit dokumentiert.
 - Startschwelle und ladepunktgebundene Mindestzeiten für die geplante Wallbox-Klasse festgelegt.
 

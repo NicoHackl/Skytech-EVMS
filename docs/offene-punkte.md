@@ -17,7 +17,7 @@
 - F-10: Technische Maximalleistung je Wallbox. Eine gemeinsame Leistungsgrenze
   für mehrere Ladepunkte liegt außerhalb des aktuellen Umfangs.
 - Für V1 sind technische und profilabhängige Mindestleistung sowie die beiden
-  ladepunktgebundenen Mindestzeiten festgelegt. [Startschwelle und Zeitschutz](../contract/contract_hems_evms/contract_hems_evms.md#startschwelle-und-zeitschutz-der-geplanten-wallbox-klasse-v1).
+  ladepunktgebundenen Mindestzeiten einschließlich der Ausnahme beim Wechsel auf „Schnell“ festgelegt. [Startschwelle und Zeitschutz](../contract/contract_hems_evms/contract_hems_evms.md#startschwelle-und-zeitschutz-der-geplanten-wallbox-klasse-v1).
 - Auch die [maximale Ladeleistung](../contract/contract_hems_evms/contract_hems_evms.md#maximale-ladeleistung-v1) ist für V1 festgelegt. Die Profilwahl bestimmt die Quelle des optionalen fachlichen Limits.
 - Langzeitablage mit Data Insight.
 - go-e noch nicht geliefert; Modell und Firmware sind nicht bekannt.
