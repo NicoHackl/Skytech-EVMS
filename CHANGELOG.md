@@ -1,5 +1,9 @@
 # Changelog
 
+## Dokumentation — 04.12.2026
+
+- Startschwelle und ladepunktgebundene Mindestzeiten für die geplante Wallbox-Klasse festgelegt.
+
 ## Dokumentation — 26.11.2026
 
 - Fahrzeugplätze mit stabilen Helfern, wechselnde reale Fahrzeuge, Ladepunkt- oder Fahrzeugregelung und freie Gastladung dokumentiert. Die geplante Historie ordnet gemessene Energie auch rückwirkend zu.

@@ -16,6 +16,8 @@
   mit Gastladung. Auswertung einschließlich rückwirkender Zuordnung gemäß [Datenmodell](datenmodell.md).
 - F-10: Technische Maximalleistung je Wallbox. Eine gemeinsame Leistungsgrenze
   für mehrere Ladepunkte liegt außerhalb des aktuellen Umfangs.
+- Für V1 sind technische und profilabhängige Mindestleistung sowie die beiden
+  ladepunktgebundenen Mindestzeiten festgelegt. [Startschwelle und Zeitschutz](../contract/contract_hems_evms/contract_hems_evms.md#startschwelle-und-zeitschutz-der-geplanten-wallbox-klasse-v1).
 - Langzeitablage mit Data Insight.
 - go-e noch nicht geliefert; Modell und Firmware sind nicht bekannt.
 
