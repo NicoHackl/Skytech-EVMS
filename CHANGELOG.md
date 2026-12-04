@@ -2,6 +2,7 @@
 
 ## Dokumentation — 04.12.2026
 
+- V1-Obergrenze aus technischen Grenzen und optionalem Wallbox- oder Fahrzeuglimit dokumentiert.
 - Startschwelle und ladepunktgebundene Mindestzeiten für die geplante Wallbox-Klasse festgelegt.
 
 ## Dokumentation — 26.11.2026
