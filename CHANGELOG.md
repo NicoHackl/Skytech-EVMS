@@ -1,5 +1,9 @@
 # Changelog
 
+## Dokumentation — 06.12.2026 (Ampere-Umrechnung)
+
+- F-11 um Umrechnung Watt → Strom/Phasen und Istleistung erweitert; zuständig ist der Wallbox-Provider.
+
 ## Dokumentation — 06.12.2026 (Wallbox-Klasse)
 
 - Fahrzeuggrenzen und -freigabe über die bestehenden Protokollfelder, Vorrang des Regelmodus und Speicherdeckung bei „Schnell“ festgelegt, Zwang entfällt. Vertrag HEMS-EVMS 0.12; HEMS-Umsetzungsplan verlinkt.

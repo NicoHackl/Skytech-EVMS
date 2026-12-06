@@ -61,6 +61,10 @@
 |---|---|---|
 | F-11 | Prüfzeiten und Start-/Stopp-/Phasenwechselstrategie passend zu Fahrzeug und Wallbox? | Provider |
 
+F-11 umfasst seit 06.12.2026 auch die Umrechnung Watt → Strom/Phasen und die
+Ermittlung der Istleistung. Beides liegt vollständig beim Wallbox-Provider; EVMS
+reicht nur Watt weiter. Teilfragen: [Provider-Plan](https://github.com/NicoHackl/Skytech-HEMS-Wallbox-Provider/blob/agent/main/docs/evms-plan.md).
+
 ## Hardwareabhängige Fragen
 
 - Exaktes Modell und Firmware erst nach Lieferung erfassen.
