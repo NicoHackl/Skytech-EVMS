@@ -1,5 +1,9 @@
 # Changelog
 
+## Dokumentation — 06.12.2026 (F-12)
+
+- Planwechsel zwischen „Überschuss“ und „Schnell“ ohne Rampe festgelegt; Rückwechsel ohne Mindestlaufzeit, Sollwert zählt bei der Verteilung als belegt. HEMS-EVMS-Vertrag 0.7.
+
 ## Dokumentation — 06.12.2026
 
 - Gesamtplan für V1 mit Entscheidungsstand, Zuständigkeiten und Abnahmefällen aktualisiert. Der DB-Vertragsentwurf umfasst Gastladungen und rückwirkende Zuordnungen.

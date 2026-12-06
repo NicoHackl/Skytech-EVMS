@@ -22,6 +22,9 @@
 - „Schnell“ reserviert nach Sollleistung, „Überschuss“ verwendet PV-Überschuss.
   „Optimiert“ mit Energie-, Reichweiten- und Zeitvorgaben sowie dynamischen
   Tarifen ist zurückgestellt (F-08). Eine spätere Einbindung des Energy Pilot bleibt offen.
+- F-12: Planwechsel ohne Rampe. „Schnell“ springt auf das wirksame Maximum,
+  der Rückwechsel springt ohne Mindestlaufzeit auf die Überschusszuteilung oder 0 W.
+  Der vorgegebene Sollwert zählt für andere Verbraucher als belegt. [Planwechsel](../contract/contract_hems_evms/contract_hems_evms.md#ladepläne-der-geplanten-wallbox-klasse-v1).
 - Langzeitablage mit Data Insight. Der Vertragsentwurf umfasst Gastladungen.
 - go-e noch nicht geliefert; Modell und Firmware sind nicht bekannt.
 
@@ -35,7 +38,6 @@
 | F-05 | Zusätzlich zur gemessenen Wallboxenergie auch Batterieenergie, PV/Netz/Speicher, Kosten? Welche Bilanzierungsregel? | Auswertung |
 | F-06 | Öffentliche Ladungen und Importe später erforderlich? | Erweiterungen |
 | F-07 | Auswertungen direkt im EVMS, Grafana ergänzend? | Oberfläche |
-| F-12 | Beim Wechsel von „Überschuss“ auf „Schnell“ während des Ladens direkt von 3 auf 8 kW oder mit Hochregelzeit und Schrittweite? Welche Rampe und Verteilung gelten beim Rückwechsel? | HEMS-Sollwert und Testfälle |
 | F-13 | Welche Quelle, Einheit und Vorgabe bei fehlendem oder ungültigem Helfer gilt je Einstellung? Wie zeigen HEMS und EVMS das aktive Profil an und wie wird es für eine Sitzung übersteuert? | Helferliste und Übergabe |
 | F-14 | Beginnt ein Auto als Gast und wird später erkannt: Ab wann gelten sein Plan, seine Zuordnung und die historische Zuordnung der bereits gemessenen Abschnitte? | Zuordnungswechsel |
 | F-09 | Konfiguration dauerhaft in Data Insight, lokaler Betriebsstand/Puffer: Speichergrenze und Wiederanlauf? | Persistenz |

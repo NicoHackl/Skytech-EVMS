@@ -24,9 +24,8 @@ Arbeitsordner. Softwaretests des HEMS liegen im HEMS-Repository.
 | „Schnell“ bei 13 kW verfügbarem Überschuss, 11 kW Soll und 7 kW Ist. | 2 kW stehen anderen Überschussverbrauchern zur Verfügung. Der Prioritätshelfer behält seinen Wert. Bei nur 3 kW verfügbarem Überschuss ist Netzbezug für den Fehlbetrag zulässig. |
 | Alte positive Vorgabe nach Abstecken, Neustart oder Fahrzeugwechsel. | Erst die neue gültige Zuordnung samt frischer Rückmeldung und passender HEMS-Bestätigung erlaubt eine positive Ausgabe. |
 | Eine Gastkennung an zwei Anschlüssen, ein weiterer Gast ohne Kennung und anschließende Rückzuordnung. | Anzahl der Vorgänge und Gesamtenergie stimmen vor und nach der Zuordnung. Prüfsummen im [Datenmodell](datenmodell.md). |
-
-Für den laufenden Wechsel von 3 auf 8 kW und den Rückwechsel wird das
-erwartete Rampenverhalten nach der Betreiberentscheidung ergänzt (F-12).
+| Laufende Ladung mit 3 kW auf „Überschuss“, Wechsel auf „Schnell“ bei 8 kW wirksamem Maximum. | Im nächsten Zyklus 8 kW Soll ohne Hochregelzeit und Schrittweite. |
+| 8 kW auf „Schnell“, Rückwechsel auf „Überschuss“ bei 2 kW Überschuss, Mindestlaufzeit läuft noch. | Im nächsten Zyklus 2 kW bei 1,4 kW Startschwelle. Bei 2,3 kW Startschwelle 0 W, und die Mindestauszeit beginnt. Andere Verbraucher erhalten nur den Rest neben dem vorgegebenen Soll. |
 
 ## Nach Lieferung der go-e
 
