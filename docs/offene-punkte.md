@@ -38,6 +38,13 @@
   bestätigen) bis zum Abstecken. Eine weitere bekannte Karte in einem
   zugeordneten Vorgang ergibt nur einen Hinweis; manuelle Korrektur im EVMS.
   [Ladevorgang und Erkennung](datenmodell.md#ladevorgang-und-erkennung-v1).
+- F-05: Herkunft PV/Speicher/Netz und Kosten, Wallboxen nachrangig nach dem Haus,
+  untereinander nach Priorität. Kosten dynamisch und mit Festpreis parallel;
+  PV und Speicher zur Einspeisevergütung. Tarifliste mit Gültigkeit in Data Insight,
+  Berechnung als Data-Insight-Sicht. [Herkunft und Kosten](../contract/contract_evms_data_insight/contract_evms_data_insight.md#herkunft-und-kosten-v1-entwurf).
+- F-07: Auswertungen im EVMS-Ingress, Grafana ergänzend auf denselben Sichten.
+- F-09: Konfiguration führend lokal im Add-on, Kopie in Data Insight;
+  Puffer 30 Tage mit Warnung, bei Überlauf Verdichtung zu Tagessummen.
 - Langzeitablage mit Data Insight. Der Vertragsentwurf umfasst Gastladungen.
 - go-e noch nicht geliefert; Modell und Firmware sind nicht bekannt.
 
@@ -46,10 +53,8 @@
 | ID | Frage | Blockiert |
 |---|---|---|
 | F-03 | Auswahl der Anschlüsse je Fahrzeug und weitere Helfer über die V1-Profilhelfer hinaus (z. B. Abfahrtszeit für „Optimiert“)? | Konfiguration |
-| F-05 | Zusätzlich zur gemessenen Wallboxenergie auch Batterieenergie, PV/Netz/Speicher, Kosten? Welche Bilanzierungsregel? | Auswertung |
 | F-06 | Öffentliche Ladungen und Importe später erforderlich? | Erweiterungen |
-| F-07 | Auswertungen direkt im EVMS, Grafana ergänzend? | Oberfläche |
-| F-09 | Konfiguration dauerhaft in Data Insight, lokaler Betriebsstand/Puffer: Speichergrenze und Wiederanlauf? | Persistenz |
+| F-15 | Enthält `hausverbrauch_energie` die Wallboxen (dann abziehen)? Kommt Speicherladung vor oder nach den Wallboxen? Gleiche Priorität mehrerer Wallboxen: proportional? | Herkunftssicht |
 | F-11 | Prüfzeiten und Start-/Stopp-/Phasenwechselstrategie passend zu Fahrzeug und Wallbox? | Provider |
 
 ## Hardwareabhängige Fragen

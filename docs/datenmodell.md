@@ -56,6 +56,8 @@ Das ergibt 16 kWh Gastenergie, davon 13 kWh für die Kennung und 11 kWh in der
 Garage. Werden die 13 kWh später einem Fahrzeug zugeordnet, bleibt die insgesamt
 gemessene Energie 16 kWh. Jede Auswertung zählt einen Messabschnitt einmal.
 
+Herkunft (PV, Speicher, Netz) und Kosten berechnet Data Insight nach der
+[vereinbarten Regel](../contract/contract_evms_data_insight/contract_evms_data_insight.md#herkunft-und-kosten-v1-entwurf).
 Die Wallbox misst die am Anschluss abgegebene Energie. Der Energiezuwachs der
 Fahrzeugbatterie erfordert eigene Daten. Messwerte, Ersatzberechnungen und
 Datenlücken werden getrennt gekennzeichnet. Zeitabschnitte erlauben eine Aufteilung über Tages-, Monats- und Jahresgrenzen.
