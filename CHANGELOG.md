@@ -1,5 +1,9 @@
 # Changelog
 
+## Dokumentation — 06.12.2026 (Feldnamen)
+
+- Vertrag HEMS-EVMS 0.13: EVMS veröffentlicht je Präfix `zuordnung_art`, `fahrzeugplatz`, `fahrzeug_name`, `fahrzeug_ladeplan`, `fahrzeug_prioritat`. Watt-Ladeprotokoll: HEMS-Zusatzfelder der Wallbox-Klasse in `ladeziele`, darunter `zugang` für die Zulassung.
+
 ## Dokumentation — 06.12.2026 (Ampere-Umrechnung)
 
 - F-11 um Umrechnung Watt → Strom/Phasen und Istleistung erweitert; zuständig ist der Wallbox-Provider.
