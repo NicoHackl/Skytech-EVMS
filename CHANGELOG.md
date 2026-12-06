@@ -1,5 +1,9 @@
 # Changelog
 
+## Dokumentation — 06.12.2026 (F-02, F-04, F-14)
+
+- Ladevorgang vom Anstecken bis Abstecken, Scanfenster, späte Erkennung eines Gasts und widersprüchliche Karten festgelegt. Verträge HEMS-EVMS 0.9, EVMS-Data-Insight 0.3, EVMS-Provider 0.3.
+
 ## Dokumentation — 06.12.2026 (F-13)
 
 - Profilhelfer für Ladepunkt und Fahrzeugplatz, Zuständigkeit für Ersatzwerte, Übergabe der Fahrzeugwerte, doppelte Freigabe und Anzeige festgelegt. HEMS-EVMS-Vertrag 0.8.

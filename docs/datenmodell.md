@@ -25,6 +25,22 @@ gewählten Datum gelten lassen, etwa ab dem Kauf des Autos. Die damalige Zulassu
 als Gast bleibt am Vorgang sichtbar. EVMS hält Korrekturen nachvollziehbar und
 archiviert ausgemusterte Fahrzeuge samt ihrer bisherigen Ladevorgänge.
 
+## Ladevorgang und Erkennung (V1)
+
+Ein Ladevorgang reicht vom Anstecken bis zum Abstecken. Pausen und mehrere
+Ladephasen gehören dazu. Ein RFID-Scan zählt zum Vorgang, wenn er bis zu
+2 Minuten vor dem Anstecken (einstellbar) oder danach bis zum Abstecken erfolgt.
+
+Lädt ein Auto im freien Modus zunächst als Gast und wird später erkannt, gelten
+ab Erkennung Profil und Freigabe des Fahrzeugs mit neuer Zuordnungskennung.
+Historisch gehört der ganze Vorgang dem Fahrzeug, die Gastzulassung bis zur
+Erkennung bleibt sichtbar. Im Modus „Nur bekannte Fahrzeuge“ lädt das Auto erst
+nach der Erkennung.
+
+Ist der Vorgang bereits eindeutig zugeordnet, ändert ein Scan einer anderen
+bekannten Karte nichts. EVMS zeigt einen Hinweis. Der Betreiber kann im EVMS
+manuell umordnen, auch rückwirkend.
+
 ## Energie und Gäste
 
 Der Provider liefert die an der Wallbox gemessene Energie. EVMS soll Energie

@@ -31,6 +31,13 @@
   Fahrzeugwerte über `sensor.evms_schnittstelle`. Ladepunkt- und Fahrzeugfreigabe
   müssen beide aktiv sein. Keine Übersteuerung je Vorgang in V1.
   [Profilhelfer](../contract/contract_hems_evms/contract_hems_evms.md#profilhelfer-und-übergabe-v1-entwurf).
+- F-04: Ladevorgang vom Anstecken bis zum Abstecken, Pausen eingeschlossen.
+- F-14: Späte Erkennung eines Gasts ordnet den ganzen Vorgang dem Fahrzeug zu.
+  Ab Erkennung gelten Fahrzeugprofil und neue Zuordnungskennung.
+- F-02: Scan zählt ab 2 Minuten vor dem Anstecken (einstellbar, an Hardware zu
+  bestätigen) bis zum Abstecken. Eine weitere bekannte Karte in einem
+  zugeordneten Vorgang ergibt nur einen Hinweis; manuelle Korrektur im EVMS.
+  [Ladevorgang und Erkennung](datenmodell.md#ladevorgang-und-erkennung-v1).
 - Langzeitablage mit Data Insight. Der Vertragsentwurf umfasst Gastladungen.
 - go-e noch nicht geliefert; Modell und Firmware sind nicht bekannt.
 
@@ -38,13 +45,10 @@
 
 | ID | Frage | Blockiert |
 |---|---|---|
-| F-02 | Scan vor/nach Einstecken: Zuordnungsfenster, verspäteter Scan, widersprüchliche Karten, manuelle Korrektur? | RFID-Zustandsautomat |
 | F-03 | Auswahl der Anschlüsse je Fahrzeug und weitere Helfer über die V1-Profilhelfer hinaus (z. B. Abfahrtszeit für „Optimiert“)? | Konfiguration |
-| F-04 | Sitzung von Anstecken bis Abstecken mit Ladephasen darin? | Sitzungsmodell |
 | F-05 | Zusätzlich zur gemessenen Wallboxenergie auch Batterieenergie, PV/Netz/Speicher, Kosten? Welche Bilanzierungsregel? | Auswertung |
 | F-06 | Öffentliche Ladungen und Importe später erforderlich? | Erweiterungen |
 | F-07 | Auswertungen direkt im EVMS, Grafana ergänzend? | Oberfläche |
-| F-14 | Beginnt ein Auto als Gast und wird später erkannt: Ab wann gelten sein Plan, seine Zuordnung und die historische Zuordnung der bereits gemessenen Abschnitte? | Zuordnungswechsel |
 | F-09 | Konfiguration dauerhaft in Data Insight, lokaler Betriebsstand/Puffer: Speichergrenze und Wiederanlauf? | Persistenz |
 | F-11 | Prüfzeiten und Start-/Stopp-/Phasenwechselstrategie passend zu Fahrzeug und Wallbox? | Provider |
 
