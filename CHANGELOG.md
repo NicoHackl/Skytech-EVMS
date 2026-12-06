@@ -1,5 +1,9 @@
 # Changelog
 
+## Dokumentation — 06.12.2026 (Profil und Zugang)
+
+- Helfer `ems_<prefix>_profil` und `ems_<prefix>_zugang` am HEMS-Ladepunkt festgelegt; EVMS liest den Zugang über die HEMS-Schnittstelle. Vertrag HEMS-EVMS 0.11.
+
 ## Dokumentation — 06.12.2026 (technische Grenzen)
 
 - Min/Max-Helfer als technische Grenzen wie beim Heizstab (`min_technisch_w`, `max_technisch_w`), unabhängig von der Profilwahl. Fachliche Grenzen je Profil folgen optional später. Vertrag HEMS-EVMS 0.10.
