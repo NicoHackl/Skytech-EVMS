@@ -1,5 +1,9 @@
 # Changelog
 
+## Dokumentation — 06.12.2026 (HEMS-Wallbox-Klasse umgesetzt)
+
+- HEMS hat die Geräteklasse `wallbox` mit Ladeplänen, Profilwahl und Fahrzeugwerten aus `sensor.evms_schnittstelle` umgesetzt (HEMS D-073). Vertrag HEMS-EVMS 0.13: Status aktualisiert. Watt-Ladeprotokoll: Werteliste für `grund` festgelegt.
+
 ## Dokumentation — 06.12.2026 (Feldnamen)
 
 - Vertrag HEMS-EVMS 0.13: EVMS veröffentlicht je Präfix `zuordnung_art`, `fahrzeugplatz`, `fahrzeug_name`, `fahrzeug_ladeplan`, `fahrzeug_prioritat`. Watt-Ladeprotokoll: HEMS-Zusatzfelder der Wallbox-Klasse in `ladeziele`, darunter `zugang` für die Zulassung.

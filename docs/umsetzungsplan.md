@@ -38,7 +38,7 @@ angestrebten gemeinsamen Betrieb. Die Hardwareabnahme steht aus.
 | Phase | Inhalt | Stand |
 |---|---|---|
 | P0 | Repository, Rollen, offene Entscheidungen und Vertragsentwürfe | Vorbereitet |
-| P1 | HEMS: drei explizite Watt-Anbindungen, Rückmeldungen, Ausfallverhalten, Tests und Formular | Implementiert und softwaregeprüft; siehe Prüfstand |
+| P1 | HEMS: drei explizite Watt-Anbindungen, Rückmeldungen, Ausfallverhalten, Tests und Formular; Geräteklasse Wallbox | Implementiert und softwaregeprüft; siehe Prüfstand. Wallbox-Klasse 1a/1b umgesetzt (HEMS D-073), Oberfläche 1c und Rang 1d offen |
 | P2 | RFID und Watt-Ansteuerung am konkreten go-e-Modell untersuchen | Wartet auf Hardware |
 | P3 | Ladeziel- und Fahrzeugmodell präzisieren | Fahrzeugmodell, V1-Pläne, Grenzen und Mindestzeiten vereinbart. Offene Bedien- und Regelfragen siehe [Entscheidungsliste](offene-punkte.md) |
 | P4 | Provider: Watt-Umsetzung, Phasenwechsel, Quellenauswahl, RFID-Scan-Erkennung | Entwurf, noch nicht implementiert |
