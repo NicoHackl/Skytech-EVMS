@@ -1,5 +1,9 @@
 # Changelog
 
+## Dokumentation — 06.12.2026 (Wallbox-Klasse)
+
+- Fahrzeuggrenzen und -freigabe über die bestehenden Protokollfelder, Vorrang des Regelmodus und Speicherdeckung bei „Schnell“ festgelegt, Zwang entfällt. Vertrag HEMS-EVMS 0.12; HEMS-Umsetzungsplan verlinkt.
+
 ## Dokumentation — 06.12.2026 (Profil und Zugang)
 
 - Helfer `ems_<prefix>_profil` und `ems_<prefix>_zugang` am HEMS-Ladepunkt festgelegt; EVMS liest den Zugang über die HEMS-Schnittstelle. Vertrag HEMS-EVMS 0.11.
