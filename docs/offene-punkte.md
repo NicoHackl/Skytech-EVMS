@@ -16,17 +16,17 @@
   mit Gastladung. Auswertung einschließlich rückwirkender Zuordnung gemäß [Datenmodell](datenmodell.md).
 - F-10: Technische Maximalleistung je Wallbox. Eine gemeinsame Leistungsgrenze
   für mehrere Ladepunkte liegt außerhalb des aktuellen Umfangs.
-- Für V1 sind technische und profilabhängige Mindestleistung sowie die beiden
+- Für V1 sind das technische Minimum sowie die beiden
   ladepunktgebundenen Mindestzeiten einschließlich der Ausnahme beim Wechsel auf „Schnell“ festgelegt. [Startschwelle und Zeitschutz](../contract/contract_hems_evms/contract_hems_evms.md#startschwelle-und-zeitschutz-der-geplanten-wallbox-klasse-v1).
-- Auch die [maximale Ladeleistung](../contract/contract_hems_evms/contract_hems_evms.md#maximale-ladeleistung-v1) ist für V1 festgelegt. Die Profilwahl bestimmt die Quelle des optionalen fachlichen Limits.
+- Auch die [maximale Ladeleistung](../contract/contract_hems_evms/contract_hems_evms.md#maximale-ladeleistung-v1) ist für V1 festgelegt: kleinste technische Grenze von Ladepunkt, Fahrzeug und Rückmeldung. Fachliche Min/Max je Profil folgen optional in einer späteren Version.
 - „Schnell“ reserviert nach Sollleistung, „Überschuss“ verwendet PV-Überschuss.
   „Optimiert“ mit Energie-, Reichweiten- und Zeitvorgaben sowie dynamischen
   Tarifen ist zurückgestellt (F-08). Eine spätere Einbindung des Energy Pilot bleibt offen.
 - F-12: Planwechsel ohne Rampe. „Schnell“ springt auf das wirksame Maximum,
   der Rückwechsel springt ohne Mindestlaufzeit auf die Überschusszuteilung oder 0 W.
   Der vorgegebene Sollwert zählt für andere Verbraucher als belegt. [Planwechsel](../contract/contract_hems_evms/contract_hems_evms.md#ladepläne-der-geplanten-wallbox-klasse-v1).
-- F-13: Profilhelfer Ladeplan, Priorität, Min/Max in W (0 = nicht gesetzt) und
-  Freigabe. Ladepunkthelfer gehören dem HEMS (Ersatzwerte nach HEMS D-061),
+- F-13: Helfer Ladeplan und Priorität (folgen der Profilwahl) sowie technisches
+  Min/Max in W und Freigabe (gelten immer). Ladepunkthelfer gehören dem HEMS (Ersatzwerte nach HEMS D-061),
   Fahrzeugplatzhelfer dem EVMS (eigener Ersatzwert, sonst 0 W). EVMS übergibt die
   Fahrzeugwerte über `sensor.evms_schnittstelle`. Ladepunkt- und Fahrzeugfreigabe
   müssen beide aktiv sein. Keine Übersteuerung je Vorgang in V1.

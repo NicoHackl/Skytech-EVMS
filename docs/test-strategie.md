@@ -17,8 +17,8 @@ Arbeitsordner. Softwaretests des HEMS liegen im HEMS-Repository.
 
 | Ausgangslage | Erwartetes Ergebnis |
 |---|---|
-| Technisches Minimum am Ladepunkt 1,4 kW, am Auto 2,3 kW. Das aktive Profil verlangt 4 kW, später bleibt das Feld leer. | Startschwelle zuerst 4 kW, danach 2,3 kW. Liegt das wirksame Maximum darunter, bleibt die Vorgabe bei 0 W. |
-| Technische Obergrenzen 11 und 8 kW, aktives Profil auf 6 kW begrenzt. | Wirksames Maximum 6 kW, bei leerem Profilfeld 8 kW, sofern auch die Provider-Rückmeldung dies zulässt. |
+| Technisches Minimum am Ladepunkt 1,4 kW, am Auto 2,3 kW, Profilwechsel zwischen Ladepunkt und Fahrzeug. | Startschwelle in beiden Profilen 2,3 kW, für einen Gast 1,4 kW. Liegt das wirksame Maximum darunter, bleibt die Vorgabe bei 0 W. |
+| Technische Obergrenzen 11 kW am Ladepunkt und 8 kW am Auto. | Wirksames Maximum 8 kW in beiden Profilen, sofern auch die Provider-Rückmeldung dies zulässt. `evms_fahrzeug1_max_technisch_w` ungültig ohne Ersatz: 0 W. |
 | Soll wechselt von 0 W auf positive Ladeleistung, danach ändert sich das aktive Profil. | Die laufende Mindestlaufzeit bleibt an den Ladepunkt gebunden. Beim regulären Stopp beginnt die Mindestauszeit. |
 | Pause wegen fehlendem PV-Überschuss, Mindestauszeit läuft. | „Überschuss“ wartet. Beim Umschalten auf „Schnell“ darf HEMS bei gültiger Freigabe und Rückmeldung bereits starten. |
 | „Schnell“ bei 13 kW verfügbarem Überschuss, 11 kW Soll und 7 kW Ist. | 2 kW stehen anderen Überschussverbrauchern zur Verfügung. Der Prioritätshelfer behält seinen Wert. Bei nur 3 kW verfügbarem Überschuss ist Netzbezug für den Fehlbetrag zulässig. |

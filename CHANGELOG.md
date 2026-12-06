@@ -1,5 +1,9 @@
 # Changelog
 
+## Dokumentation — 06.12.2026 (technische Grenzen)
+
+- Min/Max-Helfer als technische Grenzen wie beim Heizstab (`min_technisch_w`, `max_technisch_w`), unabhängig von der Profilwahl. Fachliche Grenzen je Profil folgen optional später. Vertrag HEMS-EVMS 0.10.
+
 ## Dokumentation — 06.12.2026 (F-16)
 
 - Bilanzreihenfolge kommt aus dem HEMS-Zuteilungsrang; EVMS sendet keine Priorität mehr. Vertrag EVMS-Data-Insight 0.6, gemeinsam mit HEMS-Data-Insight 0.4.
