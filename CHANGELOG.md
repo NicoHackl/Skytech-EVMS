@@ -1,5 +1,9 @@
 # Changelog
 
+## Dokumentation — 06.12.2026 (F-13)
+
+- Profilhelfer für Ladepunkt und Fahrzeugplatz, Zuständigkeit für Ersatzwerte, Übergabe der Fahrzeugwerte, doppelte Freigabe und Anzeige festgelegt. HEMS-EVMS-Vertrag 0.8.
+
 ## Dokumentation — 06.12.2026 (F-12)
 
 - Planwechsel zwischen „Überschuss“ und „Schnell“ ohne Rampe festgelegt; Rückwechsel ohne Mindestlaufzeit, Sollwert zählt bei der Verteilung als belegt. HEMS-EVMS-Vertrag 0.7.

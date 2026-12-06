@@ -25,6 +25,12 @@
 - F-12: Planwechsel ohne Rampe. „Schnell“ springt auf das wirksame Maximum,
   der Rückwechsel springt ohne Mindestlaufzeit auf die Überschusszuteilung oder 0 W.
   Der vorgegebene Sollwert zählt für andere Verbraucher als belegt. [Planwechsel](../contract/contract_hems_evms/contract_hems_evms.md#ladepläne-der-geplanten-wallbox-klasse-v1).
+- F-13: Profilhelfer Ladeplan, Priorität, Min/Max in W (0 = nicht gesetzt) und
+  Freigabe. Ladepunkthelfer gehören dem HEMS (Ersatzwerte nach HEMS D-061),
+  Fahrzeugplatzhelfer dem EVMS (eigener Ersatzwert, sonst 0 W). EVMS übergibt die
+  Fahrzeugwerte über `sensor.evms_schnittstelle`. Ladepunkt- und Fahrzeugfreigabe
+  müssen beide aktiv sein. Keine Übersteuerung je Vorgang in V1.
+  [Profilhelfer](../contract/contract_hems_evms/contract_hems_evms.md#profilhelfer-und-übergabe-v1-entwurf).
 - Langzeitablage mit Data Insight. Der Vertragsentwurf umfasst Gastladungen.
 - go-e noch nicht geliefert; Modell und Firmware sind nicht bekannt.
 
@@ -33,12 +39,11 @@
 | ID | Frage | Blockiert |
 |---|---|---|
 | F-02 | Scan vor/nach Einstecken: Zuordnungsfenster, verspäteter Scan, widersprüchliche Karten, manuelle Korrektur? | RFID-Zustandsautomat |
-| F-03 | Welche weiteren Fahrzeughelfer, Grenzwerte, Bedienung je Vorgang und Auswahl der Anschlüsse werden benötigt? | Konfiguration |
+| F-03 | Auswahl der Anschlüsse je Fahrzeug und weitere Helfer über die V1-Profilhelfer hinaus (z. B. Abfahrtszeit für „Optimiert“)? | Konfiguration |
 | F-04 | Sitzung von Anstecken bis Abstecken mit Ladephasen darin? | Sitzungsmodell |
 | F-05 | Zusätzlich zur gemessenen Wallboxenergie auch Batterieenergie, PV/Netz/Speicher, Kosten? Welche Bilanzierungsregel? | Auswertung |
 | F-06 | Öffentliche Ladungen und Importe später erforderlich? | Erweiterungen |
 | F-07 | Auswertungen direkt im EVMS, Grafana ergänzend? | Oberfläche |
-| F-13 | Welche Quelle, Einheit und Vorgabe bei fehlendem oder ungültigem Helfer gilt je Einstellung? Wie zeigen HEMS und EVMS das aktive Profil an und wie wird es für eine Sitzung übersteuert? | Helferliste und Übergabe |
 | F-14 | Beginnt ein Auto als Gast und wird später erkannt: Ab wann gelten sein Plan, seine Zuordnung und die historische Zuordnung der bereits gemessenen Abschnitte? | Zuordnungswechsel |
 | F-09 | Konfiguration dauerhaft in Data Insight, lokaler Betriebsstand/Puffer: Speichergrenze und Wiederanlauf? | Persistenz |
 | F-11 | Prüfzeiten und Start-/Stopp-/Phasenwechselstrategie passend zu Fahrzeug und Wallbox? | Provider |

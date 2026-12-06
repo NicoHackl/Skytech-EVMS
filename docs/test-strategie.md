@@ -22,6 +22,8 @@ Arbeitsordner. Softwaretests des HEMS liegen im HEMS-Repository.
 | Soll wechselt von 0 W auf positive Ladeleistung, danach ändert sich das aktive Profil. | Die laufende Mindestlaufzeit bleibt an den Ladepunkt gebunden. Beim regulären Stopp beginnt die Mindestauszeit. |
 | Pause wegen fehlendem PV-Überschuss, Mindestauszeit läuft. | „Überschuss“ wartet. Beim Umschalten auf „Schnell“ darf HEMS bei gültiger Freigabe und Rückmeldung bereits starten. |
 | „Schnell“ bei 13 kW verfügbarem Überschuss, 11 kW Soll und 7 kW Ist. | 2 kW stehen anderen Überschussverbrauchern zur Verfügung. Der Prioritätshelfer behält seinen Wert. Bei nur 3 kW verfügbarem Überschuss ist Netzbezug für den Fehlbetrag zulässig. |
+| Fahrzeugprofil aktiv, `evms_fahrzeug1_prioritat` fehlt, kein EVMS-Ersatzwert. | EVMS meldet das Fahrzeugprofil ungültig, HEMS gibt 0 W vor. Mit Ersatzwert lädt das Fahrzeug nach Plan. |
+| Ladepunktprofil aktiv, Ladepunktfreigabe an, Freigabe des zugeordneten Fahrzeugplatzes aus. | 0 W. Ein Gast am selben Ladepunkt lädt nur mit der Ladepunktfreigabe. |
 | Alte positive Vorgabe nach Abstecken, Neustart oder Fahrzeugwechsel. | Erst die neue gültige Zuordnung samt frischer Rückmeldung und passender HEMS-Bestätigung erlaubt eine positive Ausgabe. |
 | Eine Gastkennung an zwei Anschlüssen, ein weiterer Gast ohne Kennung und anschließende Rückzuordnung. | Anzahl der Vorgänge und Gesamtenergie stimmen vor und nach der Zuordnung. Prüfsummen im [Datenmodell](datenmodell.md). |
 | Laufende Ladung mit 3 kW auf „Überschuss“, Wechsel auf „Schnell“ bei 8 kW wirksamem Maximum. | Im nächsten Zyklus 8 kW Soll ohne Hochregelzeit und Schrittweite. |
