@@ -1,5 +1,9 @@
 # Changelog
 
+## Dokumentation — 06.12.2026 (F-03, F-06, F-15)
+
+- Reihenfolge von Speicherladung und Wallboxen, Gleichstand und Hausverbrauchseinstellung festgelegt. Anschlussauswahl, öffentliche Ladungen und Importe aus V1 genommen. Vertrag EVMS-Data-Insight 0.5, neue Frage F-16.
+
 ## Dokumentation — 06.12.2026 (F-05, F-07, F-09)
 
 - Herkunft und Kosten der Ladeenergie, Anzeigeorte, Konfigurationsbesitz und Puffer festgelegt. Vertrag EVMS-Data-Insight 0.4. Neue Detailfrage F-15.

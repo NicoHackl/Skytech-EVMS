@@ -28,6 +28,7 @@ Arbeitsordner. Softwaretests des HEMS liegen im HEMS-Repository.
 | Scan 90 s vor dem Anstecken, ein weiterer 5 min vorher. | Der erste zählt, der zweite nicht. |
 | Vorgang `fahrzeug1` zugeordnet, Scan der Karte von `fahrzeug2`. | Zuordnung bleibt, Hinweis im EVMS, kein Budgetwechsel. |
 | Abschnitt: 6 kWh PV, Haus 2 kWh, Wallbox A (Priorität 1) und B (Priorität 2) je 3 kWh. | A 3 kWh PV; B 1 kWh PV, 2 kWh Netz. Kosten dynamisch und Festpreis getrennt; fehlt der Slotpreis, bleibt „dynamisch“ leer. |
+| Wallbox A und B beide Priorität 1, A steht in der HEMS-Geräteliste oben, PV-Rest 3 kWh, beide laden 3 kWh. | A 3 kWh PV, B 3 kWh Netz; keine Aufteilung. |
 | Arbeitspreis ab 01.01.2027 geändert. | Kosten bis 31.12.2026 bleiben unverändert. |
 | Data Insight 3 Tage nicht erreichbar. | EVMS lädt weiter, puffert und überträgt danach ohne Doppelzählung. Nahe 30 Tagen Warnung, danach Verdichtung zu Tagessummen. |
 | Alte positive Vorgabe nach Abstecken, Neustart oder Fahrzeugwechsel. | Erst die neue gültige Zuordnung samt frischer Rückmeldung und passender HEMS-Bestätigung erlaubt eine positive Ausgabe. |
