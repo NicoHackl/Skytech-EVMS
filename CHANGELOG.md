@@ -1,5 +1,9 @@
 # Changelog
 
+## Dokumentation — 06.12.2026 (Herkunft umgesetzt)
+
+- Wallbox-Energie für die Herkunft kommt vom HEMS (Zählerstand `<prefix>_energie_wh` im Watt-Ladeprotokoll, das EVMS reicht ihn durch); Bilanz in 15-min-Abschnitten. Vertrag EVMS-Data-Insight 0.7; Data Insight hat Sicht und Tarifliste umgesetzt. HEMS-Zuteilungsrang und Wallbox-Energie (Vertrag HEMS-Data-Insight 0.5) sind implementiert.
+
 ## Dokumentation — 06.12.2026 (HEMS-Wallbox-Klasse umgesetzt)
 
 - HEMS hat die Geräteklasse `wallbox` mit Ladeplänen, Profilwahl und Fahrzeugwerten aus `sensor.evms_schnittstelle` umgesetzt (HEMS D-073). Vertrag HEMS-EVMS 0.13: Status aktualisiert. Watt-Ladeprotokoll: Werteliste für `grund` festgelegt.

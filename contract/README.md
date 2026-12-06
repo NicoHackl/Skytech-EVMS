@@ -14,7 +14,7 @@ stehen additiv im Attribut `ladeziele`.
 |---|---|---|
 | HEMS ↔ EVMS | [Vertrag](contract_hems_evms/contract_hems_evms.md), [Watt-Protokoll](contract_hems_evms/charging_protocol.md) | HEMS implementiert, EVMS Entwurf |
 | EVMS ↔ Wallbox-Provider | [Vertrag](contract_evms_wallbox_provider/contract_evms_wallbox_provider.md) | Entwurf, Hardware offen |
-| EVMS ↔ Data Insight | [Vertrag](contract_evms_data_insight/contract_evms_data_insight.md) | Entwurf, keine DB-Migration |
+| EVMS ↔ Data Insight | [Vertrag](contract_evms_data_insight/contract_evms_data_insight.md) | 0.7: EVMS-Teil Entwurf; Herkunfts- und Kostensicht in Data Insight implementiert |
 
 Es gibt noch keinen direkten EVMS-Vertrag mit Energy Pilot, Battery-Provider,
 Powerflow-Card oder OmniAI. Zusätzliche Paarungen erst bei einer tatsächlichen Schnittstelle.

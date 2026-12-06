@@ -41,7 +41,7 @@
 - F-05: Herkunft PV/Speicher/Netz und Kosten, Wallboxen nachrangig nach dem Haus,
   untereinander nach Priorität. Kosten dynamisch und mit Festpreis parallel;
   PV und Speicher zur Einspeisevergütung. Tarifliste mit Gültigkeit in Data Insight,
-  Berechnung als Data-Insight-Sicht. [Herkunft und Kosten](../contract/contract_evms_data_insight/contract_evms_data_insight.md#herkunft-und-kosten-v1-entwurf).
+  Berechnung als Data-Insight-Sicht. [Herkunft und Kosten](../contract/contract_evms_data_insight/contract_evms_data_insight.md#herkunft-und-kosten-v1-data-insight-implementiert).
 - F-07: Auswertungen im EVMS-Ingress, Grafana ergänzend auf denselben Sichten.
 - F-09: Konfiguration führend lokal im Add-on, Kopie in Data Insight;
   Puffer 30 Tage mit Warnung, bei Überlauf Verdichtung zu Tagessummen.
@@ -50,6 +50,12 @@
   Insight, ob der Hausverbrauch die Wallboxen enthält (Voreinstellung ja).
 - F-16: Reihenfolge aus der HEMS-Reihe `hems.rang_<geraet>` (Vertrag HEMS–Data
   Insight 0.4); „Schnell“ steht wie in der Regelung vorne. EVMS sendet keine Priorität.
+- Energiequelle der Herkunft (06.12.2026): Die Wallbox-Energie kommt vom HEMS
+  (`hems.energie_<geraet>`, Vertrag HEMS–Data Insight 0.5), nicht aus EVMS-Abschnitten.
+  Das HEMS liest dafür nur den gemessenen Zählerstand `<prefix>_energie_wh` aus der
+  Rückmeldung; EVMS reicht die Gesamtenergie des Providers dort durch. Bilanzabschnitt
+  15 min. Heizstab und Binärgeräte folgen später über dasselbe Prinzip. F-05, F-15 und
+  F-16 sind in Data Insight umgesetzt (`v_wallbox_herkunft_15min`, Tarifliste).
 - F-03, F-06: Anschlussauswahl je Fahrzeug, öffentliche Ladungen und Importe
   sind nicht Teil von V1.
 - Langzeitablage mit Data Insight. Der Vertragsentwurf umfasst Gastladungen.

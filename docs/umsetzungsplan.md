@@ -44,7 +44,7 @@ angestrebten gemeinsamen Betrieb. Die Hardwareabnahme steht aus.
 | P4 | Provider: Watt-Umsetzung, Phasenwechsel, Quellenauswahl, RFID-Scan-Erkennung | Entwurf, noch nicht implementiert |
 | P5 | EVMS: Add-on, Ingress, Fahrzeugverwaltung, Zuordnung, Routing und Wiederanlauf | Entwurf, noch nicht implementiert |
 | P6 | Data Insight: Rolle, Migrationen, Schreibfunktionen, Leseansichten; EVMS-Puffer | Entwurf, noch nicht implementiert |
-| P7 | Ladehistorie und Auswertungen, Monats-/Jahresgrenzen, Herkunft und Kosten | Umfang festgelegt (EVMS-Ingress und Grafana), noch nicht implementiert |
+| P7 | Ladehistorie und Auswertungen, Monats-/Jahresgrenzen, Herkunft und Kosten | Herkunft und Kosten je Ladepunkt in Data Insight implementiert (Migration 0007); Auswertung je Fahrzeug, EVMS-Ingress und Grafana offen |
 | P8 | Gemeinsame Hardwareabnahme, Migrationsanleitung und koordinierte Freigabe | Wartet auf P2–P7 |
 
 Der direkte Ampere-Weg ist auf beiden Softwareseiten implementiert. Die
