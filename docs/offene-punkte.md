@@ -48,6 +48,8 @@
 - F-15: Speicherladung und Wallboxen teilen den PV-Rest nach HEMS-Priorität,
   bei Gleichstand nach Geräteliste wie in der Regelung. Einstellung in Data
   Insight, ob der Hausverbrauch die Wallboxen enthält (Voreinstellung ja).
+- F-16: Reihenfolge aus der HEMS-Reihe `hems.rang_<geraet>` (Vertrag HEMS–Data
+  Insight 0.4); „Schnell“ steht wie in der Regelung vorne. EVMS sendet keine Priorität.
 - F-03, F-06: Anschlussauswahl je Fahrzeug, öffentliche Ladungen und Importe
   sind nicht Teil von V1.
 - Langzeitablage mit Data Insight. Der Vertragsentwurf umfasst Gastladungen.
@@ -57,7 +59,6 @@
 
 | ID | Frage | Blockiert |
 |---|---|---|
-| F-16 | Woher erhält Data Insight Ladepriorität und Listenposition der HEMS-Speicher je Abschnitt? Erfordert eine Erweiterung des Vertrags HEMS–Data Insight. | Herkunftssicht |
 | F-11 | Prüfzeiten und Start-/Stopp-/Phasenwechselstrategie passend zu Fahrzeug und Wallbox? | Provider |
 
 ## Hardwareabhängige Fragen

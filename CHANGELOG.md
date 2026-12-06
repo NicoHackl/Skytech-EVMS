@@ -1,5 +1,9 @@
 # Changelog
 
+## Dokumentation — 06.12.2026 (F-16)
+
+- Bilanzreihenfolge kommt aus dem HEMS-Zuteilungsrang; EVMS sendet keine Priorität mehr. Vertrag EVMS-Data-Insight 0.6, gemeinsam mit HEMS-Data-Insight 0.4.
+
 ## Dokumentation — 06.12.2026 (F-03, F-06, F-15)
 
 - Reihenfolge von Speicherladung und Wallboxen, Gleichstand und Hausverbrauchseinstellung festgelegt. Anschlussauswahl, öffentliche Ladungen und Importe aus V1 genommen. Vertrag EVMS-Data-Insight 0.5, neue Frage F-16.

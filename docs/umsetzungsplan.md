@@ -61,7 +61,7 @@ Arbeitsstände der Gegenstellen:
 
 | Wer | Was noch zu erledigen ist | Woran der Abschluss erkennbar ist |
 |---|---|---|
-| Betreiber und HEMS/EVMS | Planwechsel, Profilhelfer, Sitzung und Erkennung sind entschieden (F-02, F-04, F-12 bis F-14). Auswertung und Persistenz sind entschieden (F-05, F-07, F-09). Offen: Quelle der Speicherpriorität für die Herkunftssicht (F-16) und Provider-Strategie (F-11, hardwareabhängig). | Für jedes offene Verhalten liegt ein Beispiel mit erwartetem Ergebnis vor. |
+| Betreiber und HEMS/EVMS | Planwechsel, Profilhelfer, Sitzung und Erkennung sind entschieden (F-02, F-04, F-12 bis F-14). Auswertung und Persistenz sind entschieden (F-05, F-07, F-09). Offen ist nur noch die hardwareabhängige Provider-Strategie (F-11). | Für jedes offene Verhalten liegt ein Beispiel mit erwartetem Ergebnis vor. |
 | HEMS | Eigene Wallbox-Klasse, Formular, Profilauswahl, Ladepläne und Zeitschutz implementieren. Bestehende Ampere-Konfigurationen und Betrieb ohne EVMS prüfen. | Sollwerte, Restbudget und aktive Quelle stimmen mit den Abnahmefällen überein. |
 | Provider | Am konkreten Gerät Kennungen, Zähler, Wattstufen, Phasenwechsel und Ausfallverhalten ermitteln. Danach Felder und Quellenauswahl mit EVMS festlegen und implementieren. | Ein Anschluss akzeptiert nur seinen konfigurierten Befehlsgeber. Eine erloschene Bestätigung ermöglicht keinen Neustart. |
 | EVMS | Add-on und Einrichtung, zeitliche Fahrzeugzuordnung, Gastbetrieb, frische Rückmeldungen und Wiederanlauf implementieren. | Fahrzeugwechsel invalidiert das alte Budget. Mit demselben Fahrzeugplatz bleiben Helfer und Dashboard beim Fahrzeugtausch nutzbar. |
