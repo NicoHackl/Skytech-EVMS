@@ -1,19 +1,72 @@
 # Umsetzungsplan
 
-**Beschluss des Nutzers: 21.10.2026.** Jetzt Repository, HEMS-Vorbereitung und
-Verträge/Dokumentation; finale Implementierung und Hardwaretests nach Lieferung der go-e.
+**Gesamtstand 06.12.2026.** Der Auftrag vom 21.10.2026 sieht zuerst Planung,
+Verträge und HEMS-Vorbereitung vor. Die folgenden V1-Ziele beschreiben den
+angestrebten gemeinsamen Betrieb. Die Hardwareabnahme steht aus.
+
+## Finaler Sollzustand für V1
+
+1. Der Betreiber richtet je unabhängig steuerbarem Anschluss einen virtuellen
+   HEMS-Ladepunkt ein und verknüpft ihn im EVMS mit der physischen Wallbox.
+   EVMS verwaltet stabile Fahrzeugplätze wie `fahrzeug1` für Helfer und
+   Dashboards sowie reale Fahrzeuge mit eigenen IDs und Erkennungsmerkmalen.
+   Die 1:1-Verknüpfung gilt je Zeitraum. Beim Anstecken entsteht die Zuordnung
+   für den aktuellen Vorgang. Ein geteilter Chip allein identifiziert kein Auto.
+2. Am Ladepunkt sind Profilwahl (Wallbox oder Fahrzeug) und Zugang (bekannte
+   Fahrzeuge oder freier Modus) getrennt einstellbar. Gäste ohne eigenes
+   Fahrzeugprofil nutzen das Ladepunktprofil. Für „Überschuss“ zählt der freie
+   PV-Überschuss. „Schnell“ reserviert das wirksame Soll vorrangig, lässt
+   Netzbezug zu und belässt den Prioritätshelfer auf seinem eingestellten Wert.
+   „Optimiert“ und gemeinsame Anschlussgrenzen liegen außerhalb dieser V1.
+3. HEMS vergibt Watt, EVMS vermittelt das zuordnungsgebundene Wattbudget,
+   der Provider wählt zulässigen Strom und Phasen und setzt die Gerätefreigabe.
+   HEMS erhält die gemessene Leistung zurück. EVMS-Ausfall löst keinen
+   automatischen Wechsel des Befehlsgebers aus. Ohne EVMS sind der direkte
+   Provider-Weg und eine eigene vertragskonforme HA-Automation vorgesehen.
+4. Über Data Insight kann der Betreiber die am Ladepunkt gemessene Energie je
+   Zeitabschnitt und Sitzung nach realem Auto, Fahrzeugplatz, Anschluss, Auto
+   und Anschluss sowie für Gäste über alle Anschlüsse auswerten. Auch Gäste ohne
+   Kennung zählen mit. Spätere eindeutige Zuordnungen erhalten die Gastzulassung
+   des damaligen Vorgangs und die gemessene Gesamtsumme.
+
+[Regelung, Grenzen und Zeiten](../contract/contract_hems_evms/contract_hems_evms.md) ·
+[Fahrzeugwechsel und Gastbeispiele](datenmodell.md) ·
+[DB-Vertragsentwurf](../contract/contract_evms_data_insight/contract_evms_data_insight.md)
+
+## Arbeitspakete und Stand
 
 | Phase | Inhalt | Stand |
 |---|---|---|
 | P0 | Repository, Rollen, offene Entscheidungen und Vertragsentwürfe | Vorbereitet |
 | P1 | HEMS: drei explizite Watt-Anbindungen, Rückmeldungen, Ausfallverhalten, Tests und Formular | Implementiert und softwaregeprüft; siehe Prüfstand |
 | P2 | RFID und Watt-Ansteuerung am konkreten go-e-Modell untersuchen | Wartet auf Hardware |
-| P3 | Ladeziel- und Fahrzeugmodell präzisieren | Ausgangsmodell am 26.11.2026 festgelegt. Detailfragen siehe [offene Punkte](offene-punkte.md) |
+| P3 | Ladeziel- und Fahrzeugmodell präzisieren | Fahrzeugmodell, V1-Pläne, Grenzen und Mindestzeiten vereinbart. Offene Bedien- und Regelfragen siehe [Entscheidungsliste](offene-punkte.md) |
 | P4 | Provider: Watt-Umsetzung, Phasenwechsel, Quellenauswahl, RFID-Scan-Erkennung | Entwurf, noch nicht implementiert |
 | P5 | EVMS: Add-on, Ingress, Fahrzeugverwaltung, Zuordnung, Routing und Wiederanlauf | Entwurf, noch nicht implementiert |
 | P6 | Data Insight: Rolle, Migrationen, Schreibfunktionen, Leseansichten; EVMS-Puffer | Entwurf, noch nicht implementiert |
 | P7 | Ladehistorie und Auswertungen, Monats-/Jahresgrenzen | Entwurf, Umfang noch abzustimmen |
 | P8 | Gemeinsame Hardwareabnahme, Migrationsanleitung und koordinierte Freigabe | Wartet auf P2–P7 |
+
+Der direkte Ampere-Weg ist auf beiden Softwareseiten implementiert. Die
+HEMS-Watt-Anbindung ist softwaregeprüft, der Watt-Empfänger des Providers,
+das EVMS-Add-on und die EVMS-Datenbankmigration sind Entwürfe. Der Ampere-Weg
+und die drei neuen Watt-Wege benötigen jeweils die passende Hardwareabnahme.
+
+Arbeitsstände der Gegenstellen:
+[HEMS-Ladepunkt](https://github.com/NicoHackl/SkytechHEMS/blob/claude/main/docs/device_classes/charging.md) ·
+[Provider und Hardware](https://github.com/NicoHackl/Skytech-HEMS-Wallbox-Provider/blob/agent/main/docs/evms-plan.md) ·
+[Data-Insight-Historie](https://github.com/NicoHackl/Skytech-Data-Insight/blob/agent/main/docs/roadmap.md#geplante-evms-anbindung).
+
+## Vom Plan zur Freigabe
+
+| Wer | Was noch zu erledigen ist | Woran der Abschluss erkennbar ist |
+|---|---|---|
+| Betreiber und HEMS/EVMS | Zuerst Rampen beim Planwechsel, danach Helferliste, Bedienung je Vorgang sowie Sitzungs- und Zuordnungsregeln klären. | Für jedes offene Verhalten liegt ein Beispiel mit erwartetem Ergebnis vor. |
+| HEMS | Eigene Wallbox-Klasse, Formular, Profilauswahl, Ladepläne und Zeitschutz implementieren. Bestehende Ampere-Konfigurationen und Betrieb ohne EVMS prüfen. | Sollwerte, Restbudget und aktive Quelle stimmen mit den Abnahmefällen überein. |
+| Provider | Am konkreten Gerät Kennungen, Zähler, Wattstufen, Phasenwechsel und Ausfallverhalten ermitteln. Danach Felder und Quellenauswahl mit EVMS festlegen und implementieren. | Ein Anschluss akzeptiert nur seinen konfigurierten Befehlsgeber. Eine erloschene Bestätigung ermöglicht keinen Neustart. |
+| EVMS | Add-on und Einrichtung, zeitliche Fahrzeugzuordnung, Gastbetrieb, frische Rückmeldungen und Wiederanlauf implementieren. | Fahrzeugwechsel invalidiert das alte Budget. Mit demselben Fahrzeugplatz bleiben Helfer und Dashboard beim Fahrzeugtausch nutzbar. |
+| Data Insight und EVMS | Schema, Rechte und Übertragung konkretisieren. Migrationen, Puffer, Wiederholung, Korrekturen und Leseansichten umsetzen. | Bei Wiederholung, nach Ausfall und nach Wiederherstellung stimmen Sitzungen und Summen. |
+| Alle vier Projekte | Paarverträge wortgleich abgleichen, die drei Watt-Wege einzeln testen und die Ergebnisse für Modell und Firmware dokumentieren. | Für jeden freigegebenen Weg liegen Software- und Hardwareprüfungen, bekannte Grenzen und eine Anleitung zur bewussten Migration vor. |
 
 ## Abnahme vor Freigabe
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## Dokumentation — 06.12.2026
+
+- Gesamtplan für V1 mit Entscheidungsstand, Zuständigkeiten und Abnahmefällen aktualisiert. Der DB-Vertragsentwurf umfasst Gastladungen und rückwirkende Zuordnungen.
+
 ## Dokumentation — 04.12.2026
 
 - Ausnahme von der Mindestauszeit beim Wechsel von „Überschuss“ auf „Schnell“ im V1-Plan festgelegt.

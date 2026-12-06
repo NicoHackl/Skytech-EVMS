@@ -1,6 +1,6 @@
 # Offene Punkte
 
-**Stand: 26.11.2026. Keine offene Frage gilt als stillschweigend entschieden.**
+**Stand: 06.12.2026. Keine offene Frage gilt als stillschweigend entschieden.**
 
 ## Bereits entschieden
 
@@ -19,7 +19,10 @@
 - Für V1 sind technische und profilabhängige Mindestleistung sowie die beiden
   ladepunktgebundenen Mindestzeiten einschließlich der Ausnahme beim Wechsel auf „Schnell“ festgelegt. [Startschwelle und Zeitschutz](../contract/contract_hems_evms/contract_hems_evms.md#startschwelle-und-zeitschutz-der-geplanten-wallbox-klasse-v1).
 - Auch die [maximale Ladeleistung](../contract/contract_hems_evms/contract_hems_evms.md#maximale-ladeleistung-v1) ist für V1 festgelegt. Die Profilwahl bestimmt die Quelle des optionalen fachlichen Limits.
-- Langzeitablage mit Data Insight.
+- „Schnell“ reserviert nach Sollleistung, „Überschuss“ verwendet PV-Überschuss.
+  „Optimiert“ mit Energie-, Reichweiten- und Zeitvorgaben sowie dynamischen
+  Tarifen ist zurückgestellt (F-08). Eine spätere Einbindung des Energy Pilot bleibt offen.
+- Langzeitablage mit Data Insight. Der Vertragsentwurf umfasst Gastladungen.
 - go-e noch nicht geliefert; Modell und Firmware sind nicht bekannt.
 
 ## Fachliche Entscheidungen vor EVMS-Implementierung
@@ -32,7 +35,9 @@
 | F-05 | Zusätzlich zur gemessenen Wallboxenergie auch Batterieenergie, PV/Netz/Speicher, Kosten? Welche Bilanzierungsregel? | Auswertung |
 | F-06 | Öffentliche Ladungen und Importe später erforderlich? | Erweiterungen |
 | F-07 | Auswertungen direkt im EVMS, Grafana ergänzend? | Oberfläche |
-| F-08 | Ladeziele/Abfahrtszeiten bereits im Erstumfang? Wie werden sie Energy Pilot zugänglich? | Planungserweiterung |
+| F-12 | Beim Wechsel von „Überschuss“ auf „Schnell“ während des Ladens direkt von 3 auf 8 kW oder mit Hochregelzeit und Schrittweite? Welche Rampe und Verteilung gelten beim Rückwechsel? | HEMS-Sollwert und Testfälle |
+| F-13 | Welche Quelle, Einheit und Vorgabe bei fehlendem oder ungültigem Helfer gilt je Einstellung? Wie zeigen HEMS und EVMS das aktive Profil an und wie wird es für eine Sitzung übersteuert? | Helferliste und Übergabe |
+| F-14 | Beginnt ein Auto als Gast und wird später erkannt: Ab wann gelten sein Plan, seine Zuordnung und die historische Zuordnung der bereits gemessenen Abschnitte? | Zuordnungswechsel |
 | F-09 | Konfiguration dauerhaft in Data Insight, lokaler Betriebsstand/Puffer: Speichergrenze und Wiederanlauf? | Persistenz |
 | F-11 | Prüfzeiten und Start-/Stopp-/Phasenwechselstrategie passend zu Fahrzeug und Wallbox? | Provider |
 

@@ -1,6 +1,6 @@
 # Fahrzeuge, Ladepunkte und Ladehistorie
 
-**Planungsstand 26.11.2026.** EVMS verwaltet die Zuordnungen. Die Langzeitablage
+**Planungsstand 06.12.2026.** EVMS verwaltet die Zuordnungen. Die Langzeitablage
 mit Data Insight ist vorgesehen.
 
 | Objekt | Beispiel | Bedeutung |
@@ -47,4 +47,4 @@ Eine Sitzungssumme allein genügt dafür nicht. Wiederholte Übertragung derselb
 Abschnitte darf keine Doppelzählung erzeugen.
 
 Die Datenbankmigration und tatsächlichen Funktionssignaturen sind noch nicht implementiert.
-Der bestehende [Data-Insight-Vertrag](../contract/contract_evms_data_insight/contract_evms_data_insight.md) beschreibt den bisherigen Entwurf ohne Gastbetrieb. Für die geplante Gast- und Fahrzeugplatzhistorie ist vor der Umsetzung ein gemeinsames Arbeitspaket mit Data Insight erforderlich.
+Der [Data-Insight-Vertragsentwurf](../contract/contract_evms_data_insight/contract_evms_data_insight.md) umfasst die Gast- und Fahrzeugplatzhistorie. Offen sind das konkrete Schema, Übertragungsfunktionen und Wiederherstellungstests.
