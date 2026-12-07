@@ -1,5 +1,9 @@
 # Changelog
 
+## Dokumentation — 07.12.2026 (Provider-Empfänger)
+
+- Vertrag EVMS-Provider 0.4 und Watt-Ladeprotokoll 1: Der Provider nimmt EVMS-Budgets aus `anschluesse` an (Befehlsweg „Skytech EVMS“, Provider D-008), prüft die HEMS-Deckung und meldet nach Protokoll 1 zurück; RFID-Scan noch leer.
+
 ## Dokumentation — 07.12.2026 (Feldschema Provider)
 
 - Vertrag EVMS-Provider 0.4: Feldschema nach Watt-Ladeprotokoll 1 mit EVMS als Befehlsgeber, Anschluss-Präfix, Budget in `anschluesse`, RFID-Scan-Feld und Standardwerte der Umrechnung Watt → Strom/Phasen.
