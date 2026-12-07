@@ -1,5 +1,9 @@
 # Changelog
 
+## Dokumentation — 07.12.2026 (Ampere veraltet)
+
+- P4 umfasst jetzt auch das Entfernen des Ampere-Wegs in allen Gegenstellen (HEMS D-074). Annahmen der Herkunftssicht vom User bestätigt (Vertrag EVMS-Data-Insight 0.7).
+
 ## Dokumentation — 06.12.2026 (Herkunft umgesetzt)
 
 - Wallbox-Energie für die Herkunft kommt vom HEMS (Zählerstand `<prefix>_energie_wh` im Watt-Ladeprotokoll, das EVMS reicht ihn durch); Bilanz in 15-min-Abschnitten. Vertrag EVMS-Data-Insight 0.7; Data Insight hat Sicht und Tarifliste umgesetzt. HEMS-Zuteilungsrang und Wallbox-Energie (Vertrag HEMS-Data-Insight 0.5) sind implementiert.
