@@ -1,5 +1,9 @@
 # Changelog
 
+## Dokumentation — 07.12.2026 (Feldschema Provider)
+
+- Vertrag EVMS-Provider 0.4: Feldschema nach Watt-Ladeprotokoll 1 mit EVMS als Befehlsgeber, Anschluss-Präfix, Budget in `anschluesse`, RFID-Scan-Feld und Standardwerte der Umrechnung Watt → Strom/Phasen.
+
 ## Dokumentation — 07.12.2026 (Kennzeichen aus dem HEMS)
 
 - Vertrag EVMS-Data-Insight: Ob eine Wallbox im Hausverbrauch steckt, meldet jetzt das HEMS je Gerät; die Einstellung in Data Insight entfällt.

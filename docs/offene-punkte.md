@@ -62,6 +62,11 @@
   Revision. Aufbewahrung unbegrenzt, Energie je Vorgang und Tag festgeschrieben.
   [Vertrag 0.8](../contract/contract_evms_data_insight/contract_evms_data_insight.md#datenmodell-und-funktionen-08-data-insight-implementiert).
 - HEMS D-074 (07.12.2026): Ampere-Weg veraltet, entfällt mit der Watt-Umsetzung im Provider (P4).
+- Feldschema EVMS–Provider (07.12.2026): Watt-Ladeprotokoll 1 mit EVMS als Befehlsgeber,
+  Anschluss über das Präfix im Provider, Budget in `sensor.evms_schnittstelle` → `anschluesse`.
+  Umrechnung Watt → Strom/Phasen nach der HEMS-Regel als Standardwerte (Sperrzeit 300 s,
+  Spannung gemessen sonst 230 V, Strom abgerundet); F-11 prüft sie nur noch an der Hardware.
+  [Vertrag 0.4](../contract/contract_evms_wallbox_provider/contract_evms_wallbox_provider.md).
 - F-03, F-06: Anschlussauswahl je Fahrzeug, öffentliche Ladungen und Importe
   sind nicht Teil von V1.
 - Langzeitablage mit Data Insight. Der Vertragsentwurf umfasst Gastladungen.
@@ -71,7 +76,7 @@
 
 | ID | Frage | Blockiert |
 |---|---|---|
-| F-11 | Prüfzeiten und Start-/Stopp-/Phasenwechselstrategie passend zu Fahrzeug und Wallbox? | Provider |
+| F-11 | Prüfzeiten und Start-/Stopp-/Phasenwechselstrategie passend zu Fahrzeug und Wallbox? Standardwerte festgelegt (Vertrag EVMS–Provider 0.4), Prüfung an der Hardware | Provider |
 
 F-11 umfasst seit 06.12.2026 auch die Umrechnung Watt → Strom/Phasen und die
 Ermittlung der Istleistung. Beides liegt vollständig beim Wallbox-Provider; EVMS
