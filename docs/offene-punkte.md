@@ -61,7 +61,14 @@
   Batteriekapazität, Hersteller und Modell, Icon und Farbe. Korrekturen nur im EVMS als
   Revision. Aufbewahrung unbegrenzt, Energie je Vorgang und Tag festgeschrieben.
   [Vertrag 0.8](../contract/contract_evms_data_insight/contract_evms_data_insight.md#datenmodell-und-funktionen-08-data-insight-implementiert).
-- HEMS D-074 (07.12.2026): Ampere-Weg veraltet, entfällt mit der Watt-Umsetzung im Provider (P4).
+- HEMS D-074 (07.12.2026): Ampere-Weg entfernt – auf Entscheidung „jetzt entfernen“ im selben
+  Arbeitspaket in HEMS, Provider (D-009), Energy Pilot und Powerflow Card.
+- P5b (Entscheidungen 07.12.2026): Verknüpfung Provider-Anschluss ↔ HEMS-Ladepunkt auf einer
+  neuen EVMS-Seite „Ladepunkte“; die Fahrzeugplatz-Helfer `input_*.evms_fahrzeugN_*` legt der
+  Betreiber an, fehlt einer, gilt ein im EVMS hinterlegter Ersatzwert je Platz (Freigabe nie
+  ersetzt); nach einem EVMS-Neustart mit unveränderter Provider-Zuordnung und gestecktem
+  Fahrzeug wird der Vorgang mit derselben Fahrzeugzuordnung fortgesetzt, an das HEMS geht
+  eine neue EVMS-`zuordnung_id` (Budget beginnt neu).
 - Feldschema EVMS–Provider (07.12.2026): Watt-Ladeprotokoll 1 mit EVMS als Befehlsgeber,
   Anschluss über das Präfix im Provider, Budget in `sensor.evms_schnittstelle` → `anschluesse`.
   Umrechnung Watt → Strom/Phasen nach der HEMS-Regel als Standardwerte (Sperrzeit 300 s,

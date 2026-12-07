@@ -41,16 +41,16 @@ angestrebten gemeinsamen Betrieb. Die Hardwareabnahme steht aus.
 | P1 | HEMS: drei explizite Watt-Anbindungen, Rückmeldungen, Ausfallverhalten, Tests und Formular; Geräteklasse Wallbox | Implementiert und softwaregeprüft; Wallbox-Klasse 1a–1d umgesetzt (HEMS D-073), Zuteilungsrang und Wallbox-Energie für Data Insight |
 | P2 | RFID und Watt-Ansteuerung am konkreten go-e-Modell untersuchen | Wartet auf Hardware |
 | P3 | Ladeziel- und Fahrzeugmodell präzisieren | Fahrzeugmodell, V1-Pläne, Grenzen und Mindestzeiten vereinbart. Offene Bedien- und Regelfragen siehe [Entscheidungsliste](offene-punkte.md) |
-| P4 | Provider: Watt-Umsetzung, Phasenwechsel, Quellenauswahl, RFID-Scan-Erkennung, Zählerstand `energie_wh`; dazu Entfernen des Ampere-Wegs in HEMS, Provider, Energy Pilot und Powerflow Card (HEMS D-074) | Entwurf, noch nicht implementiert |
+| P4 | Provider: Watt-Umsetzung, Phasenwechsel, Quellenauswahl, RFID-Scan-Erkennung, Zählerstand `energie_wh`; dazu Entfernen des Ampere-Wegs in HEMS, Provider, Energy Pilot und Powerflow Card (HEMS D-074) | **Software fertig 07.12.2026** (Provider D-008/D-009, Ampere-Weg überall entfernt); RFID-Scan noch leer, Hardware offen |
 | P5 | EVMS: Add-on, Ingress, Fahrzeugverwaltung, Zuordnung, Routing und Wiederanlauf | **P5a fertig 07.12.2026:** Add-on 0.1.0, Fahrzeuge, Merkmale, Plätze, lokale Ablage mit Revisionen und Postausgang, Übertragung nach Data Insight. **P5b offen** (nach P2): Provider-Kopplung, Ladevorgänge, Routing der Wattbudgets, `sensor.evms_schnittstelle`, Fahrzeughelfer, Wiederanlauf |
 | P6 | Data Insight: Rolle, Migrationen, Schreibfunktionen, Leseansichten; EVMS-Puffer | **Fertig 07.12.2026** (Data Insight Migration 0008, D-029); Puffer im EVMS umgesetzt |
 | P7 | Ladehistorie und Auswertungen, Monats-/Jahresgrenzen, Herkunft und Kosten | **Fertig 07.12.2026** ohne echte Vorgänge: Herkunft und Kosten (DI Migration 0007), Tagessummen je Vorgang (0008), Grafana-Dashboard „Skytech Laden“, EVMS-Seite „Ladeenergie“ je Monat. Daten entstehen erst mit P5b |
 | P8 | Gemeinsame Hardwareabnahme, Migrationsanleitung und koordinierte Freigabe | Wartet auf P2–P7 |
 
-Der direkte Ampere-Weg ist auf beiden Softwareseiten implementiert. Die
-HEMS-Watt-Anbindung ist softwaregeprüft, das EVMS-Add-on (P5a) und die
-EVMS-Datenbankmigration sind implementiert; der Watt-Empfänger des Providers ist Entwurf. Der Ampere-Weg
-und die drei neuen Watt-Wege benötigen jeweils die passende Hardwareabnahme.
+Den direkten Ampere-Weg gibt es seit 07.12.2026 nicht mehr (HEMS D-074). Die
+HEMS-Watt-Anbindung, der Watt-Empfänger des Providers (Befehlswege `hems_watt` und `evms`),
+das EVMS-Add-on (P5a) und die EVMS-Datenbankmigration sind implementiert. Die drei Watt-Wege
+benötigen jeweils die passende Hardwareabnahme.
 
 Arbeitsstände der Gegenstellen:
 [HEMS-Ladepunkt](https://github.com/NicoHackl/SkytechHEMS/blob/claude/main/docs/device_classes/charging.md) ·
@@ -70,9 +70,8 @@ Arbeitsstände der Gegenstellen:
 
 ## Abnahme vor Freigabe
 
-Alle drei Wege separat prüfen. Bestandsanlagen bleiben bis zur bewussten Migration
-auf ihrem bisherigen Weg. Das HEMS allein macht aus dem bisherigen Ampere-Provider
-keinen Watt-Empfänger. Fehlende neue Rückmeldung blockiert die neue HEMS-Anbindung.
+Alle drei Wege separat prüfen. Ampere-Bestandsgeräte meldet das HEMS als ungültig; der
+Betreiber legt sie als Wallbox neu an. Fehlende Rückmeldung blockiert die HEMS-Anbindung.
 
 Die HEMS-Schnittstelle zur Freigabe des neuen Budgets wird mit Mock-Gegenstellen
 getestet. Das bestätigt weder die reale Phasenumschaltung noch RFID oder Energiezähler.

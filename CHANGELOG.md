@@ -1,5 +1,10 @@
 # Changelog
 
+## Dokumentation — 07.12.2026 (Ampere-Weg entfernt, P5b-Entscheidungen)
+
+- Watt-Ladeprotokoll: Den Ampere-Weg gibt es nicht mehr (HEMS D-074, Provider D-009); Plan P4 in Software fertig.
+- Entscheidungen für P5b festgehalten: Seite „Ladepunkte“, Fahrzeugplatz-Helfer mit EVMS-Ersatzwerten, Fortsetzen des Vorgangs nach Neustart.
+
 ## Dokumentation — 07.12.2026 (Provider-Empfänger)
 
 - Vertrag EVMS-Provider 0.4 und Watt-Ladeprotokoll 1: Der Provider nimmt EVMS-Budgets aus `anschluesse` an (Befehlsweg „Skytech EVMS“, Provider D-008), prüft die HEMS-Deckung und meldet nach Protokoll 1 zurück; RFID-Scan noch leer.
