@@ -1,5 +1,9 @@
 # Changelog
 
+## Dokumentation — 07.12.2026 (Kennzeichen aus dem HEMS)
+
+- Vertrag EVMS-Data-Insight: Ob eine Wallbox im Hausverbrauch steckt, meldet jetzt das HEMS je Gerät; die Einstellung in Data Insight entfällt.
+
 ## 0.1.0 — 07.12.2026 (P5a)
 
 - Erstes installierbares Add-on „Skytech EVMS“ mit Ingress (Panel „EVMS“, Icon Ladestation): Fahrzeuge (Name, Kennzeichen, Batteriekapazität, Hersteller und Modell, Icon, Farbe, archivieren), Erkennungsmerkmale (RFID-Chip, Fahrzeugkennung; die Kennung bleibt im Add-on) und Fahrzeugplätze mit Verlauf.
