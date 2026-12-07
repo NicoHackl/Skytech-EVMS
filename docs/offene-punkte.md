@@ -60,7 +60,7 @@
   EVMS sendet nur Vorgänge und Zuordnungen. Fahrzeugfelder: Name, Kennzeichen,
   Batteriekapazität, Hersteller und Modell, Icon und Farbe. Korrekturen nur im EVMS als
   Revision. Aufbewahrung unbegrenzt, Energie je Vorgang und Tag festgeschrieben.
-  [Vertrag 0.8](../contract/contract_evms_data_insight/contract_evms_data_insight.md#datenmodell-und-funktionen-entwurf-08).
+  [Vertrag 0.8](../contract/contract_evms_data_insight/contract_evms_data_insight.md#datenmodell-und-funktionen-08-data-insight-implementiert).
 - HEMS D-074 (07.12.2026): Ampere-Weg veraltet, entfällt mit der Watt-Umsetzung im Provider (P4).
 - F-03, F-06: Anschlussauswahl je Fahrzeug, öffentliche Ladungen und Importe
   sind nicht Teil von V1.

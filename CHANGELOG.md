@@ -1,5 +1,9 @@
 # Changelog
 
+## Dokumentation — 07.12.2026 (Data Insight P6)
+
+- Data Insight hat die EVMS-Anbindung umgesetzt (Rolle `skytech_evms`, Migration 0008). Vertrag EVMS-Data-Insight 0.8: Status aktualisiert.
+
 ## Dokumentation — 07.12.2026 (Datenmodell Data Insight)
 
 - Vertrag EVMS-Data-Insight 0.8: Tabellen, Funktionen und Sichten festgelegt. Energie je Vorgang aus der HEMS-Reihe, Fahrzeugfelder, Korrekturen nur im EVMS, unbegrenzte Aufbewahrung mit Tagessummen. Keine rohe RFID-UID in Data Insight.

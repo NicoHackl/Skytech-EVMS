@@ -66,5 +66,5 @@ Datenlücken werden getrennt gekennzeichnet. Die Minutenwerte erlauben eine Auft
 Tages-, Monats- und Jahresgrenzen. Nach Abschluss hält Data Insight die Energie je Vorgang
 und Berliner Tag fest. Korrekturen nur im EVMS, jede als Revision; Aufbewahrung unbegrenzt.
 
-Tabellen, Funktionen und Sichten: [Vertrag EVMS–Data Insight 0.8](../contract/contract_evms_data_insight/contract_evms_data_insight.md#datenmodell-und-funktionen-entwurf-08).
-Noch nicht implementiert.
+Tabellen, Funktionen und Sichten: [Vertrag EVMS–Data Insight 0.8](../contract/contract_evms_data_insight/contract_evms_data_insight.md#datenmodell-und-funktionen-08-data-insight-implementiert).
+Data-Insight-Seite implementiert (D-029); EVMS-Add-on folgt.
