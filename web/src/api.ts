@@ -1,5 +1,5 @@
 import type {
-  AddonInfo, Fahrzeug, FahrzeugEntwurf, Ladepunkt, Merkmal, MerkmalEntwurf, Platz, PlatzEintrag, Status,
+  AddonInfo, Auswertung, Fahrzeug, FahrzeugEntwurf, Ladepunkt, Merkmal, MerkmalEntwurf, Platz, PlatzEintrag, Status,
 } from './types'
 
 /* Einziger Ort mit fetch. Relative Pfade ohne führenden Schrägstrich, weil die
@@ -42,5 +42,6 @@ export const api = {
   plaetze: () => request<{ plaetze: Platz[] }>('/plaetze').then((b) => b.plaetze),
   platzZuordnen: (eintrag: { platz: string; fahrzeug_id: string | null }) =>
     request<PlatzEintrag>('/plaetze', send('POST', eintrag)),
+  auswertung: (monat: string) => request<Auswertung>(`/auswertung?monat=${encodeURIComponent(monat)}`),
   ladepunkte: () => request<{ ladepunkte: Ladepunkt[]; hems_erreichbar: boolean }>('/ladepunkte'),
 }

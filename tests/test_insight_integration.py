@@ -57,6 +57,10 @@ def test_abgleich_gegen_data_insight(tmp_path):
         # Wiederholung derselben Revision ändert nichts (idempotent).
         store.save_vehicle(vw, {"name": "VW ID7 Nico", "kapazitaet_kwh": 77})
         await sync.tick()
+        # Monatsauswertung: die Abfrage läuft gegen die echten Sichten (noch ohne Vorgänge leer).
+        from datetime import date
+        summary = await sync.month_summary(date(2026, 12, 1), date(2027, 1, 1))
+        assert summary == {"fahrzeuge": [], "ladepunkte": [], "plaetze": [], "gaeste": []}
         await sync.close()
         await admin.close()
 

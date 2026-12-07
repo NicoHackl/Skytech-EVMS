@@ -85,6 +85,40 @@ class InsightClient:
             return "ok"
         raise InsightRejected(f"Unbekannte Art {kind!r}")
 
+    async def month_summary(self, first_day: Any, next_month: Any) -> dict[str, list[dict[str, Any]]]:
+        """Summen je Fahrzeug, Ladepunkt, Platz und Gastkennung für einen Berliner Monat
+        aus `v_evms_vorgang_tag` (Vertrag 0.8)."""
+        groups = {
+            "fahrzeuge": "coalesce(fahrzeug_name, 'Gast')",
+            "ladepunkte": "ladepunkt",
+            "plaetze": "platz",
+            "gaeste": "CASE WHEN fahrzeug_id IS NULL THEN coalesce(merkmal_id, '') END",
+        }
+        result: dict[str, list[dict[str, Any]]] = {}
+        for key, expression in groups.items():
+            rows = await self._fetch(
+                f"SELECT {expression} AS gruppe, sum(energie_kwh), sum(pv_kwh), sum(speicher_kwh), sum(netz_kwh), "
+                "sum(kosten_dynamisch_eur), sum(kosten_festpreis_eur), count(DISTINCT vorgang_id), "
+                "bool_and(bestimmbar) "
+                "FROM skytech.v_evms_vorgang_tag WHERE tag >= %s AND tag < %s "
+                f"GROUP BY 1 HAVING {expression} IS NOT NULL ORDER BY 2 DESC",
+                (first_day, next_month))
+            result[key] = [{"gruppe": r[0], "energie_kwh": r[1], "pv_kwh": r[2], "speicher_kwh": r[3],
+                            "netz_kwh": r[4], "kosten_dynamisch_eur": r[5], "kosten_festpreis_eur": r[6],
+                            "vorgaenge": r[7], "bestimmbar": r[8]} for r in rows]
+        return result
+
+    async def _fetch(self, query: str, params: tuple = ()) -> list[tuple]:
+        if self._conn is None:
+            raise InsightError("Nicht verbunden")
+        try:
+            async with self._conn.cursor() as cursor:
+                await cursor.execute(query, params)
+                return await cursor.fetchall()
+        except psycopg.Error as exc:
+            await self.close()
+            raise InsightError(_query_reason(exc)) from None
+
     async def _fetchval(self, query: str, params: tuple = ()) -> Any:
         if self._conn is None:
             raise InsightError("Nicht verbunden")

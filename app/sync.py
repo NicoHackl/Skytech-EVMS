@@ -82,6 +82,18 @@ class InsightSync:
         finally:
             self.store.confirm(confirmed)
 
+    async def month_summary(self, first_day: Any, next_month: Any) -> dict[str, Any]:
+        """Monatsauswertung aus Data Insight; wirft InsightError, wenn es nicht erreichbar ist."""
+        if not self.status.konfiguriert:
+            raise InsightError(self.status.grund or "Data Insight nicht eingerichtet")
+        if self.client is None:
+            host = await self._resolve_host()
+            if not host:
+                raise InsightError("Add-on Skytech Data Insight nicht gefunden")
+            self.client = self._client_factory(InsightSettings(host, self._port, self._password))
+        await self.client.connect()
+        return await self.client.month_summary(first_day, next_month)
+
     async def close(self) -> None:
         if self.client is not None:
             await self.client.close()

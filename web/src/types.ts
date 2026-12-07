@@ -59,6 +59,27 @@ export interface Ladepunkt {
   grund: string | null
 }
 
+export interface AuswertungZeile {
+  gruppe: string
+  energie_kwh: number | null
+  pv_kwh: number | null
+  speicher_kwh: number | null
+  netz_kwh: number | null
+  kosten_dynamisch_eur: number | null
+  kosten_festpreis_eur: number | null
+  vorgaenge: number
+  bestimmbar: boolean | null
+}
+
+export interface Auswertung {
+  monat: string
+  fahrzeuge: AuswertungZeile[]
+  ladepunkte: AuswertungZeile[]
+  plaetze: AuswertungZeile[]
+  /** gruppe = Merkmal-ID der Gastkennung, leer = ohne Kennung. */
+  gaeste: AuswertungZeile[]
+}
+
 export interface Status {
   insight: {
     konfiguriert: boolean

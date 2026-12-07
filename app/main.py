@@ -8,6 +8,7 @@ Kopplung und sensor.evms_schnittstelle folgen mit der Hardware (EVMS-Plan P2/P4/
 from __future__ import annotations
 
 import asyncio
+import datetime
 import json
 import logging
 import os
@@ -18,6 +19,7 @@ from aiohttp import web
 
 from store import NotFound, Store, StoreError
 from supervisor_client import SupervisorClient, evms_charge_points
+from insight_client import InsightError
 from sync import InsightSync
 
 log = logging.getLogger("evms")
@@ -27,6 +29,7 @@ OPTIONS_PATH = Path(os.environ.get("EVMS_OPTIONS_PATH", str(DATA_DIR / "options.
 STATIC_DIR = Path(__file__).parent / "static"
 SYNC_INTERVAL_S = 60
 PORT = 8099
+APP_KEY: web.AppKey = web.AppKey("evms")
 
 
 def load_options(path: Path = OPTIONS_PATH) -> dict[str, Any]:
@@ -164,8 +167,23 @@ class EvmsApp:
         attributes = await self.supervisor.hems_interface()
         return json_response({"ladepunkte": evms_charge_points(attributes), "hems_erreichbar": attributes is not None})
 
+    async def handle_summary(self, request: web.Request) -> web.Response:
+        """Monatsauswertung (Berliner Monat `monat=JJJJ-MM`) aus Data Insight."""
+        month = request.query.get("monat") or datetime.date.today().strftime("%Y-%m")
+        try:
+            first = datetime.date.fromisoformat(f"{month}-01")
+        except ValueError:
+            return error_response("monat als JJJJ-MM erwartet.", 400)
+        following = (first.replace(day=28) + datetime.timedelta(days=4)).replace(day=1)
+        try:
+            summary = await self.sync.month_summary(first, following)
+        except InsightError as exc:
+            return error_response(str(exc), 503)
+        return json_response({"monat": month, **summary}, 200)
+
     def build(self) -> web.Application:
         app = web.Application()
+        app[APP_KEY] = self
         app.on_startup.append(self._on_startup)
         app.on_cleanup.append(self._on_cleanup)
         app.router.add_get("/", self.handle_index)
@@ -181,6 +199,7 @@ class EvmsApp:
         app.router.add_get("/api/plaetze", self.handle_places)
         app.router.add_post("/api/plaetze", self.handle_assign_place)
         app.router.add_get("/api/ladepunkte", self.handle_charge_points)
+        app.router.add_get("/api/auswertung", self.handle_summary)
         if (STATIC_DIR / "assets").is_dir():
             app.router.add_static("/assets", STATIC_DIR / "assets")
         return app

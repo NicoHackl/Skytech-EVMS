@@ -44,7 +44,7 @@ angestrebten gemeinsamen Betrieb. Die Hardwareabnahme steht aus.
 | P4 | Provider: Watt-Umsetzung, Phasenwechsel, Quellenauswahl, RFID-Scan-Erkennung, Zählerstand `energie_wh`; dazu Entfernen des Ampere-Wegs in HEMS, Provider, Energy Pilot und Powerflow Card (HEMS D-074) | Entwurf, noch nicht implementiert |
 | P5 | EVMS: Add-on, Ingress, Fahrzeugverwaltung, Zuordnung, Routing und Wiederanlauf | **P5a fertig 07.12.2026:** Add-on 0.1.0, Fahrzeuge, Merkmale, Plätze, lokale Ablage mit Revisionen und Postausgang, Übertragung nach Data Insight. **P5b offen** (nach P2): Provider-Kopplung, Ladevorgänge, Routing der Wattbudgets, `sensor.evms_schnittstelle`, Fahrzeughelfer, Wiederanlauf |
 | P6 | Data Insight: Rolle, Migrationen, Schreibfunktionen, Leseansichten; EVMS-Puffer | **Fertig 07.12.2026** (Data Insight Migration 0008, D-029); Puffer im EVMS umgesetzt |
-| P7 | Ladehistorie und Auswertungen, Monats-/Jahresgrenzen, Herkunft und Kosten | Herkunft und Kosten je Ladepunkt in Data Insight implementiert (Migration 0007); Auswertung je Fahrzeug, EVMS-Ingress und Grafana offen |
+| P7 | Ladehistorie und Auswertungen, Monats-/Jahresgrenzen, Herkunft und Kosten | **Fertig 07.12.2026** ohne echte Vorgänge: Herkunft und Kosten (DI Migration 0007), Tagessummen je Vorgang (0008), Grafana-Dashboard „Skytech Laden“, EVMS-Seite „Ladeenergie“ je Monat. Daten entstehen erst mit P5b |
 | P8 | Gemeinsame Hardwareabnahme, Migrationsanleitung und koordinierte Freigabe | Wartet auf P2–P7 |
 
 Der direkte Ampere-Weg ist auf beiden Softwareseiten implementiert. Die

@@ -53,3 +53,28 @@ def test_ladepunkte_nur_mit_anbindung_evms():
                            "carport": {"anbindung": "wallbox_provider"}}}
     assert [p["prefix"] for p in evms_charge_points(attrs)] == ["garage"]
     assert evms_charge_points(None) == [] and evms_charge_points({"ladeziele": []}) == []
+
+
+def test_auswertung_monat_und_fehler(tmp_path):
+    async def scenario(client):
+        app = client.server.app[main.APP_KEY]
+        calls = []
+
+        async def summary(first, following):
+            calls.append((first.isoformat(), following.isoformat()))
+            return {"fahrzeuge": [{"gruppe": "VW", "energie_kwh": 12.5}], "ladepunkte": [], "plaetze": [], "gaeste": []}
+
+        app.sync.month_summary = summary
+        body = await (await client.get("/api/auswertung?monat=2026-12")).json()
+        assert body["monat"] == "2026-12" and body["fahrzeuge"][0]["energie_kwh"] == 12.5
+        assert calls == [("2026-12-01", "2027-01-01")]
+        assert (await client.get("/api/auswertung?monat=12.2026")).status == 400
+
+        async def broken(first, following):
+            from insight_client import InsightError
+            raise InsightError("Data Insight nicht erreichbar")
+
+        app.sync.month_summary = broken
+        response = await client.get("/api/auswertung?monat=2026-11")
+        assert response.status == 503 and "nicht erreichbar" in (await response.json())["error"]
+    _run(tmp_path, scenario)

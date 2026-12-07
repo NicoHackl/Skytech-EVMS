@@ -9,7 +9,8 @@ Python 3.11 mit aiohttp (`app/`), Oberfläche React + TypeScript + Vite (`web/`,
 in `/data/evms.json` (atomar geschrieben) samt Postausgang; `sync.py` überträgt ihn jede
 Minute und nach jeder Änderung über `insight_client.py` (Rolle `skytech_evms`) nach Data
 Insight. `supervisor_client.py` liest nur: Add-on-Angaben, den Data-Insight-Host und
-`sensor.hems_schnittstelle` für die Ladepunkte mit Anbindung EVMS. Keine Schreibvorgänge
+`sensor.hems_schnittstelle` für die Ladepunkte mit Anbindung EVMS. Die Seite „Ladeenergie“
+liest die Monatssummen aus `v_evms_vorgang_tag` (`GET api/auswertung?monat=JJJJ-MM`). Keine Schreibvorgänge
 in Home Assistant, kein `sensor.evms_schnittstelle` vor P5b.
 
 ```text
