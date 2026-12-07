@@ -1,6 +1,6 @@
 # Offene Punkte
 
-**Stand: 06.12.2026. Keine offene Frage gilt als stillschweigend entschieden.**
+**Stand: 07.12.2026. Keine offene Frage gilt als stillschweigend entschieden.**
 
 ## Bereits entschieden
 
@@ -56,6 +56,12 @@
   Rückmeldung; EVMS reicht die Gesamtenergie des Providers dort durch. Bilanzabschnitt
   15 min. Heizstab und Binärgeräte folgen später über dasselbe Prinzip. F-05, F-15 und
   F-16 sind in Data Insight umgesetzt (`v_wallbox_herkunft_15min`, Tarifliste).
+- Datenmodell EVMS–Data Insight (07.12.2026): Energie je Vorgang aus der HEMS-Reihe,
+  EVMS sendet nur Vorgänge und Zuordnungen. Fahrzeugfelder: Name, Kennzeichen,
+  Batteriekapazität, Hersteller und Modell, Icon und Farbe. Korrekturen nur im EVMS als
+  Revision. Aufbewahrung unbegrenzt, Energie je Vorgang und Tag festgeschrieben.
+  [Vertrag 0.8](../contract/contract_evms_data_insight/contract_evms_data_insight.md#datenmodell-und-funktionen-entwurf-08).
+- HEMS D-074 (07.12.2026): Ampere-Weg veraltet, entfällt mit der Watt-Umsetzung im Provider (P4).
 - F-03, F-06: Anschlussauswahl je Fahrzeug, öffentliche Ladungen und Importe
   sind nicht Teil von V1.
 - Langzeitablage mit Data Insight. Der Vertragsentwurf umfasst Gastladungen.

@@ -1,5 +1,9 @@
 # Changelog
 
+## Dokumentation — 07.12.2026 (Datenmodell Data Insight)
+
+- Vertrag EVMS-Data-Insight 0.8: Tabellen, Funktionen und Sichten festgelegt. Energie je Vorgang aus der HEMS-Reihe, Fahrzeugfelder, Korrekturen nur im EVMS, unbegrenzte Aufbewahrung mit Tagessummen. Keine rohe RFID-UID in Data Insight.
+
 ## Dokumentation — 07.12.2026 (Ampere veraltet)
 
 - P4 umfasst jetzt auch das Entfernen des Ampere-Wegs in allen Gegenstellen (HEMS D-074). Annahmen der Herkunftssicht vom User bestätigt (Vertrag EVMS-Data-Insight 0.7).
