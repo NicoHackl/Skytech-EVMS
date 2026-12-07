@@ -1,7 +1,12 @@
 # Teststrategie
 
-Aktuell prüft `python3 scripts/check_contracts.py` die Vertragskopien im gemeinsamen
-Arbeitsordner. Softwaretests des HEMS liegen im HEMS-Repository.
+`python3 scripts/check_contracts.py` prüft die Vertragskopien im gemeinsamen Arbeitsordner.
+`pytest -q` prüft das Add-on: lokale Ablage (Pflichtfelder, Revisionen, RFID-Kennung bleibt
+lokal, 1:1-Platzzuordnung, Postausgang mit Warnung nach 25 und Verdichtung nach 30 Tagen,
+unlesbare Datei sperrt Schreiben), Abgleich mit Data Insight (Reihenfolge, Ablehnung,
+Abbruch, Verbindungsfehler), HTTP-Schnittstelle und mit `EVMS_INSIGHT_TEST_DSN` den
+Abgleich gegen eine von Data Insight migrierte Datenbank. Softwaretests des HEMS liegen im
+HEMS-Repository.
 
 ## Vor Hardware
 

@@ -1,0 +1,17 @@
+configuration:
+  log_level:
+    name: Protokollstufe
+    description: Ausführlichkeit des Add-on-Protokolls.
+  insight_host:
+    name: Data-Insight-Host
+    description: >-
+      auto = das installierte Add-on Skytech Data Insight wird über den Supervisor gefunden.
+      Sonst ein fester Hostname im internen Add-on-Netz.
+  insight_port:
+    name: Data-Insight-Port
+    description: Port der Datenbank, normalerweise 5432.
+  insight_password:
+    name: Passwort für Data Insight
+    description: >-
+      Passwort des Datenbankbenutzers „skytech_evms“. In Data Insight auf der Seite „Zugänge“
+      beim Eintrag „Skytech EVMS“ erzeugen. Leer = keine Übertragung, das EVMS läuft trotzdem.

@@ -6,8 +6,9 @@ Electric Vehicle Management System als geplantes Home-Assistant-Add-on:
 Fahrzeuge, RFID-Zuordnung, Vermittlung von Wattbudgets zu physischen Ladepunkten,
 Ladehistorie und Auswertungen mit Data Insight.
 
-Aktuell wird das Repository samt Architektur und Verträgen vorbereitet. Es gibt
-noch keinen installierbaren Dienst und keine Hardwarefreigabe. Den Umsetzungsstand
+Seit 07.12.2026 enthält das Repository das Add-on in Version 0.1.0 (P5a): Fahrzeuge,
+Merkmale und Plätze im Ingress, Übertragung nach Data Insight. Ohne Provider-Kopplung und
+ohne Hardwarefreigabe. Produkt-Icon `evstation` (Panel `mdi:ev-station`). Den Umsetzungsstand
 in [docs/umsetzungsplan.md](docs/umsetzungsplan.md) vor jeder Erweiterung lesen.
 
 ## Regeln
@@ -29,8 +30,9 @@ in [docs/umsetzungsplan.md](docs/umsetzungsplan.md) vor jeder Erweiterung lesen.
   Vor einer UI-Implementierung Frontend- und Designregeln aus SkytechHEMS übernehmen:
   Home-Assistant-Design, sichtbarer Hell-/Dunkel-Schalter, Design-Tokens,
   keine UI-/CSS-Bibliothek oder gestaltenden Inline-Styles.
-- Prüfung des aktuellen Planungsrepositories: `python3 scripts/check_contracts.py`.
-  Sobald Laufzeitcode entsteht, sind Verhaltens- und Ausfalltests sowie Linting Pflicht.
+- Prüfung: `python3 scripts/check_contracts.py`, `pytest -q`, `ruff check app tests`, bei
+  Arbeit an `web/` zusätzlich `npm run build`; das Bundle in `app/static/` wird mit committet.
+  Vor jedem Commit müssen Tests und Linting fehlerfrei durchlaufen.
 
 ## Einstieg
 

@@ -1,6 +1,16 @@
 # Architektur
 
-**Stand: 26.11.2026. Zielbild; EVMS-Laufzeit noch nicht implementiert.**
+**Stand: 07.12.2026. Zielbild; implementiert ist P5a ohne Provider-Kopplung.**
+
+## Add-on (P5a)
+
+Python 3.11 mit aiohttp (`app/`), Oberfläche React + TypeScript + Vite (`web/`, Bundle in
+`app/static/`), Home-Assistant-Design. `store.py` hält Fahrzeuge, Merkmale und Plätze führend
+in `/data/evms.json` (atomar geschrieben) samt Postausgang; `sync.py` überträgt ihn jede
+Minute und nach jeder Änderung über `insight_client.py` (Rolle `skytech_evms`) nach Data
+Insight. `supervisor_client.py` liest nur: Add-on-Angaben, den Data-Insight-Host und
+`sensor.hems_schnittstelle` für die Ladepunkte mit Anbindung EVMS. Keine Schreibvorgänge
+in Home Assistant, kein `sensor.evms_schnittstelle` vor P5b.
 
 ```text
 HEMS ── Wattbudget ──► EVMS ── zugeordnetes Wattbudget ──► Wallbox-Provider ──► Wallbox

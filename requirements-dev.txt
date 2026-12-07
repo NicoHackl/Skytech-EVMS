@@ -1,0 +1,5 @@
+# Dev-/Test-Abhängigkeiten (nicht im Add-on-Container).
+ruff
+pytest
+psycopg[binary]==3.2.13
+aiohttp==3.11.11

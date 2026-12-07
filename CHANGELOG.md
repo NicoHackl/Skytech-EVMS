@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0 — 07.12.2026 (P5a)
+
+- Erstes installierbares Add-on „Skytech EVMS“ mit Ingress (Panel „EVMS“, Icon Ladestation): Fahrzeuge (Name, Kennzeichen, Batteriekapazität, Hersteller und Modell, Icon, Farbe, archivieren), Erkennungsmerkmale (RFID-Chip, Fahrzeugkennung; die Kennung bleibt im Add-on) und Fahrzeugplätze mit Verlauf.
+- Übertragung nach Data Insight über den neuen Zugang `skytech_evms`; ein Postausgang hält Änderungen bei Ausfall bis zu 30 Tage, warnt ab 25 Tagen und verdichtet danach auf den neuesten Stand.
+- Übersicht mit Verbindungsstand und den HEMS-Ladepunkten mit Anbindung „Über EVMS“.
+- Noch nicht enthalten: Provider-Kopplung, Ladevorgänge, Wattbudgets, `sensor.evms_schnittstelle` (P5b, nach der Hardware).
+
 ## Dokumentation — 07.12.2026 (Data Insight P6)
 
 - Data Insight hat die EVMS-Anbindung umgesetzt (Rolle `skytech_evms`, Migration 0008). Vertrag EVMS-Data-Insight 0.8: Status aktualisiert.

@@ -2,7 +2,7 @@
 
 RFID ist im geplanten Betrieb eine Zuordnungshilfe und kein Beweis für die Identität
 des angeschlossenen Fahrzeugs. Keine Sicherheitszusage zur Authentifizierung ableiten.
-RFID-Kennungen und Ladezeiten können personenbezogen sein; Kennungen nicht in normale
+RFID-Kennungen und Ladezeiten können personenbezogen sein. Die rohe Kennung liegt nur in `/data/evms.json` (im HA-Backup), erscheint nicht in der Oberfläche, nicht im Log und nicht in Data Insight; Kennungen nicht in normale
 Logs schreiben, Zugriff auf Verwaltung und Historie über HA beziehungsweise eigene DB-Rolle.
 
 Ein Ausfall von Data Insight darf keine veraltete Ladezuordnung aktivieren.

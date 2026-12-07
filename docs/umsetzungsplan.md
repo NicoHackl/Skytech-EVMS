@@ -1,6 +1,6 @@
 # Umsetzungsplan
 
-**Gesamtstand 06.12.2026.** Der Auftrag vom 21.10.2026 sieht zuerst Planung,
+**Gesamtstand 07.12.2026.** Der Auftrag vom 21.10.2026 sieht zuerst Planung,
 Verträge und HEMS-Vorbereitung vor. Die folgenden V1-Ziele beschreiben den
 angestrebten gemeinsamen Betrieb. Die Hardwareabnahme steht aus.
 
@@ -38,18 +38,18 @@ angestrebten gemeinsamen Betrieb. Die Hardwareabnahme steht aus.
 | Phase | Inhalt | Stand |
 |---|---|---|
 | P0 | Repository, Rollen, offene Entscheidungen und Vertragsentwürfe | Vorbereitet |
-| P1 | HEMS: drei explizite Watt-Anbindungen, Rückmeldungen, Ausfallverhalten, Tests und Formular; Geräteklasse Wallbox | Implementiert und softwaregeprüft; siehe Prüfstand. Wallbox-Klasse 1a/1b umgesetzt (HEMS D-073), Oberfläche 1c und Rang 1d offen |
+| P1 | HEMS: drei explizite Watt-Anbindungen, Rückmeldungen, Ausfallverhalten, Tests und Formular; Geräteklasse Wallbox | Implementiert und softwaregeprüft; Wallbox-Klasse 1a–1d umgesetzt (HEMS D-073), Zuteilungsrang und Wallbox-Energie für Data Insight |
 | P2 | RFID und Watt-Ansteuerung am konkreten go-e-Modell untersuchen | Wartet auf Hardware |
 | P3 | Ladeziel- und Fahrzeugmodell präzisieren | Fahrzeugmodell, V1-Pläne, Grenzen und Mindestzeiten vereinbart. Offene Bedien- und Regelfragen siehe [Entscheidungsliste](offene-punkte.md) |
 | P4 | Provider: Watt-Umsetzung, Phasenwechsel, Quellenauswahl, RFID-Scan-Erkennung, Zählerstand `energie_wh`; dazu Entfernen des Ampere-Wegs in HEMS, Provider, Energy Pilot und Powerflow Card (HEMS D-074) | Entwurf, noch nicht implementiert |
-| P5 | EVMS: Add-on, Ingress, Fahrzeugverwaltung, Zuordnung, Routing und Wiederanlauf | Entwurf, noch nicht implementiert |
-| P6 | Data Insight: Rolle, Migrationen, Schreibfunktionen, Leseansichten; EVMS-Puffer | Entwurf, noch nicht implementiert |
+| P5 | EVMS: Add-on, Ingress, Fahrzeugverwaltung, Zuordnung, Routing und Wiederanlauf | **P5a fertig 07.12.2026:** Add-on 0.1.0, Fahrzeuge, Merkmale, Plätze, lokale Ablage mit Revisionen und Postausgang, Übertragung nach Data Insight. **P5b offen** (nach P2): Provider-Kopplung, Ladevorgänge, Routing der Wattbudgets, `sensor.evms_schnittstelle`, Fahrzeughelfer, Wiederanlauf |
+| P6 | Data Insight: Rolle, Migrationen, Schreibfunktionen, Leseansichten; EVMS-Puffer | **Fertig 07.12.2026** (Data Insight Migration 0008, D-029); Puffer im EVMS umgesetzt |
 | P7 | Ladehistorie und Auswertungen, Monats-/Jahresgrenzen, Herkunft und Kosten | Herkunft und Kosten je Ladepunkt in Data Insight implementiert (Migration 0007); Auswertung je Fahrzeug, EVMS-Ingress und Grafana offen |
 | P8 | Gemeinsame Hardwareabnahme, Migrationsanleitung und koordinierte Freigabe | Wartet auf P2–P7 |
 
 Der direkte Ampere-Weg ist auf beiden Softwareseiten implementiert. Die
-HEMS-Watt-Anbindung ist softwaregeprüft, der Watt-Empfänger des Providers,
-das EVMS-Add-on und die EVMS-Datenbankmigration sind Entwürfe. Der Ampere-Weg
+HEMS-Watt-Anbindung ist softwaregeprüft, das EVMS-Add-on (P5a) und die
+EVMS-Datenbankmigration sind implementiert; der Watt-Empfänger des Providers ist Entwurf. Der Ampere-Weg
 und die drei neuen Watt-Wege benötigen jeweils die passende Hardwareabnahme.
 
 Arbeitsstände der Gegenstellen:

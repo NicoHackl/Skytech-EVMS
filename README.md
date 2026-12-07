@@ -3,9 +3,19 @@
 **Electric Vehicle Management System** — geplantes Home-Assistant-Add-on für
 Fahrzeugverwaltung, RFID-Zuordnung, Ladevermittlung und Ladeauswertungen.
 
-**Stand 26.11.2026: Repository und Schnittstellenplanung vorbereitet. Noch kein
-installierbares Add-on.** Die erste go-e-Wallbox ist noch nicht geliefert;
-Gerätetyp, Firmware, RFID-Verhalten und technische Ladeumsetzung sind offen.
+**Stand 07.12.2026: Add-on in Version 0.1.0 (P5a) ohne Provider-Kopplung.** Verwaltet
+Fahrzeuge, Erkennungsmerkmale und Fahrzeugplätze im Ingress und überträgt sie nach Data
+Insight. Ladevorgänge, Wattbudgets, RFID-Erkennung und `sensor.evms_schnittstelle` folgen
+mit der go-e (P2/P4/P5b). Noch nicht veröffentlicht.
+
+## Entwicklung
+
+| Zweck | Befehl |
+|---|---|
+| Tests | `pytest -q` (Integration gegen Data Insight mit `EVMS_INSIGHT_TEST_DSN`) |
+| Linting | `ruff check app tests` |
+| Oberfläche | `cd web && npm run build` (schreibt nach `app/static/`, Bundle wird eingecheckt) |
+| Vertragskopien | `python3 scripts/check_contracts.py` |
 
 ## Zielbild
 

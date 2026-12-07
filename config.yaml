@@ -1,0 +1,35 @@
+name: "Skytech EVMS"
+description: >-
+  Fahrzeugverwaltung für Wallboxen im Skytech-Verbund: reale Fahrzeuge,
+  Erkennungsmerkmale (RFID, Fahrzeugkennung) und Fahrzeugplätze werden hier
+  gepflegt und nach Skytech Data Insight übertragen. Die Kopplung an den
+  Wallbox-Provider (Ladevorgänge, Wattbudgets) folgt nach der Hardware-Abnahme.
+  Optionen: insight_host (auto = installiertes Add-on Skytech Data Insight),
+  insight_port, insight_password (in Data Insight unter „Zugänge“ → EVMS erzeugen).
+version: "0.1.0"
+slug: "skytech_evms"
+url: "https://github.com/nicohackl/Skytech-EVMS"
+init: false
+arch:
+  - aarch64
+  - amd64
+  - armhf
+  - armv7
+  - i386
+homeassistant_api: true
+hassio_api: true
+ingress: true
+ingress_port: 8099
+panel_admin: true
+panel_icon: mdi:ev-station
+panel_title: "EVMS"
+options:
+  log_level: info
+  insight_host: auto
+  insight_port: 5432
+  insight_password: ""
+schema:
+  log_level: list(debug|info|warning|error)
+  insight_host: str
+  insight_port: port
+  insight_password: password?

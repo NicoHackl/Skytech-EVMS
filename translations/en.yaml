@@ -1,0 +1,17 @@
+configuration:
+  log_level:
+    name: Log level
+    description: Verbosity of the add-on log.
+  insight_host:
+    name: Data Insight host
+    description: >-
+      auto = the installed Skytech Data Insight add-on is found via the Supervisor.
+      Otherwise a fixed host name in the internal add-on network.
+  insight_port:
+    name: Data Insight port
+    description: Database port, usually 5432.
+  insight_password:
+    name: Password for Data Insight
+    description: >-
+      Password of the database user "skytech_evms". Generate it in Data Insight on the
+      "Access" page for "Skytech EVMS". Empty = no transfer; EVMS keeps running.
