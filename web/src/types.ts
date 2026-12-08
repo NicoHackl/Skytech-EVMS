@@ -59,6 +59,18 @@ export interface Platz {
   ersatz: PlatzErsatz | null
 }
 
+export interface Einrichtung {
+  fahrzeug_id: string
+  platz: string | null
+  platz_vorschlag: string
+  merkmale: number
+  /** true = Helfer vorhanden, false = fehlt, null = Home Assistant nicht lesbar. */
+  helfer: Record<string, boolean | null>
+  helfer_ids: Record<string, string>
+  ersatz: PlatzErsatz
+  yaml: string
+}
+
 /** Live-Zustand eines verknüpften Ladepunkts aus der Ladevermittlung. */
 export interface LadepunktLive {
   verbunden: boolean | null

@@ -1,5 +1,5 @@
 import type {
-  AddonInfo, Auswertung, Fahrzeug, FahrzeugEntwurf, Ladepunkte, Merkmal, MerkmalEntwurf, Platz, PlatzEintrag,
+  AddonInfo, Auswertung, Einrichtung, Fahrzeug, FahrzeugEntwurf, Ladepunkte, Merkmal, MerkmalEntwurf, Platz, PlatzEintrag,
   PlatzErsatz, Status, Vorgang,
 } from './types'
 
@@ -37,10 +37,12 @@ export const api = {
   fahrzeuge: () => request<{ fahrzeuge: Fahrzeug[] }>('/fahrzeuge').then((b) => b.fahrzeuge),
   fahrzeugSpeichern: (id: string | null, entwurf: FahrzeugEntwurf) =>
     request<Fahrzeug>(id ? `/fahrzeuge/${id}` : '/fahrzeuge', send(id ? 'PUT' : 'POST', entwurf)),
+  einrichtung: (id: string) => request<Einrichtung>(`/fahrzeuge/${encodeURIComponent(id)}/einrichtung`),
   merkmale: () => request<{ merkmale: Merkmal[] }>('/merkmale').then((b) => b.merkmale),
   merkmalSpeichern: (id: string | null, entwurf: MerkmalEntwurf) =>
     request<Merkmal>(id ? `/merkmale/${id}` : '/merkmale', send(id ? 'PUT' : 'POST', entwurf)),
   plaetze: () => request<{ plaetze: Platz[] }>('/plaetze').then((b) => b.plaetze),
+  platzVorschlag: () => request<{ vorschlag: string }>('/plaetze').then((b) => b.vorschlag),
   platzZuordnen: (eintrag: { platz: string; fahrzeug_id: string | null }) =>
     request<PlatzEintrag>('/plaetze', send('POST', eintrag)),
   auswertung: (monat: string) => request<Auswertung>(`/auswertung?monat=${encodeURIComponent(monat)}`),

@@ -3,7 +3,7 @@
 Gelesen wird alle `READ_INTERVAL_S` Sekunden je Entität über die HA-Core-API des Supervisors.
 `sensor.evms_schnittstelle` wird geschrieben, sobald sich etwas ändert, spätestens alle
 `CYCLE_INTERVAL_S` Sekunden; `evms_zyklus_zaehler` zählt jede Veröffentlichung (EVMS-Lebenszeichen,
-Vertrag EVMS–Provider 0.5). Antwortet Home Assistant nicht, fällt der Zyklus aus und der Zähler
+Vertrag EVMS–Provider 0.6). Antwortet Home Assistant nicht, fällt der Zyklus aus und der Zähler
 bleibt stehen: Provider und HEMS stoppen dann nach ihrer Frist selbst.
 """
 

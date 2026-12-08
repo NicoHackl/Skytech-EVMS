@@ -58,6 +58,11 @@ def test_fahrzeug_merkmal_platz_ueber_api(tmp_path):
         plaetze = (await (await client.get("/api/plaetze")).json())["plaetze"]
         assert plaetze[0]["ersatz"]["max_technisch_w"] == 7400
         assert (await (await client.get("/api/vorgaenge")).json()) == {"vorgaenge": []}
+        setup = await (await client.get(f"/api/fahrzeuge/{vw['fahrzeug_id']}/einrichtung")).json()
+        assert setup["platz"] == "fahrzeug1" and setup["merkmale"] == 0
+        assert setup["helfer"]["freigabe"] is None  # ohne Supervisor unbekannt
+        assert "evms_fahrzeug1_freigabe:" in setup["yaml"] and setup["ersatz"]["max_technisch_w"] == 7400
+        assert (await client.get("/api/fahrzeuge/f_x/einrichtung")).status == 404
         assert (await client.put("/api/vorgaenge/v_x", json={"korrektur_grund": "x"})).status == 404
     _run(tmp_path, scenario)
 

@@ -246,14 +246,52 @@ def test_ersatzwerte_des_platzes_aber_nie_fuer_die_freigabe(tmp_path):
     assert sim.step()[f"{P}_freigabe"] is True
 
 
-def test_fahrzeug_ohne_platz_und_falscher_befehlsweg(tmp_path):
+def test_fahrzeug_ohne_platz_laedt_wie_gast(tmp_path):
     sim = Sim(tmp_path)
-    _vehicle(sim.store, place=None)
+    vehicle = _vehicle(sim.store, place=None)
+    sim.target["zugang"] = "nur_bekannte"
     sim.scan("s1", "AA11")
     sim.measure(verbunden=True)
-    assert sim.step()[f"{P}_sperrgrund"] == "Fahrzeug hat keinen Fahrzeugplatz"
+    out = sim.step()
+    assert out[f"{P}_zuordnung_art"] == "gast" and out[f"{P}_freigabe"] is True
+    assert out[f"{P}_fahrzeug_name"] is None and out[f"{P}_maximum_w"] == 11040
+    assert sim.engine.link_status()[0]["fahrzeug_name"] == "VW ID7"
+    data = _vorgaenge(sim.store)[-1]["daten"]
+    assert data["zulassung"] == "fahrzeug" and data["fahrzeug_id"] == vehicle
     sim.measure(befehlsweg="hems_watt")
     assert "Skytech EVMS" in sim.step()[f"{P}_sperrgrund"]
+
+
+def test_fahrzeugkennung_hat_vorrang_vor_rfid(tmp_path):
+    sim = Sim(tmp_path)
+    _vehicle(sim.store)
+    audi = _vehicle(sim.store, name="Audi", code="BB22", place="fahrzeug2")
+    sim.store.save_feature(None, {"art": "fahrzeugkennung", "name": "Audi-ID", "fahrzeug_id": audi,
+                                  "kennung": "VIN-AUDI"})
+    _place_helpers(sim, place="fahrzeug2")
+    sim.scan("s1", "AA11")
+    sim.measure(verbunden=True)
+    assert sim.step()[f"{P}_fahrzeug_name"] == "VW ID7"
+    sim.measure(fahrzeugkennung="VIN-AUDI")
+    out = sim.step()
+    assert out[f"{P}_fahrzeug_name"] == "Audi" and sim.store.running(A)["erkannt_durch"] == "fahrzeugkennung"
+    sim.scan("s2", "AA11")
+    assert sim.step()[f"{P}_fahrzeug_name"] == "Audi"  # Karte ändert eine Kennung-Zuordnung nicht
+    sim.measure(fahrzeugkennung="UNBEKANNT")
+    assert sim.step()[f"{P}_fahrzeug_name"] == "Audi"
+
+
+def test_dieselbe_karte_an_zwei_ladepunkten(tmp_path):
+    sim = Sim(tmp_path)
+    vehicle = _vehicle(sim.store)
+    sim.store.running_all()
+    sim.store.start_session("goe_carport", "carport", "cz1")
+    sim.store.update_session("goe_carport", fahrzeug_id=vehicle, zulassung="fahrzeug")
+    sim.scan("s1", "AA11")
+    sim.measure(verbunden=True)
+    out = sim.step()
+    assert sim.store.running(A)["fahrzeug_id"] is None and out[f"{P}_zuordnung_art"] == "gast"
+    assert "carport" in sim.engine.link_status()[0]["hinweis"]
 
 
 def test_wiederanlauf_setzt_den_vorgang_fort(tmp_path):

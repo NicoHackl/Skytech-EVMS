@@ -3,7 +3,7 @@
 **Electric Vehicle Management System** — geplantes Home-Assistant-Add-on für
 Fahrzeugverwaltung, RFID-Zuordnung, Ladevermittlung und Ladeauswertungen.
 
-**Stand 08.12.2026: Add-on in Version 0.2.0 (P5a, P5b).** Verwaltet Fahrzeuge,
+**Stand 08.12.2026: Add-on in Version 0.3.0 (P5a, P5b).** Verwaltet Fahrzeuge,
 Erkennungsmerkmale und Fahrzeugplätze im Ingress, verknüpft HEMS-Ladepunkte mit den
 Anschlüssen des Wallbox-Providers, erkennt Fahrzeuge per RFID, vermittelt die Wattbudgets,
 veröffentlicht `sensor.evms_schnittstelle` und überträgt Ladevorgänge nach Data Insight.

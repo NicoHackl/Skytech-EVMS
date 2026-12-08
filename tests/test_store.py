@@ -125,3 +125,13 @@ def test_unlesbare_datei_sperrt_schreiben(tmp_path):
     with pytest.raises(StoreError):
         store.save_vehicle(None, {"name": "VW"})
     assert (tmp_path / "evms.json").read_text() == "{kaputt"
+
+
+def test_naechster_freier_platz(tmp_path):
+    store = Store(tmp_path)
+    assert store.next_free_place() == "fahrzeug1"
+    a = store.save_vehicle(None, {"name": "A"})["fahrzeug_id"]
+    store.assign_place({"platz": "fahrzeug1", "fahrzeug_id": a})
+    assert store.next_free_place() == "fahrzeug2"
+    store.assign_place({"platz": "fahrzeug3", "fahrzeug_id": None})
+    assert store.next_free_place() == "fahrzeug3"

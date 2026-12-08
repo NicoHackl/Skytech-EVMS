@@ -672,3 +672,13 @@ table.data.readonly tbody tr:hover { cursor: default; }
 .alert.emergency ul { margin: 4px 0 0; padding-left: 18px; }
 .alert.emergency .emergency-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; }
 .alert.emergency .emergency-actions small { color: var(--text-2); }
+
+/* ---------- Codeblock (Helfer-YAML zum Kopieren) ---------- */
+.code-block { font-family: var(--mono); font-size: 12.5px; line-height: 1.5; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; overflow-x: auto; white-space: pre; margin: 0; color: var(--text); }
+.check-row { display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.check-row:last-child { border-bottom: none; }
+.check-row .grow { flex: 1; }
+.check-row small { display: block; color: var(--text-3); margin-top: 2px; }
+.check-row .ok { color: var(--ok); }
+.check-row .warn { color: var(--warn); }
+.check-row .muted { color: var(--text-3); }

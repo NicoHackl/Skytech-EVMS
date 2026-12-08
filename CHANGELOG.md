@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — 08.12.2026 (Erkennung und Ersteinrichtung)
+
+- Neu: **Geführte Ersteinrichtung** auf der Seite „Fahrzeuge“. Beim Anlegen wird der nächste freie Fahrzeugplatz vorgeschlagen; eine Prüfliste zeigt, ob Erkennungsmerkmal, Platz und die Helfer in Home Assistant (oder Ersatzwerte) vorhanden sind, und liefert die Helfer als YAML zum Kopieren.
+- Geändert: Ein erkanntes **Fahrzeug ohne Fahrzeugplatz lädt wie ein Gast** mit den Einstellungen des Ladepunkts, statt gesperrt zu sein; in der Historie steht der Vorgang beim Fahrzeug (Vertrag HEMS–EVMS 0.15).
+- Neu: Liefert die Wallbox eine **Fahrzeugkennung**, hat sie Vorrang vor der RFID-Karte (Vertrag EVMS–Provider 0.6, Feld `<a>_fahrzeugkennung`; die go-e liefert sie voraussichtlich nicht).
+- Geändert: Wird die Karte eines Fahrzeugs gelesen, das schon an einem anderen Ladepunkt lädt, gibt es nur einen Hinweis. Unbekannte Karten werden ignoriert.
+
 ## 0.2.0 — 08.12.2026 (P5b: Ladevermittlung)
 
 - Neu: **Seite „Ladepunkte“** – HEMS-Ladepunkt mit dem Anschluss im Wallbox-Provider verknüpfen, Live-Zustand (Fahrzeug, Budget, Ladeleistung, Sperrgrund) und die letzten Ladevorgänge; ein Vorgang lässt sich mit Grund einem anderen Fahrzeug zuordnen.

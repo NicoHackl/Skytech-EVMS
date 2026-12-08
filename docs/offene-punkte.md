@@ -69,9 +69,11 @@
   ersetzt); nach einem EVMS-Neustart mit unveränderter Provider-Zuordnung und gestecktem
   Fahrzeug wird der Vorgang mit derselben Fahrzeugzuordnung fortgesetzt, an das HEMS geht
   eine neue EVMS-`zuordnung_id` (Budget beginnt neu). Umgesetzt 08.12.2026 (Add-on 0.2.0).
-- Umsetzung P5b (08.12.2026), Annahmen zur Bestätigung: Ein Fahrzeug ohne Fahrzeugplatz lädt
-  nicht (Sperrgrund „Fahrzeug hat keinen Fahrzeugplatz“), weil die Fahrzeugfreigabe am Platz
-  hängt. Eine unbekannte RFID-Karte wird ignoriert (entschieden 08.12.2026); Karten legt der
+- Umsetzung P5b (08.12.2026), entschieden: Ein Fahrzeug ohne Fahrzeugplatz lädt wie ein Gast
+  (Ladepunktprofil, nur Ladepunktfreigabe), die Historie führt es beim Fahrzeug; die geführte
+  Ersteinrichtung auf der Seite „Fahrzeuge“ schlägt den nächsten freien Platz vor und liefert die
+  Helfer als YAML. Erkennung: Fahrzeugkennung der Wallbox vor RFID; dieselbe Karte an einem
+  zweiten Ladepunkt ergibt nur einen Hinweis. Eine unbekannte RFID-Karte wird ignoriert (entschieden 08.12.2026); Karten legt der
   Betreiber von Hand an. Die UID im Provider-Attribut bleibt im HA-Verlauf (entschieden 08.12.2026). Ohne gemeldeten Zugang gilt „Nur bekannte
   Fahrzeuge“. Ohne gestecktes Fahrzeug meldet EVMS keine Freigabe. Das Budget an den Provider
   ist höchstens das wirksame Maximum.
@@ -79,7 +81,7 @@
   Anschluss über das Präfix im Provider, Budget in `sensor.evms_schnittstelle` → `anschluesse`.
   Umrechnung Watt → Strom/Phasen nach der HEMS-Regel als Standardwerte (Sperrzeit 300 s,
   Spannung gemessen sonst 230 V, Strom abgerundet); F-11 prüft sie nur noch an der Hardware.
-  [Vertrag 0.5](../contract/contract_evms_wallbox_provider/contract_evms_wallbox_provider.md).
+  [Vertrag 0.6](../contract/contract_evms_wallbox_provider/contract_evms_wallbox_provider.md).
 - F-03, F-06: Anschlussauswahl je Fahrzeug, öffentliche Ladungen und Importe
   sind nicht Teil von V1.
 - Langzeitablage mit Data Insight. Der Vertragsentwurf umfasst Gastladungen.
@@ -89,7 +91,7 @@
 
 | ID | Frage | Blockiert |
 |---|---|---|
-| F-11 | Prüfzeiten und Start-/Stopp-/Phasenwechselstrategie passend zu Fahrzeug und Wallbox? Standardwerte festgelegt (Vertrag EVMS–Provider 0.5), Prüfung an der Hardware | Provider |
+| F-11 | Prüfzeiten und Start-/Stopp-/Phasenwechselstrategie passend zu Fahrzeug und Wallbox? Standardwerte festgelegt (Vertrag EVMS–Provider 0.6), Prüfung an der Hardware | Provider |
 
 F-11 umfasst seit 06.12.2026 auch die Umrechnung Watt → Strom/Phasen und die
 Ermittlung der Istleistung. Beides liegt vollständig beim Wallbox-Provider; EVMS

@@ -6,7 +6,7 @@ Electric Vehicle Management System als geplantes Home-Assistant-Add-on:
 Fahrzeuge, RFID-Zuordnung, Vermittlung von Wattbudgets zu physischen Ladepunkten,
 Ladehistorie und Auswertungen mit Data Insight.
 
-Seit 08.12.2026 enthält das Repository das Add-on in Version 0.2.0 (P5a, P5b): Fahrzeuge,
+Seit 08.12.2026 enthält das Repository das Add-on in Version 0.3.0 (P5a, P5b): Fahrzeuge,
 Merkmale und Plätze im Ingress, Ladevermittlung mit `sensor.evms_schnittstelle`, Ladevorgänge
 und Übertragung nach Data Insight. Ohne Hardwarefreigabe. Produkt-Icon `evstation` (Panel `mdi:ev-station`). Den Umsetzungsstand
 in [docs/umsetzungsplan.md](docs/umsetzungsplan.md) vor jeder Erweiterung lesen.

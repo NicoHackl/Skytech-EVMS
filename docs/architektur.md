@@ -21,15 +21,18 @@ Paar HEMS-Präfix ↔ Anschluss:
 
 - **Vorgang** vom Anstecken bis zum Abstecken, abgelegt in `/data/evms.json` (`laufend`),
   nach Data Insight ab der Zulassung als Revisionen (`evms_vorgang_schreiben`).
-- **Erkennung** über `<a>_rfid_scan` im Fenster `rfid_fenster_s` (Option, 120 s) vor dem
-  Anstecken bis zum Abstecken; unbekannte Karten werden ignoriert.
+- **Erkennung** zuerst über `<a>_fahrzeugkennung` der Wallbox (Merkmal „Fahrzeugkennung“),
+  sonst über `<a>_rfid_scan` im Fenster `rfid_fenster_s` (Option, 120 s) vor dem Anstecken bis
+  zum Abstecken; unbekannte Kennungen werden ignoriert, eine Karte, deren Fahrzeug schon an
+  einem anderen Ladepunkt lädt, ergibt nur einen Hinweis. Ein Fahrzeug ohne Platz lädt als Gast.
 - **Zulassung** nach dem Zugang des HEMS-Ladepunkts; **Rückmeldung** an das HEMS mit
   verrechneten Grenzen, Freigabe, Sperrgrund und Fahrzeugwerten; **Budget** an den Provider
   aus dem HEMS-Helfer (Watt-Ladeprotokoll 1, Pflicht 4), höchstens das wirksame Maximum.
 - **Wiederanlauf:** gleiche Provider-Zuordnung und gesteckt ⇒ Vorgang fortsetzen, neue
   EVMS-`zuordnung_id`; sonst Ende zum letzten gesicherten Zeitpunkt (höchstens 1 min alt).
 
-Die Seite „Ladepunkte“ verknüpft HEMS-Ladepunkt und Anschluss, zeigt den Live-Zustand und
+Die Seite „Fahrzeuge“ führt durch die Ersteinrichtung (Merkmal, Platz, Helfer oder Ersatzwerte,
+YAML der Helfer, `GET api/fahrzeuge/{id}/einrichtung`). Die Seite „Ladepunkte“ verknüpft HEMS-Ladepunkt und Anschluss, zeigt den Live-Zustand und
 ordnet Vorgänge um; „Fahrzeugplätze“ pflegt die Ersatzwerte je Platz.
 
 ```text

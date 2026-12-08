@@ -236,10 +236,10 @@ class Store:
         self._save()
         return self._public_feature(feature)
 
-    def feature_by_code(self, code: str) -> dict[str, Any] | None:
-        """RFID-Merkmal zu einer gelesenen Kennung (exakt, Länge und führende Nullen zählen)."""
+    def feature_by_code(self, code: str, art: str = "rfid") -> dict[str, Any] | None:
+        """Merkmal einer Art zu einer gelesenen Kennung (exakt, Länge und führende Nullen zählen)."""
         for feature in self._data["merkmale"].values():
-            if feature.get("art") == "rfid" and feature.get("kennung") == code:
+            if feature.get("art") == art and feature.get("kennung") == code:
                 return copy.deepcopy(feature)
         return None
 
@@ -301,6 +301,18 @@ class Store:
 
     def vehicle(self, vehicle_id: str | None) -> dict[str, Any] | None:
         return copy.deepcopy(self._data["fahrzeuge"].get(vehicle_id)) if vehicle_id else None
+
+    def next_free_place(self) -> str:
+        """Nächster freier Platz `fahrzeugN` für die Ersteinrichtung."""
+        taken = {place["platz"] for place in self.places() if place["fahrzeug_id"]}
+        free = sorted((place["platz"] for place in self.places() if not place["fahrzeug_id"]
+                       and re.fullmatch(r"fahrzeug\d+", place["platz"])), key=lambda p: int(p[8:]))
+        if free:
+            return free[0]
+        number = 1
+        while f"fahrzeug{number}" in taken:
+            number += 1
+        return f"fahrzeug{number}"
 
     def place_fallbacks(self) -> dict[str, dict[str, Any]]:
         return copy.deepcopy(self._data["platz_ersatz"])
@@ -365,6 +377,9 @@ class Store:
     # ------------------------------------------------------------------
     # Ladevorgänge
     # ------------------------------------------------------------------
+
+    def running_all(self) -> list[dict[str, Any]]:
+        return copy.deepcopy(list(self._data["laufend"].values()))
 
     def running(self, connector: str) -> dict[str, Any] | None:
         """Laufender Vorgang eines Anschlusses (überlebt den Neustart, P5b Wiederanlauf)."""

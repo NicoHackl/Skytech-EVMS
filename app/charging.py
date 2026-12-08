@@ -1,7 +1,7 @@
 """Ladevermittlung des EVMS (P5b): HEMS-Ladepunkt ↔ Provider-Anschluss.
 
-Verträge: Watt-Ladeprotokoll 1 (`contract/contract_hems_evms/charging_protocol.md`), HEMS–EVMS 0.14
-und EVMS–Provider 0.5. Je verknüpftem Paar (HEMS-Präfix `p`, Anschluss `a`) und Zyklus:
+Verträge: Watt-Ladeprotokoll 1 (`contract/contract_hems_evms/charging_protocol.md`), HEMS–EVMS 0.15
+und EVMS–Provider 0.6. Je verknüpftem Paar (HEMS-Präfix `p`, Anschluss `a`) und Zyklus:
 
 1. **Provider lesen** (`sensor.wallbox_provider_schnittstelle`, Felder `<a>_*`). Ein neuer Wert von
    Prozess, Zuordnung oder Zähler ist eine neue vollständige Rückmeldung; nur dann zählt
@@ -11,8 +11,10 @@ und EVMS–Provider 0.5. Je verknüpftem Paar (HEMS-Präfix `p`, Anschluss `a`) 
    gleiche Provider-Zuordnung und weiter gesteckt ⇒ Fortsetzen mit derselben Fahrzeugzuordnung
    (Entscheidung 07.12.2026), sonst endet er zum letzten gesicherten Zeitpunkt.
 3. **Erkennung** (F-02, F-14): RFID-Scans ab `rfid_fenster_s` vor dem Anstecken bis zum Abstecken.
-   Eine Karte mit Fahrzeug ordnet zu; eine Karte ohne Fahrzeug ist eine Gastkennung; eine
-   unbekannte Karte wird ignoriert. Ist der Vorgang einem Fahrzeug zugeordnet,
+   Vorrang hat eine Fahrzeugkennung der Wallbox (`<a>_fahrzeugkennung`, Merkmal der Art
+   `fahrzeugkennung`). Eine Karte mit Fahrzeug ordnet zu, außer das Fahrzeug lädt schon an einem
+   anderen Ladepunkt (dann nur Hinweis); eine Karte ohne Fahrzeug ist eine Gastkennung; eine
+   unbekannte Karte wird ignoriert. Ein Fahrzeug ohne Fahrzeugplatz lädt wie ein Gast. Ist der Vorgang einem Fahrzeug zugeordnet,
    ergibt eine andere Fahrzeugkarte nur einen Hinweis.
 4. **Zulassung** nach dem Zugang des HEMS-Ladepunkts: Fahrzeug immer, Gast nur bei „Frei“.
 5. **Rückmeldung an das HEMS** je `p`: Felder des Protokolls, Grenzen mit denen des Fahrzeugplatzes
@@ -143,7 +145,7 @@ class ChargingEngine:
             session = self.store.running(connector)
             place = self.store.current_place(session["fahrzeug_id"]) if session and session["fahrzeug_id"] else None
             if place:
-                ids += _place_entities(place).values()
+                ids += place_entities(place).values()
         return ids
 
     # ------------------------------------------------------------------
@@ -213,27 +215,29 @@ class ChargingEngine:
 
         access = (target or {}).get("zugang")
         if session is not None:
-            session = self._recognise(link, session, access)
+            code = attrs.get(f"{a}_fahrzeugkennung") if provider_ok else None
+            session = self._recognise(link, session, code if isinstance(code, str) and code else None)
+        # Ein bekanntes Fahrzeug ohne Fahrzeugplatz lädt wie ein Gast (Ladepunktprofil, nur
+        # Ladepunktfreigabe); in der Historie bleibt es beim Fahrzeug (Entscheidung 08.12.2026).
+        known = self.store.vehicle(session["fahrzeug_id"]) if session is not None else None
+        place = self.store.current_place(known["fahrzeug_id"]) if known else None
         art = "keine"
-        if session is not None and session["fahrzeug_id"]:
+        if known and place:
             art = "fahrzeug"
-        elif session is not None and access == "frei":
+        elif known or (session is not None and access == "frei"):
             art = "gast"
         if reason is None and art == "keine":
             reason = "Fahrzeug nicht erkannt – bitte RFID-Karte vorhalten"
         if session is not None and art != "keine" and session["zulassung"] is None:
-            session = self.store.update_session(a, zulassung=art)
+            session = self.store.update_session(a, zulassung="fahrzeug" if known else "gast")
 
-        vehicle = self.store.vehicle(session["fahrzeug_id"]) if art == "fahrzeug" else None
-        place = self.store.current_place(vehicle["fahrzeug_id"]) if vehicle else None
-        values = self._place_values(place, states) if place else None
+        vehicle = known if art == "fahrzeug" else None
+        values = self._place_values(place, states) if vehicle else None
 
         minimum = _number(attrs.get(f"{a}_minimum_w"))
         maximum = _number(attrs.get(f"{a}_maximum_w"))
         if art == "fahrzeug" and reason is None:
-            if place is None:
-                reason = "Fahrzeug hat keinen Fahrzeugplatz"
-            elif values["freigabe"] is not True:
+            if values["freigabe"] is not True:
                 reason = "Fahrzeug nicht freigegeben" if values["freigabe"] is False else "Fahrzeugfreigabe fehlt"
             elif values["min_technisch_w"] is None or values["max_technisch_w"] is None:
                 reason = "Leistungsgrenze des Fahrzeugplatzes fehlt"
@@ -268,7 +272,7 @@ class ChargingEngine:
             feedback["energie_wh"] = energy
 
         budget_w = self._budget(link, target, states, hems_fresh, reason is None, maximum)
-        link.status = {"verbunden": connected, "zuordnung_art": art, "fahrzeug_name": feedback["fahrzeug_name"],
+        link.status = {"verbunden": connected, "zuordnung_art": art, "fahrzeug_name": known["name"] if known else None,
                        "fahrzeugplatz": place, "freigabe": reason is None, "sperrgrund": reason,
                        "budget_w": budget_w, "istleistung_w": actual,
                        "vorgang_beginn": session["beginn"] if session else None,
@@ -331,22 +335,34 @@ class ChargingEngine:
         link.seen_scans.add(scan_id)
         link.scans.append((scan_id, code, now))
 
-    def _recognise(self, link: LinkState, session: dict[str, Any], access: Any) -> dict[str, Any]:
-        """Scans im Fenster auswerten; jeder Scan zählt einmal je Vorgang."""
+    def _recognise(self, link: LinkState, session: dict[str, Any], code: str | None) -> dict[str, Any]:
+        """Fahrzeugkennung der Wallbox vor RFID (Entscheidung 21.10. und 08.12.2026); Scans im Fenster
+        auswerten, jeder Scan zählt einmal je Vorgang."""
+        if code is not None:
+            feature = self.store.feature_by_code(code, art="fahrzeugkennung")
+            vehicle = feature.get("fahrzeug_id") if feature else None
+            if vehicle and vehicle != session["fahrzeug_id"]:
+                fields: dict[str, Any] = {"fahrzeug_id": vehicle, "merkmal_id": feature["merkmal_id"],
+                                          "erkannt_durch": "fahrzeugkennung", "hinweis": None}
+                if session["zulassung"] == "gast" and not session["fahrzeug_id"]:
+                    fields["erkannt_ab"] = self._wall().astimezone(timezone.utc).isoformat()
+                log.info("EVMS [%s] Vorgang %s per Fahrzeugkennung: Fahrzeug %s.", link.prefix,
+                         session["vorgang_id"], vehicle)
+                session = self.store.update_session(link.connector, **fields)
         begin_wall = datetime.fromisoformat(session["beginn"])
         age_at_begin = (self._wall() - begin_wall).total_seconds()
         earliest = self._mono() - age_at_begin - self.scan_window_s
         used = set(session.get("scans_genutzt") or [])
-        for scan_id, code, received in link.scans:
+        for scan_id, card, received in link.scans:
             if received < earliest or scan_id in used:
                 continue
             used.add(scan_id)
             session = self.store.update_session(link.connector, scans_genutzt=sorted(used))
-            session = self._apply_card(link, session, code, access)
+            session = self._apply_card(link, session, card)
         return session
 
-    def _apply_card(self, link: LinkState, session: dict[str, Any], code: str, access: Any) -> dict[str, Any]:
-        feature = self.store.feature_by_code(code)
+    def _apply_card(self, link: LinkState, session: dict[str, Any], code: str) -> dict[str, Any]:
+        feature = self.store.feature_by_code(code, art="rfid")
         if feature is None:
             # Unbekannte Karten werden ignoriert (Entscheidung 08.12.2026); angelegt wird nur von Hand.
             log.info("EVMS [%s] unbekannte Karte gelesen – ignoriert.", link.prefix)
@@ -359,7 +375,16 @@ class ChargingEngine:
                     link.connector, hinweis=f"Karte von {other} gelesen – Vorgang bleibt zugeordnet")
             return session
         if vehicle:
-            fields: dict[str, Any] = {"fahrzeug_id": vehicle, "merkmal_id": feature["merkmal_id"]}
+            elsewhere = next((s for s in self.store.running_all() if s["anschluss"] != link.connector
+                              and s["fahrzeug_id"] == vehicle), None)
+            if elsewhere is not None:
+                # Dieselbe Karte an zwei Ladepunkten: das Fahrzeug bleibt beim ersten Vorgang.
+                other = (self.store.vehicle(vehicle) or {}).get("name", vehicle)
+                return self.store.update_session(
+                    link.connector, hinweis=f"Karte von {other} gelesen, das Fahrzeug lädt schon an "
+                                            f"{elsewhere['ladepunkt']} – nicht zugeordnet")
+            fields: dict[str, Any] = {"fahrzeug_id": vehicle, "merkmal_id": feature["merkmal_id"],
+                                      "erkannt_durch": "rfid"}
             if session["zulassung"] == "gast":
                 fields["erkannt_ab"] = self._wall().astimezone(timezone.utc).isoformat()
             log.info("EVMS [%s] Vorgang %s erkannt: Fahrzeug %s.", link.prefix, session["vorgang_id"], vehicle)
@@ -374,7 +399,7 @@ class ChargingEngine:
 
     def _place_values(self, place: str, states: Mapping[str, State]) -> dict[str, Any]:
         """Helfer des Platzes, bei fehlendem oder ungültigem Helfer der EVMS-Ersatzwert; Freigabe nie ersetzt."""
-        entities = _place_entities(place)
+        entities = place_entities(place)
         fallback = self.store.place_fallbacks().get(place, {})
 
         def read(name: str) -> State:
@@ -400,7 +425,7 @@ class ChargingEngine:
         return values
 
 
-def _place_entities(place: str) -> dict[str, str]:
+def place_entities(place: str) -> dict[str, str]:
     return {"ladeplan": f"input_select.evms_{place}_ladeplan",
             "prioritat": f"input_number.evms_{place}_prioritat",
             "min_technisch_w": f"input_number.evms_{place}_min_technisch_w",

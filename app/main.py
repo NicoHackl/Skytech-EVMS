@@ -18,7 +18,7 @@ from typing import Any
 
 from aiohttp import web
 
-from charging import ChargingEngine, PROVIDER_ENTITY, scan_window
+from charging import ChargingEngine, PROVIDER_ENTITY, place_entities, scan_window
 from ha_link import HaLink
 from store import NotFound, Store, StoreError
 from supervisor_client import HaUnavailable, SupervisorClient, evms_charge_points
@@ -148,6 +148,28 @@ class EvmsApp:
         self._changed()
         return json_response(saved, 200 if vehicle_id else 201)
 
+    async def handle_setup(self, request: web.Request) -> web.Response:
+        """Ersteinrichtung eines Fahrzeugs: Merkmal, Platz, Helfer oder Ersatzwerte (Prüfliste)."""
+        vehicle = self.store.vehicle(request.match_info["vehicle_id"])
+        if vehicle is None:
+            return error_response("Fahrzeug nicht gefunden.", 404)
+        features = [f for f in self.store.features() if f["fahrzeug_id"] == vehicle["fahrzeug_id"]]
+        place = self.store.current_place(vehicle["fahrzeug_id"])
+        target = place or self.store.next_free_place()
+        fallback = self.store.place_fallbacks().get(target) or {}
+        helpers: dict[str, bool | None] = {}
+        for name, entity in place_entities(target).items():
+            try:
+                helpers[name] = await self.supervisor.state(entity) is not None if self.supervisor.available else None
+            except HaUnavailable:
+                helpers[name] = None
+        return json_response({"fahrzeug_id": vehicle["fahrzeug_id"], "platz": place, "platz_vorschlag": target,
+                              "merkmale": len(features), "helfer": helpers,
+                              "helfer_ids": place_entities(target),
+                              "ersatz": {key: fallback.get(key) for key in
+                                         ("ladeplan", "prioritat", "min_technisch_w", "max_technisch_w")},
+                              "yaml": helper_yaml(target)})
+
     async def handle_features(self, _request: web.Request) -> web.Response:
         return json_response({"merkmale": self.store.features()})
 
@@ -165,7 +187,7 @@ class EvmsApp:
     async def handle_places(self, _request: web.Request) -> web.Response:
         fallbacks = self.store.place_fallbacks()
         places = [{**place, "ersatz": fallbacks.get(place["platz"])} for place in self.store.places()]
-        return json_response({"plaetze": places})
+        return json_response({"plaetze": places, "vorschlag": self.store.next_free_place()})
 
     async def handle_assign_place(self, request: web.Request) -> web.Response:
         try:
@@ -250,6 +272,7 @@ class EvmsApp:
         app.router.add_get("/api/fahrzeuge", self.handle_vehicles)
         app.router.add_post("/api/fahrzeuge", self.handle_save_vehicle)
         app.router.add_put("/api/fahrzeuge/{vehicle_id}", self.handle_save_vehicle)
+        app.router.add_get("/api/fahrzeuge/{vehicle_id}/einrichtung", self.handle_setup)
         app.router.add_get("/api/merkmale", self.handle_features)
         app.router.add_post("/api/merkmale", self.handle_save_feature)
         app.router.add_put("/api/merkmale/{feature_id}", self.handle_save_feature)
@@ -266,8 +289,42 @@ class EvmsApp:
         return app
 
 
+def helper_yaml(place: str) -> str:
+    """HA-Helfer eines Fahrzeugplatzes zum Einfügen in configuration.yaml (Betreiber legt sie an)."""
+    title = f"Fahrzeugplatz {place}"
+    return f"""input_select:
+  evms_{place}_ladeplan:
+    name: "{title} Ladeplan"
+    options: ["Überschuss", "Schnell"]
+input_number:
+  evms_{place}_prioritat:
+    name: "{title} Priorität"
+    min: 1
+    max: 100
+    step: 1
+    mode: box
+  evms_{place}_min_technisch_w:
+    name: "{title} technisches Minimum"
+    min: 0
+    max: 22000
+    step: 100
+    unit_of_measurement: W
+    mode: box
+  evms_{place}_max_technisch_w:
+    name: "{title} technisches Maximum"
+    min: 0
+    max: 22000
+    step: 100
+    unit_of_measurement: W
+    mode: box
+input_boolean:
+  evms_{place}_freigabe:
+    name: "{title} Ladefreigabe"
+"""
+
+
 def provider_connectors(attributes: dict[str, Any] | None) -> list[dict[str, Any]]:
-    """Anschlüsse des Providers aus `<a>_befehlsweg` (Vertrag EVMS–Provider 0.5)."""
+    """Anschlüsse des Providers aus `<a>_befehlsweg` (Vertrag EVMS–Provider 0.6)."""
     result = []
     for key, value in sorted((attributes or {}).items()):
         if key.endswith("_befehlsweg") and isinstance(value, str):

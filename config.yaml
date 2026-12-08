@@ -8,7 +8,7 @@ description: >-
   Optionen: insight_host (auto = installiertes Add-on Skytech Data Insight),
   insight_port, insight_password (in Data Insight unter „Zugänge“ → EVMS erzeugen),
   rfid_fenster_s (Kartenfenster vor dem Anstecken).
-version: "0.2.0"
+version: "0.3.0"
 slug: "skytech_evms"
 url: "https://github.com/nicohackl/Skytech-EVMS"
 init: false

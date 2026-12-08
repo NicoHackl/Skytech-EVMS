@@ -1,11 +1,12 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { api, ApiError } from '../api'
 import { Icon } from './Icon'
 import { Field } from './Layout'
 import { useToast } from './Toast'
 import type { Fahrzeug, FahrzeugEntwurf } from '../types'
 
-/* Anlegen und Bearbeiten eines Fahrzeugs. Nur der Name ist Pflicht. */
+/* Anlegen und Bearbeiten eines Fahrzeugs. Nur der Name ist Pflicht. Beim Anlegen wird der
+   nächste freie Fahrzeugplatz vorgeschlagen; danach öffnet sich die Einrichtungsprüfung. */
 
 const leer: FahrzeugEntwurf = {
   name: '', kennzeichen: null, kapazitaet_kwh: null, hersteller_modell: null, icon: null, farbe: null, archiviert: false,
@@ -13,19 +14,32 @@ const leer: FahrzeugEntwurf = {
 
 const text = (value: string) => (value.trim() ? value : null)
 
-export function FahrzeugForm({ fahrzeug, onDone }: { fahrzeug: Fahrzeug | null; onDone: () => void }) {
+export function FahrzeugForm({ fahrzeug, onDone }: { fahrzeug: Fahrzeug | null; onDone: (neu?: Fahrzeug) => void }) {
   const [entwurf, setEntwurf] = useState<FahrzeugEntwurf>(fahrzeug ? { ...fahrzeug } : leer)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [saving, setSaving] = useState(false)
   const { toast } = useToast()
+  const [platz, setPlatz] = useState('')
+  useEffect(() => {
+    if (!fahrzeug) api.platzVorschlag().then(setPlatz).catch(() => setPlatz(''))
+  }, [fahrzeug])
   const patch = (partial: Partial<FahrzeugEntwurf>) => setEntwurf((current) => ({ ...current, ...partial }))
 
   const save = async () => {
     setSaving(true)
     try {
-      await api.fahrzeugSpeichern(fahrzeug?.fahrzeug_id ?? null, entwurf)
+      const saved = await api.fahrzeugSpeichern(fahrzeug?.fahrzeug_id ?? null, entwurf)
+      if (!fahrzeug && platz.trim()) {
+        try {
+          await api.platzZuordnen({ platz: platz.trim(), fahrzeug_id: saved.fahrzeug_id })
+        } catch (cause) {
+          toast(`Fahrzeug gespeichert, Platz nicht zugeordnet: ${(cause as Error).message}`, 'err')
+          onDone(saved)
+          return
+        }
+      }
       toast(`„${entwurf.name}" gespeichert.`)
-      onDone()
+      onDone(fahrzeug ? undefined : saved)
     } catch (error) {
       setErrors((error as ApiError).fieldErrors ?? {})
       toast((error as Error).message, 'err')
@@ -42,6 +56,11 @@ export function FahrzeugForm({ fahrzeug, onDone }: { fahrzeug: Fahrzeug | null; 
           <Field label="Name" required error={errors.name} hint="Anzeigename, z. B. VW ID7 Nico">
             <input value={entwurf.name} onChange={(e) => patch({ name: e.target.value })} />
           </Field>
+          {!fahrzeug ? (
+            <Field label="Fahrzeugplatz" hint="Stabile ID für die Helfer, z. B. fahrzeug1. Leer = ohne Platz, lädt wie ein Gast">
+              <input value={platz} onChange={(e) => setPlatz(e.target.value)} />
+            </Field>
+          ) : null}
           <Field label="Kennzeichen" error={errors.kennzeichen}>
             <input value={entwurf.kennzeichen ?? ''} onChange={(e) => patch({ kennzeichen: text(e.target.value) })} />
           </Field>
@@ -67,7 +86,7 @@ export function FahrzeugForm({ fahrzeug, onDone }: { fahrzeug: Fahrzeug | null; 
           ) : null}
         </div>
         <div className="inline-actions card-actions">
-          <button type="button" className="btn btn-ghost" onClick={onDone}>Abbrechen</button>
+          <button type="button" className="btn btn-ghost" onClick={() => onDone()}>Abbrechen</button>
           <button type="button" className="btn btn-primary" disabled={saving} onClick={() => void save()}>
             <Icon name="check" size={16} />{saving ? 'Speichern…' : 'Speichern'}
           </button>
