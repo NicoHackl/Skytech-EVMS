@@ -1,5 +1,10 @@
 # Changelog
 
+## Dokumentation — 08.12.2026 (kein Zwischenstopp)
+
+- Watt-Ladeprotokoll 1, Pflicht 4: Empfänger mit eigenem Helfer nehmen den Betrag aus dem Helfer; `ladeziele` bestätigt Weg und Zuordnung. Kein kurzer Stopp mehr, wenn das HEMS das Budget ändert (wie beim Battery-Provider).
+- Vertrag EVMS-Provider 0.5: Der Provider lädt mit dem kleineren von EVMS- und HEMS-Budget, statt zu stoppen. Für P5b heißt das: EVMS gibt das HEMS-Budget aus dem Helfer weiter; ein kurz höherer Wert vor dem HEMS-Commit wird gedeckelt.
+
 ## Dokumentation — 07.12.2026 (Ampere-Weg entfernt, P5b-Entscheidungen)
 
 - Watt-Ladeprotokoll: Den Ampere-Weg gibt es nicht mehr (HEMS D-074, Provider D-009); Plan P4 in Software fertig.
