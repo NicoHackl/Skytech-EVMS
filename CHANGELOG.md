@@ -3,7 +3,7 @@
 ## Dokumentation — 08.12.2026 (kein Zwischenstopp)
 
 - Watt-Ladeprotokoll 1, Pflicht 4: Empfänger mit eigenem Helfer nehmen den Betrag aus dem Helfer; `ladeziele` bestätigt Weg und Zuordnung. Kein kurzer Stopp mehr, wenn das HEMS das Budget ändert (wie beim Battery-Provider).
-- Vertrag EVMS-Provider 0.5: Der Provider lädt mit dem kleineren von EVMS- und HEMS-Budget, statt zu stoppen. Für P5b heißt das: EVMS gibt das HEMS-Budget aus dem Helfer weiter; ein kurz höherer Wert vor dem HEMS-Commit wird gedeckelt.
+- Vertrag EVMS-Provider 0.5: Der Provider übernimmt das EVMS-Budget ohne Abgleich mit dem HEMS-Betrag. Das EVMS nimmt den Betrag aus dem HEMS-Helfer und darf ihn nur kürzen.
 
 ## Dokumentation — 07.12.2026 (Ampere-Weg entfernt, P5b-Entscheidungen)
 
