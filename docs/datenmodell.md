@@ -1,7 +1,7 @@
 # Fahrzeuge, Ladepunkte und Ladehistorie
 
-**Planungsstand 07.12.2026.** EVMS verwaltet die Zuordnungen. Die Langzeitablage
-mit Data Insight ist vorgesehen.
+**Stand 08.12.2026.** EVMS verwaltet die Zuordnungen und Ladevorgänge (Add-on 0.2.0); die
+Langzeitablage liegt in Data Insight.
 
 | Objekt | Beispiel | Bedeutung |
 |---|---|---|
@@ -67,4 +67,4 @@ Tages-, Monats- und Jahresgrenzen. Nach Abschluss hält Data Insight die Energie
 und Berliner Tag fest. Korrekturen nur im EVMS, jede als Revision; Aufbewahrung unbegrenzt.
 
 Tabellen, Funktionen und Sichten: [Vertrag EVMS–Data Insight 0.8](../contract/contract_evms_data_insight/contract_evms_data_insight.md#datenmodell-und-funktionen-08-data-insight-implementiert).
-Data-Insight-Seite implementiert (D-029); EVMS-Add-on folgt.
+Data-Insight-Seite implementiert (D-029); EVMS schreibt seit 0.2.0 auch Ladevorgänge.

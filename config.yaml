@@ -2,11 +2,13 @@ name: "Skytech EVMS"
 description: >-
   Fahrzeugverwaltung für Wallboxen im Skytech-Verbund: reale Fahrzeuge,
   Erkennungsmerkmale (RFID, Fahrzeugkennung) und Fahrzeugplätze werden hier
-  gepflegt und nach Skytech Data Insight übertragen. Die Kopplung an den
-  Wallbox-Provider (Ladevorgänge, Wattbudgets) folgt nach der Hardware-Abnahme.
+  gepflegt und nach Skytech Data Insight übertragen. Es vermittelt die
+  Wattbudgets des HEMS an den Wallbox-Provider, erkennt Fahrzeuge per RFID und
+  führt die Ladevorgänge (Hardware-Abnahme offen).
   Optionen: insight_host (auto = installiertes Add-on Skytech Data Insight),
-  insight_port, insight_password (in Data Insight unter „Zugänge“ → EVMS erzeugen).
-version: "0.1.0"
+  insight_port, insight_password (in Data Insight unter „Zugänge“ → EVMS erzeugen),
+  rfid_fenster_s (Kartenfenster vor dem Anstecken).
+version: "0.2.0"
 slug: "skytech_evms"
 url: "https://github.com/nicohackl/Skytech-EVMS"
 init: false
@@ -28,8 +30,10 @@ options:
   insight_host: auto
   insight_port: 5432
   insight_password: ""
+  rfid_fenster_s: 120
 schema:
   log_level: list(debug|info|warning|error)
   insight_host: str
   insight_port: port
   insight_password: password?
+  rfid_fenster_s: int(0,3600)

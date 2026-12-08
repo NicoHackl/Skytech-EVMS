@@ -28,6 +28,7 @@ export function Layout() {
           <NavLink to="/fahrzeuge" className={navClass}><Icon name="car" /><span>Fahrzeuge</span></NavLink>
           <NavLink to="/merkmale" className={navClass}><Icon name="chip" /><span>Erkennungsmerkmale</span></NavLink>
           <NavLink to="/plaetze" className={navClass}><Icon name="parking" /><span>Fahrzeugplätze</span></NavLink>
+          <NavLink to="/ladepunkte" className={navClass}><Icon name="evstation" /><span>Ladepunkte</span></NavLink>
           <div className="nav-label">Auswertung</div>
           <NavLink to="/auswertung" className={navClass}><Icon name="chart" /><span>Ladeenergie</span></NavLink>
         </nav>

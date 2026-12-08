@@ -1,5 +1,6 @@
 import type {
-  AddonInfo, Auswertung, Fahrzeug, FahrzeugEntwurf, Ladepunkt, Merkmal, MerkmalEntwurf, Platz, PlatzEintrag, Status,
+  AddonInfo, Auswertung, Fahrzeug, FahrzeugEntwurf, Ladepunkte, Merkmal, MerkmalEntwurf, Platz, PlatzEintrag,
+  PlatzErsatz, Status, Vorgang,
 } from './types'
 
 /* Einziger Ort mit fetch. Relative Pfade ohne führenden Schrägstrich, weil die
@@ -43,5 +44,12 @@ export const api = {
   platzZuordnen: (eintrag: { platz: string; fahrzeug_id: string | null }) =>
     request<PlatzEintrag>('/plaetze', send('POST', eintrag)),
   auswertung: (monat: string) => request<Auswertung>(`/auswertung?monat=${encodeURIComponent(monat)}`),
-  ladepunkte: () => request<{ ladepunkte: Ladepunkt[]; hems_erreichbar: boolean }>('/ladepunkte'),
+  ladepunkte: () => request<Ladepunkte>('/ladepunkte'),
+  verknuepfen: (prefix: string, anschluss: string | null) =>
+    request<{ prefix: string; anschluss: string | null }>(`/ladepunkte/${encodeURIComponent(prefix)}`, send('PUT', { anschluss })),
+  ersatzSpeichern: (platz: string, ersatz: PlatzErsatz) =>
+    request<PlatzErsatz & { platz: string }>(`/plaetze/${encodeURIComponent(platz)}/ersatz`, send('PUT', ersatz)),
+  vorgaenge: () => request<{ vorgaenge: Vorgang[] }>('/vorgaenge').then((b) => b.vorgaenge),
+  vorgangKorrigieren: (id: string, fahrzeug_id: string | null, korrektur_grund: string) =>
+    request<Vorgang>(`/vorgaenge/${encodeURIComponent(id)}`, send('PUT', { fahrzeug_id, korrektur_grund })),
 }

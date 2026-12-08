@@ -1,8 +1,9 @@
-"""Skytech EVMS – Add-on-Dienst (P5a, ohne Provider-Kopplung).
+"""Skytech EVMS – Add-on-Dienst.
 
-Verwaltet Fahrzeuge, Erkennungsmerkmale und Fahrzeugplätze lokal in /data und überträgt
-sie nach Data Insight (Vertrag contract_evms_data_insight 0.8). Ladevorgänge, Provider-
-Kopplung und sensor.evms_schnittstelle folgen mit der Hardware (EVMS-Plan P2/P4/P5b).
+Verwaltet Fahrzeuge, Erkennungsmerkmale, Fahrzeugplätze und Ladevorgänge lokal in /data und
+überträgt sie nach Data Insight (Vertrag contract_evms_data_insight 0.8). Seit P5b vermittelt es
+Wattbudgets zwischen HEMS-Ladepunkt und Provider-Anschluss (`charging.py`, `ha_link.py`) und
+veröffentlicht `sensor.evms_schnittstelle`.
 """
 
 from __future__ import annotations
@@ -17,8 +18,10 @@ from typing import Any
 
 from aiohttp import web
 
+from charging import ChargingEngine, PROVIDER_ENTITY, scan_window
+from ha_link import HaLink
 from store import NotFound, Store, StoreError
-from supervisor_client import SupervisorClient, evms_charge_points
+from supervisor_client import HaUnavailable, SupervisorClient, evms_charge_points
 from insight_client import InsightError
 from sync import InsightSync
 
@@ -43,6 +46,7 @@ def load_options(path: Path = OPTIONS_PATH) -> dict[str, Any]:
         "insight_host": str(raw.get("insight_host") or "auto"),
         "insight_port": port if isinstance(port, int) and 1 <= port <= 65535 else 5432,
         "insight_password": str(raw.get("insight_password") or ""),
+        "rfid_fenster_s": scan_window(raw.get("rfid_fenster_s", 120)),
     }
 
 
@@ -68,8 +72,11 @@ class EvmsApp:
             return await supervisor.insight_host() if host == "auto" else host
 
         self.sync = InsightSync(store, options["insight_password"], options["insight_port"], resolve_host)
+        self.engine = ChargingEngine(store, scan_window_s=options["rfid_fenster_s"])
+        self.link = HaLink(self.engine, supervisor)
         self._wakeup = asyncio.Event()
         self._task: asyncio.Task | None = None
+        self._link_task: asyncio.Task | None = None
 
     # ------------------------------------------------------------------
     # Hintergrund
@@ -86,10 +93,12 @@ class EvmsApp:
 
     async def _on_startup(self, _app: web.Application) -> None:
         self._task = asyncio.create_task(self._sync_loop(), name="insight-sync")
+        self._link_task = asyncio.create_task(self.link.run(), name="ladevermittlung")
 
     async def _on_cleanup(self, _app: web.Application) -> None:
-        if self._task:
-            self._task.cancel()
+        for task in (self._task, self._link_task):
+            if task:
+                task.cancel()
         await self.sync.close()
         await self.supervisor.close()
 
@@ -121,7 +130,8 @@ class EvmsApp:
             "datei_fehler": self.store.file_error,
             "anzahl": {"fahrzeuge": len(self.store.vehicles()), "merkmale": len(self.store.features()),
                        "plaetze": len(self.store.places())},
-            "provider_kopplung": False,
+            "provider_kopplung": bool(self.store.links()),
+            "home_assistant": self.link.reachable,
         })
 
     async def handle_vehicles(self, _request: web.Request) -> web.Response:
@@ -153,7 +163,9 @@ class EvmsApp:
         return json_response(saved, 200 if feature_id else 201)
 
     async def handle_places(self, _request: web.Request) -> web.Response:
-        return json_response({"plaetze": self.store.places()})
+        fallbacks = self.store.place_fallbacks()
+        places = [{**place, "ersatz": fallbacks.get(place["platz"])} for place in self.store.places()]
+        return json_response({"plaetze": places})
 
     async def handle_assign_place(self, request: web.Request) -> web.Response:
         try:
@@ -164,8 +176,53 @@ class EvmsApp:
         return json_response(saved, 201)
 
     async def handle_charge_points(self, _request: web.Request) -> web.Response:
+        """HEMS-Ladepunkte mit Anbindung EVMS, ihre Verknüpfung, der Live-Zustand und die Anschlüsse
+        des Providers mit Befehlsweg `evms`."""
         attributes = await self.supervisor.hems_interface()
-        return json_response({"ladepunkte": evms_charge_points(attributes), "hems_erreichbar": attributes is not None})
+        links = self.store.links()
+        live = {entry["prefix"]: entry for entry in self.engine.link_status()}
+        points = evms_charge_points(attributes)
+        known = {point["prefix"] for point in points}
+        points += [{"prefix": prefix, "ladeplan": None, "profil": None, "zugang": None, "leistung_w": None,
+                    "grund": None, "im_hems": False} for prefix in links if prefix not in known]
+        for point in points:
+            point.setdefault("im_hems", True)
+            point["anschluss"] = links.get(point["prefix"])
+            point["live"] = live.get(point["prefix"])
+        try:
+            provider = await self.supervisor.state(PROVIDER_ENTITY)
+        except HaUnavailable:
+            provider = None
+        return json_response({"ladepunkte": points, "hems_erreichbar": attributes is not None,
+                              "anschluesse": provider_connectors(provider[1] if provider else None),
+                              "provider_erreichbar": provider is not None})
+
+    async def handle_save_link(self, request: web.Request) -> web.Response:
+        try:
+            saved = self.store.save_link(request.match_info["prefix"], await self._body(request))
+        except StoreError as exc:
+            return error_response(str(exc), 422, exc.field_errors)
+        return json_response(saved)
+
+    async def handle_place_fallback(self, request: web.Request) -> web.Response:
+        try:
+            saved = self.store.save_place_fallback(request.match_info["platz"], await self._body(request))
+        except StoreError as exc:
+            return error_response(str(exc), 422, exc.field_errors)
+        return json_response(saved)
+
+    async def handle_sessions(self, _request: web.Request) -> web.Response:
+        return json_response({"vorgaenge": self.store.sessions()})
+
+    async def handle_correct_session(self, request: web.Request) -> web.Response:
+        try:
+            saved = self.store.correct_session(request.match_info["vorgang_id"], await self._body(request))
+        except StoreError as exc:
+            return error_response(str(exc), 422, exc.field_errors)
+        except NotFound:
+            return error_response("Ladevorgang nicht gefunden.", 404)
+        self._changed()
+        return json_response(saved)
 
     async def handle_summary(self, request: web.Request) -> web.Response:
         """Monatsauswertung (Berliner Monat `monat=JJJJ-MM`) aus Data Insight."""
@@ -198,11 +255,26 @@ class EvmsApp:
         app.router.add_put("/api/merkmale/{feature_id}", self.handle_save_feature)
         app.router.add_get("/api/plaetze", self.handle_places)
         app.router.add_post("/api/plaetze", self.handle_assign_place)
+        app.router.add_put("/api/plaetze/{platz}/ersatz", self.handle_place_fallback)
         app.router.add_get("/api/ladepunkte", self.handle_charge_points)
+        app.router.add_put("/api/ladepunkte/{prefix}", self.handle_save_link)
+        app.router.add_get("/api/vorgaenge", self.handle_sessions)
+        app.router.add_put("/api/vorgaenge/{vorgang_id}", self.handle_correct_session)
         app.router.add_get("/api/auswertung", self.handle_summary)
         if (STATIC_DIR / "assets").is_dir():
             app.router.add_static("/assets", STATIC_DIR / "assets")
         return app
+
+
+def provider_connectors(attributes: dict[str, Any] | None) -> list[dict[str, Any]]:
+    """Anschlüsse des Providers aus `<a>_befehlsweg` (Vertrag EVMS–Provider 0.5)."""
+    result = []
+    for key, value in sorted((attributes or {}).items()):
+        if key.endswith("_befehlsweg") and isinstance(value, str):
+            connector = key[: -len("_befehlsweg")]
+            result.append({"anschluss": connector, "befehlsweg": value,
+                           "verbunden": (attributes or {}).get(f"{connector}_verbunden")})
+    return result
 
 
 def main() -> None:

@@ -1,8 +1,8 @@
 """Supervisor- und Home-Assistant-Zugriff des EVMS.
 
-Nur lesend: eigene Add-on-Angaben (Sidebar-Fuß), installierte Add-ons (Data Insight finden)
-und den Zustand von `sensor.hems_schnittstelle` (Ladepunkte mit Anbindung EVMS). Token und
-Antworten erscheinen nie im Log.
+Liest eigene Add-on-Angaben (Sidebar-Fuß), installierte Add-ons (Data Insight finden) und
+HA-Zustände (Schnittstellen von HEMS und Provider, HEMS-Helfer, Fahrzeugplatz-Helfer). Schreibt
+genau eine Entität: `sensor.evms_schnittstelle` (P5b). Token und Antworten erscheinen nie im Log.
 """
 
 from __future__ import annotations
@@ -17,6 +17,10 @@ log = logging.getLogger(__name__)
 
 _SUPERVISOR_URL = os.environ.get("SUPERVISOR_URL", "http://supervisor")
 _TIMEOUT = aiohttp.ClientTimeout(total=10)
+
+
+class HaUnavailable(RuntimeError):
+    """Home Assistant nicht erreichbar; der Zyklus fällt aus."""
 
 
 class SupervisorClient:
@@ -65,6 +69,42 @@ class SupervisorClient:
         """Attribute von sensor.hems_schnittstelle über die HA-Core-API des Supervisors."""
         body = await self._get("/core/api/states/sensor.hems_schnittstelle")
         return (body or {}).get("attributes") if isinstance(body, dict) else None
+
+    async def state(self, entity_id: str) -> tuple[str, dict[str, Any]] | None:
+        """State und Attribute einer Entität; None, wenn sie fehlt oder HA nicht antwortet."""
+        if not self.available:
+            return None
+        session = self._open()
+        try:
+            async with session.get(f"{self._base}/core/api/states/{entity_id}", timeout=_TIMEOUT) as response:
+                if response.status == 404:
+                    return None
+                if response.status >= 400:
+                    raise HaUnavailable(f"HTTP {response.status}")
+                body = await response.json()
+        except (aiohttp.ClientError, TimeoutError, ValueError) as exc:
+            raise HaUnavailable(type(exc).__name__) from None
+        if not isinstance(body, dict):
+            return None
+        attributes = body.get("attributes")
+        return str(body.get("state")), attributes if isinstance(attributes, dict) else {}
+
+    async def set_state(self, entity_id: str, state: str, attributes: dict[str, Any]) -> None:
+        if not self.available:
+            raise HaUnavailable("kein Supervisor-Zugang")
+        session = self._open()
+        try:
+            async with session.post(f"{self._base}/core/api/states/{entity_id}", timeout=_TIMEOUT,
+                                    json={"state": state, "attributes": attributes}) as response:
+                if response.status >= 400:
+                    raise HaUnavailable(f"HTTP {response.status}")
+        except (aiohttp.ClientError, TimeoutError) as exc:
+            raise HaUnavailable(type(exc).__name__) from None
+
+    def _open(self) -> aiohttp.ClientSession:
+        if self._session is None or self._session.closed:
+            self._session = aiohttp.ClientSession(headers={"Authorization": f"Bearer {self._token}"})
+        return self._session
 
     async def close(self) -> None:
         if self._session is not None and not self._session.closed:

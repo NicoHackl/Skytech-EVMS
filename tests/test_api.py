@@ -43,7 +43,22 @@ def test_fahrzeug_merkmal_platz_ueber_api(tmp_path):
         assert status["postausgang"]["eintraege"] == 3 and status["insight"]["konfiguriert"] is False
         assert (await (await client.get("/api/addon")).json())["config_path"] is None
         ladepunkte = await (await client.get("/api/ladepunkte")).json()
-        assert ladepunkte == {"ladepunkte": [], "hems_erreichbar": False}
+        assert ladepunkte == {"ladepunkte": [], "hems_erreichbar": False, "anschluesse": [],
+                              "provider_erreichbar": False}
+        response = await client.put("/api/ladepunkte/wallbox", json={"anschluss": "goe_garage"})
+        assert response.status == 200
+        ladepunkte = await (await client.get("/api/ladepunkte")).json()
+        assert ladepunkte["ladepunkte"][0]["anschluss"] == "goe_garage"
+        assert ladepunkte["ladepunkte"][0]["im_hems"] is False
+        response = await client.put("/api/plaetze/fahrzeug1/ersatz", json={"ladeplan": "schnell", "prioritat": 2.5})
+        assert response.status == 422 and "prioritat" in (await response.json())["field_errors"]
+        response = await client.put("/api/plaetze/fahrzeug1/ersatz",
+                                    json={"ladeplan": "schnell", "prioritat": 2, "max_technisch_w": 7400})
+        assert response.status == 200
+        plaetze = (await (await client.get("/api/plaetze")).json())["plaetze"]
+        assert plaetze[0]["ersatz"]["max_technisch_w"] == 7400
+        assert (await (await client.get("/api/vorgaenge")).json()) == {"vorgaenge": []}
+        assert (await client.put("/api/vorgaenge/v_x", json={"korrektur_grund": "x"})).status == 404
     _run(tmp_path, scenario)
 
 

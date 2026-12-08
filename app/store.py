@@ -1,7 +1,8 @@
 """Lokale, führende Ablage des EVMS in /data (Vertrag contract_evms_data_insight 0.8, F-09).
 
-Fahrzeuge, Erkennungsmerkmale und Fahrzeugplätze liegen hier; Data Insight erhält eine
-Kopie. Jede Änderung erhöht die Revision des Objekts und landet im Postausgang, bis Data
+Fahrzeuge, Erkennungsmerkmale, Fahrzeugplätze, Ladevorgänge, die Verknüpfung der HEMS-Ladepunkte
+mit den Provider-Anschlüssen und die Ersatzwerte der Fahrzeugplätze liegen hier; Data Insight
+erhält eine Kopie der Fahrzeuge, Merkmale, Plätze und Vorgänge. Jede Änderung erhöht die Revision des Objekts und landet im Postausgang, bis Data
 Insight sie bestätigt. Der Postausgang hält bis 30 Tage; danach bleibt je Objekt nur die
 jüngste Revision (EVMS hält keine Energie, deshalb geht dabei nichts verloren).
 
@@ -25,6 +26,11 @@ STORE_FILENAME = "evms.json"
 OUTBOX_MAX_AGE = timedelta(days=30)
 OUTBOX_WARN_AGE = timedelta(days=25)
 MERKMAL_ARTEN = ("rfid", "fahrzeugkennung")
+LADEPLAENE = ("ueberschuss", "schnell")
+SEEN_SAVE_INTERVAL = timedelta(seconds=60)
+# Felder eines Vorgangs, die nach Data Insight gehen; alles andere bleibt lokal.
+SESSION_RECORD_KEYS = frozenset({"ladepunkt", "beginn", "ende", "zulassung", "fahrzeug_id", "merkmal_id",
+                                 "erkannt_ab", "korrektur_grund", "korrigiert_von"})
 _PLATZ_RE = re.compile(r"^[a-z0-9_]+$")
 _TEXT_MAX = 120
 
@@ -77,7 +83,8 @@ def _moment(value: Any, key: str, errors: dict[str, str]) -> datetime | None:
 
 
 def _empty() -> dict[str, Any]:
-    return {"fahrzeuge": {}, "merkmale": {}, "plaetze": [], "postausgang": []}
+    return {"fahrzeuge": {}, "merkmale": {}, "plaetze": [], "postausgang": [],
+            "ladepunkte": {}, "platz_ersatz": {}, "vorgaenge": {}, "laufend": {}}
 
 
 class Store:
@@ -120,6 +127,16 @@ class Store:
         except BaseException:
             Path(tmp).unlink(missing_ok=True)
             raise
+
+    def _number(self, body: dict[str, Any], key: str, errors: dict[str, str], low: float, high: float) -> float | None:
+        value = body.get(key)
+        if value is None:
+            return None
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) \
+                or not low <= value <= high:
+            errors[key] = f"Zahl von {low:g} bis {high:g} oder leer."
+            return None
+        return float(value)
 
     def _queue(self, entry: dict[str, Any]) -> None:
         self._data["postausgang"].append({**entry, "erstellt": _iso(self._clock())})
@@ -219,6 +236,17 @@ class Store:
         self._save()
         return self._public_feature(feature)
 
+    def feature_by_code(self, code: str) -> dict[str, Any] | None:
+        """RFID-Merkmal zu einer gelesenen Kennung (exakt, Länge und führende Nullen zählen)."""
+        for feature in self._data["merkmale"].values():
+            if feature.get("art") == "rfid" and feature.get("kennung") == code:
+                return copy.deepcopy(feature)
+        return None
+
+    def guest_card(self, code: str, name: str) -> dict[str, Any]:
+        """Unbekannte Karte als Gastkennung anlegen, damit Gastladungen je Karte auswertbar sind."""
+        return self.save_feature(None, {"art": "rfid", "name": name, "kennung": code})
+
     @staticmethod
     def _public_feature(feature: dict[str, Any]) -> dict[str, Any]:
         public = {key: value for key, value in feature.items() if key != "kennung"}
@@ -268,6 +296,170 @@ class Store:
         self._save()
         return entry
 
+    def current_place(self, vehicle_id: str) -> str | None:
+        """Platz, auf dem das Fahrzeug jetzt steht, sonst None."""
+        for place in self.places():
+            if place["fahrzeug_id"] == vehicle_id:
+                return place["platz"]
+        return None
+
+    def vehicle(self, vehicle_id: str | None) -> dict[str, Any] | None:
+        return copy.deepcopy(self._data["fahrzeuge"].get(vehicle_id)) if vehicle_id else None
+
+    def place_fallbacks(self) -> dict[str, dict[str, Any]]:
+        return copy.deepcopy(self._data["platz_ersatz"])
+
+    def save_place_fallback(self, place: str, body: Any) -> dict[str, Any]:
+        """Ersatzwerte eines Fahrzeugplatzes, falls dessen Helfer fehlen (P5b). Eine Freigabe wird nie ersetzt."""
+        if not isinstance(body, dict):
+            raise StoreError("Objekt erwartet.")
+        errors: dict[str, str] = {}
+        if not _PLATZ_RE.match(place or ""):
+            errors["platz"] = "Kleinbuchstaben, Ziffern und Unterstriche, z. B. fahrzeug1."
+        plan = body.get("ladeplan")
+        if plan is not None and plan not in LADEPLAENE:
+            errors["ladeplan"] = "ueberschuss, schnell oder leer."
+        values = {"ladeplan": plan if "ladeplan" not in errors else None,
+                  "prioritat": self._number(body, "prioritat", errors, 0, 1000),
+                  "min_technisch_w": self._number(body, "min_technisch_w", errors, 0, 50000),
+                  "max_technisch_w": self._number(body, "max_technisch_w", errors, 0, 50000)}
+        if values["prioritat"] is not None and not float(values["prioritat"]).is_integer():
+            errors["prioritat"] = "Ganze Zahl erwartet."
+        low, high = values["min_technisch_w"], values["max_technisch_w"]
+        if low is not None and high is not None and high and low > high:
+            errors["max_technisch_w"] = "Maximum unter dem Minimum."
+        if errors:
+            raise StoreError("Ersatzwerte ungültig.", errors)
+        if values["prioritat"] is not None:
+            values["prioritat"] = int(values["prioritat"])
+        self._data["platz_ersatz"][place] = values
+        self._save()
+        return {"platz": place, **values}
+
+    # ------------------------------------------------------------------
+    # Ladepunkte: HEMS-Präfix ↔ Provider-Anschluss
+    # ------------------------------------------------------------------
+
+    def links(self) -> dict[str, str]:
+        """HEMS-Präfix → Anschluss-Präfix im Provider."""
+        return {prefix: entry["anschluss"] for prefix, entry in self._data["ladepunkte"].items()}
+
+    def save_link(self, prefix: str, body: Any) -> dict[str, Any]:
+        if not isinstance(body, dict):
+            raise StoreError("Objekt erwartet.")
+        errors: dict[str, str] = {}
+        if not _PLATZ_RE.match(prefix or ""):
+            errors["prefix"] = "HEMS-Gerätename aus Kleinbuchstaben, Ziffern und Unterstrichen."
+        connector = body.get("anschluss")
+        if connector is not None and (not isinstance(connector, str) or not _PLATZ_RE.match(connector)):
+            errors["anschluss"] = "Anschluss-Präfix aus dem Provider, z. B. goe_garage."
+        elif connector is not None:
+            for other, entry in self._data["ladepunkte"].items():
+                if other != prefix and entry["anschluss"] == connector:
+                    errors["anschluss"] = f"Schon mit {other} verknüpft."
+        if errors:
+            raise StoreError("Verknüpfung ungültig.", errors)
+        if connector is None:
+            self._data["ladepunkte"].pop(prefix, None)
+        else:
+            self._data["ladepunkte"][prefix] = {"anschluss": connector}
+        self._save()
+        return {"prefix": prefix, "anschluss": connector}
+
+    # ------------------------------------------------------------------
+    # Ladevorgänge
+    # ------------------------------------------------------------------
+
+    def running(self, connector: str) -> dict[str, Any] | None:
+        """Laufender Vorgang eines Anschlusses (überlebt den Neustart, P5b Wiederanlauf)."""
+        return copy.deepcopy(self._data["laufend"].get(connector))
+
+    def start_session(self, connector: str, prefix: str, provider_assignment: str) -> dict[str, Any]:
+        now = _iso(self._clock())
+        session = {"vorgang_id": f"v_{secrets.token_hex(6)}", "anschluss": connector, "ladepunkt": prefix,
+                   "provider_zuordnung": provider_assignment, "beginn": now, "ende": None, "zulassung": None,
+                   "fahrzeug_id": None, "merkmal_id": None, "erkannt_ab": None, "zuletzt_gesehen": now,
+                   "revision": 0, "hinweis": None}
+        self._data["laufend"][connector] = session
+        self._save()
+        return copy.deepcopy(session)
+
+    def update_session(self, connector: str, **fields: Any) -> dict[str, Any]:
+        """Felder des laufenden Vorgangs ändern; ab der Zulassung geht jede Änderung nach Data Insight."""
+        session = self._data["laufend"][connector]
+        changed = {key: value for key, value in fields.items() if session.get(key) != value}
+        if not changed:
+            return copy.deepcopy(session)
+        session.update(changed)
+        if session["zulassung"] is not None and set(changed) & SESSION_RECORD_KEYS:
+            self._queue_session(session)
+        self._save()
+        return copy.deepcopy(session)
+
+    def seen(self, connector: str) -> None:
+        """Merkt, dass der Vorgang noch läuft; höchstens einmal je Minute in die Datei."""
+        session = self._data["laufend"].get(connector)
+        if session is None:
+            return
+        now = self._clock()
+        if now - datetime.fromisoformat(session["zuletzt_gesehen"]) >= SEEN_SAVE_INTERVAL:
+            session["zuletzt_gesehen"] = _iso(now)
+            self._save()
+
+    def end_session(self, connector: str, at: str | None = None) -> dict[str, Any] | None:
+        """Vorgang beenden (Abstecken); `at` = letzter gesicherter Zeitpunkt nach einem Neustart."""
+        session = self._data["laufend"].pop(connector, None)
+        if session is None:
+            return None
+        session["ende"] = at or _iso(self._clock())
+        if session["zulassung"] is not None:
+            self._queue_session(session)
+        else:
+            self._save()
+        return copy.deepcopy(session)
+
+    def _queue_session(self, session: dict[str, Any]) -> None:
+        session["revision"] += 1
+        record = {key: session[key] for key in ("ladepunkt", "beginn", "ende", "zulassung", "fahrzeug_id",
+                                                "merkmal_id", "erkannt_ab")}
+        for key in ("korrektur_grund", "korrigiert_von"):
+            if session.get(key):
+                record[key] = session[key]
+        self._data["vorgaenge"][session["vorgang_id"]] = {"vorgang_id": session["vorgang_id"],
+                                                          "revision": session["revision"], **record}
+        self._queue({"art": "vorgang", "id": session["vorgang_id"], "revision": session["revision"],
+                     "daten": record})
+        self._save()
+
+    def sessions(self, limit: int = 50) -> list[dict[str, Any]]:
+        """Übertragene Vorgänge, neueste zuerst."""
+        rows = sorted(self._data["vorgaenge"].values(), key=lambda v: v["beginn"], reverse=True)
+        return copy.deepcopy(rows[:limit])
+
+    def correct_session(self, session_id: str, body: Any) -> dict[str, Any]:
+        """Manuelle Umordnung eines Vorgangs, auch rückwirkend; jede Korrektur ist eine Revision."""
+        if not isinstance(body, dict):
+            raise StoreError("Objekt erwartet.")
+        record = self._data["vorgaenge"].get(session_id)
+        if record is None:
+            raise NotFound(session_id)
+        errors: dict[str, str] = {}
+        vehicle = body.get("fahrzeug_id")
+        if vehicle is not None and vehicle not in self._data["fahrzeuge"]:
+            errors["fahrzeug_id"] = "Unbekanntes Fahrzeug."
+        reason = _text(body, "korrektur_grund", errors, required=True)
+        if errors:
+            raise StoreError("Korrektur ungültig.", errors)
+        running = next((s for s in self._data["laufend"].values() if s["vorgang_id"] == session_id), None)
+        target = running if running is not None else dict(record)
+        if target.get("fahrzeug_id") == vehicle:
+            return copy.deepcopy(record)
+        target.update({"fahrzeug_id": vehicle, "korrektur_grund": reason, "korrigiert_von": "betreiber"})
+        if running is None:
+            target["revision"] = record["revision"]
+        self._queue_session(target)
+        return copy.deepcopy(self._data["vorgaenge"][session_id])
+
     # ------------------------------------------------------------------
     # Postausgang
     # ------------------------------------------------------------------
@@ -296,7 +488,7 @@ class Store:
             return 0
         latest: dict[tuple[str, str], int] = {}
         for index, entry in enumerate(entries):
-            if entry["art"] in ("fahrzeug", "merkmal"):
+            if entry["art"] in ("fahrzeug", "merkmal", "vorgang"):
                 latest[(entry["art"], entry["id"])] = index
         kept = [entry for index, entry in enumerate(entries)
                 if entry["art"] == "platz" or latest[(entry["art"], entry["id"])] == index]

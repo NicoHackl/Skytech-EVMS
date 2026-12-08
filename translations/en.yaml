@@ -15,3 +15,8 @@ configuration:
     description: >-
       Password of the database user "skytech_evms". Generate it in Data Insight on the
       "Access" page for "Skytech EVMS". Empty = no transfer; EVMS keeps running.
+  rfid_fenster_s:
+    name: RFID window before plug-in (s)
+    description: >-
+      A card read up to this many seconds before plugging in belongs to the charging session.
+      Default 120 s.

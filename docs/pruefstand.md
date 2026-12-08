@@ -20,3 +20,9 @@ Keine echte HA-Konfiguration gespeichert und keine Geräte angesteuert.
 
 Hardwaretests sind ausdrücklich offen: go-e noch nicht geliefert. EVMS-Laufzeit,
 Watt-Provider, RFID und Datenbankerweiterung sind in diesem Arbeitspaket nicht implementiert.
+
+## Nachtrag 08.12.2026 (P5b)
+
+EVMS 0.2.0: 35 Tests bestanden, 1 übersprungen ohne Datenbank; mit `EVMS_INSIGHT_TEST_DSN`
+auch der Abgleich inklusive Ladevorgängen gegen die migrierte Data-Insight-Datenbank. Ruff,
+Frontend-Build und Vertragsabgleich (13 Dateien) erfolgreich. Weiter ohne Hardware.

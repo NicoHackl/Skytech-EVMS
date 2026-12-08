@@ -61,6 +61,17 @@ def test_abgleich_gegen_data_insight(tmp_path):
         from datetime import date
         summary = await sync.month_summary(date(2026, 12, 1), date(2027, 1, 1))
         assert summary == {"fahrzeuge": [], "ladepunkte": [], "plaetze": [], "gaeste": []}
+        # Vorgang (P5b): Gast, später erkannt, dann abgesteckt – drei Revisionen.
+        store.start_session("goe_garage", "wallbox", "pz1")
+        store.update_session("goe_garage", zulassung="gast")
+        store.update_session("goe_garage", fahrzeug_id=vw, erkannt_ab="2026-12-08T10:10:00+00:00")
+        ended = store.end_session("goe_garage")
+        await sync.tick()
+        assert store.outbox() == [] and sync.status.verworfen == []
+        row = await (await admin.execute(
+            "SELECT ladepunkt, zulassung, fahrzeug_id, revision, ende IS NOT NULL FROM skytech.evms_vorgang "
+            "WHERE vorgang_id = %s", (ended["vorgang_id"],))).fetchone()
+        assert row == ("wallbox", "gast", vw, 3, True)
         await sync.close()
         await admin.close()
 

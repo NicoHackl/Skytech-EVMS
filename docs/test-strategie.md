@@ -5,7 +5,13 @@
 lokal, 1:1-Platzzuordnung, Postausgang mit Warnung nach 25 und Verdichtung nach 30 Tagen,
 unlesbare Datei sperrt Schreiben), Abgleich mit Data Insight (Reihenfolge, Ablehnung,
 Abbruch, Verbindungsfehler), HTTP-Schnittstelle und mit `EVMS_INSIGHT_TEST_DSN` den
-Abgleich gegen eine von Data Insight migrierte Datenbank. Softwaretests des HEMS liegen im
+Abgleich gegen eine von Data Insight migrierte Datenbank (auch Vorgänge mit Revisionen).
+`tests/test_charging.py` prüft die Ladevermittlung gegen einen simulierten Provider und ein
+simuliertes HEMS: Gast im freien Modus, Budget nur mit Lebenszeichen, Weg und Zuordnung,
+Rückmeldezähler, RFID im Fenster vor dem Anstecken, späte Erkennung, zweite Karte als Hinweis,
+unbekannte Karte, Ersatzwerte ohne Ersatz der Freigabe, Wiederanlauf mit und ohne gleiche
+Provider-Zuordnung, Umordnung. `tests/test_ha_link.py` prüft Veröffentlichung und
+Lebenszeichen gegen ein simuliertes Home Assistant. Softwaretests des HEMS liegen im
 HEMS-Repository.
 
 ## Vor Hardware
@@ -15,8 +21,8 @@ HEMS-Repository.
 - Neustart und Zuordnungswechsel entwerten alte Budgets.
 - Dynamische Grenzen gelten auch bei Rampen und Totband.
 - Schreibfehler und Notabschaltung veröffentlichen kein positives Budget.
-- Später: EVMS-Zuordnungen, konkurrierende Scans, Puffer, Wiederholungen, DB-Ausfälle,
-  Monats-/Jahresgrenzen und Zeitumstellung mit synthetischen Messwerten testen.
+- Noch offen: konkurrierende Scans an zwei Anschlüssen, Monats-/Jahresgrenzen und
+  Zeitumstellung mit synthetischen Messwerten.
 
 ## Abnahmebeispiele für den geplanten V1-Betrieb
 

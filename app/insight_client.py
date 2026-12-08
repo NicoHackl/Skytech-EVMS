@@ -83,6 +83,9 @@ class InsightClient:
             await self._fetchval("SELECT skytech.evms_platz_zuordnen(%s, %s, %s::timestamptz)",
                                  (daten["platz"], daten["fahrzeug_id"], daten["gueltig_ab"]))
             return "ok"
+        if kind == "vorgang":
+            return str(await self._fetchval("SELECT skytech.evms_vorgang_schreiben(%s, %s, %s)",
+                                            (entry["id"], entry["revision"], Jsonb(entry["daten"]))))
         raise InsightRejected(f"Unbekannte Art {kind!r}")
 
     async def month_summary(self, first_day: Any, next_month: Any) -> dict[str, list[dict[str, Any]]]:

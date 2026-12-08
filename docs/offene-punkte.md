@@ -1,6 +1,6 @@
 # Offene Punkte
 
-**Stand: 07.12.2026. Keine offene Frage gilt als stillschweigend entschieden.**
+**Stand: 08.12.2026. Keine offene Frage gilt als stillschweigend entschieden.**
 
 ## Bereits entschieden
 
@@ -68,7 +68,13 @@
   Betreiber an, fehlt einer, gilt ein im EVMS hinterlegter Ersatzwert je Platz (Freigabe nie
   ersetzt); nach einem EVMS-Neustart mit unveränderter Provider-Zuordnung und gestecktem
   Fahrzeug wird der Vorgang mit derselben Fahrzeugzuordnung fortgesetzt, an das HEMS geht
-  eine neue EVMS-`zuordnung_id` (Budget beginnt neu).
+  eine neue EVMS-`zuordnung_id` (Budget beginnt neu). Umgesetzt 08.12.2026 (Add-on 0.2.0).
+- Umsetzung P5b (08.12.2026), Annahmen zur Bestätigung: Ein Fahrzeug ohne Fahrzeugplatz lädt
+  nicht (Sperrgrund „Fahrzeug hat keinen Fahrzeugplatz“), weil die Fahrzeugfreigabe am Platz
+  hängt. Eine unbekannte RFID-Karte wird als Gastkennung „Gastkarte TT.MM.JJJJ hh:mm“ angelegt,
+  damit Gastladungen je Karte auswertbar sind. Ohne gemeldeten Zugang gilt „Nur bekannte
+  Fahrzeuge“. Ohne gestecktes Fahrzeug meldet EVMS keine Freigabe. Das Budget an den Provider
+  ist höchstens das wirksame Maximum.
 - Feldschema EVMS–Provider (07.12.2026): Watt-Ladeprotokoll 1 mit EVMS als Befehlsgeber,
   Anschluss über das Präfix im Provider, Budget in `sensor.evms_schnittstelle` → `anschluesse`.
   Umrechnung Watt → Strom/Phasen nach der HEMS-Regel als Standardwerte (Sperrzeit 300 s,

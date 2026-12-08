@@ -4,13 +4,13 @@ import { api } from '../api'
 import { Icon } from '../components/Icon'
 import { PageHeader } from '../components/Layout'
 import { fmtZeit } from '../format'
-import type { Ladepunkt, Status } from '../types'
+import type { Ladepunkte, Status } from '../types'
 
-/* Übersicht: Bestand, Abgleich mit Data Insight und Ladepunkte des HEMS. */
+/* Übersicht: Bestand, Abgleich mit Data Insight und Zustand der Ladepunkte. */
 
 export function Uebersicht() {
   const [status, setStatus] = useState<Status | null>(null)
-  const [punkte, setPunkte] = useState<{ ladepunkte: Ladepunkt[]; hems_erreichbar: boolean } | null>(null)
+  const [punkte, setPunkte] = useState<Ladepunkte | null>(null)
   const [error, setError] = useState('')
 
   const load = useCallback(async () => {
@@ -74,18 +74,23 @@ export function Uebersicht() {
             </div>
 
             <div className="card section-card">
-              <div className="card-head"><div><h2>Ladepunkte im HEMS</h2><div className="sub">Wallboxen mit Anbindung „Über EVMS“</div></div></div>
+              <div className="card-head"><div><h2>Ladepunkte</h2><div className="sub">Wallboxen mit Anbindung „Über EVMS“</div></div>
+                <div className="spacer" /><Link className="btn btn-ghost" to="/ladepunkte">Verwalten</Link></div>
               <div className="card-body">
                 {!punkte?.hems_erreichbar ? <p className="hint-box">HEMS-Schnittstelle nicht lesbar – läuft das Add-on Skytech HEMS?</p> : null}
                 {punkte?.hems_erreichbar && punkte.ladepunkte.length === 0
                   ? <p className="hint-box">Im HEMS ist noch keine Wallbox mit Anbindung „Über EVMS“ eingerichtet.</p> : null}
+                {status.home_assistant === false ? <p className="hint-box">Home Assistant antwortet nicht – die Ladevermittlung pausiert.</p> : null}
                 {punkte?.ladepunkte.map((punkt) => (
                   <div className="kv-row" key={punkt.prefix}>
                     <span className="k mono">{punkt.prefix}</span>
-                    <span className="v">{punkt.ladeplan ?? '–'} · {punkt.profil ?? '–'} · {punkt.leistung_w ?? 0} W</span>
+                    <span className="v">
+                      {!punkt.anschluss ? 'nicht verknüpft'
+                        : !punkt.live ? 'wartet'
+                          : `${punkt.live.zuordnung_art === 'fahrzeug' ? punkt.live.fahrzeug_name : punkt.live.zuordnung_art === 'gast' ? 'Gast' : 'kein Fahrzeug'} · ${punkt.live.budget_w} W`}
+                    </span>
                   </div>
                 ))}
-                <p className="hint-box">Die Kopplung an den Wallbox-Provider (Ladevorgänge, Wattbudgets, RFID) folgt nach der Hardware-Abnahme.</p>
               </div>
             </div>
           </>

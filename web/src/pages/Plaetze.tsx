@@ -4,10 +4,69 @@ import { Icon } from '../components/Icon'
 import { Field, PageHeader } from '../components/Layout'
 import { useToast } from '../components/Toast'
 import { fmtZeit } from '../format'
-import type { Fahrzeug, Platz } from '../types'
+import type { Fahrzeug, Platz, PlatzErsatz } from '../types'
 
 /* Fahrzeugplätze wie fahrzeug1: stabile IDs für Helfer (input_*.evms_fahrzeug1_*) und
-   Dashboards. Je Zeitraum genau ein reales Fahrzeug; ein Wechsel beginnt ab jetzt. */
+   Dashboards. Je Zeitraum genau ein reales Fahrzeug; ein Wechsel beginnt ab jetzt.
+   Ersatzwerte gelten, wenn ein Helfer des Platzes fehlt; die Freigabe wird nie ersetzt. */
+
+type ErsatzEntwurf = { ladeplan: string; prioritat: string; min_technisch_w: string; max_technisch_w: string }
+
+const entwurf = (ersatz: PlatzErsatz | null): ErsatzEntwurf => ({
+  ladeplan: ersatz?.ladeplan ?? '',
+  prioritat: ersatz?.prioritat == null ? '' : String(ersatz.prioritat),
+  min_technisch_w: ersatz?.min_technisch_w == null ? '' : String(ersatz.min_technisch_w),
+  max_technisch_w: ersatz?.max_technisch_w == null ? '' : String(ersatz.max_technisch_w),
+})
+
+const zahl = (text: string) => (text.trim() === '' ? null : Number(text.replace(',', '.')))
+
+function ErsatzForm({ platz, onSaved }: { platz: Platz; onSaved: () => Promise<void> }) {
+  const [form, setForm] = useState<ErsatzEntwurf>(entwurf(platz.ersatz))
+  const [errors, setErrors] = useState<Record<string, string>>({})
+  const [saving, setSaving] = useState(false)
+  const { toast } = useToast()
+  const set = (key: keyof ErsatzEntwurf) => (e: { target: { value: string } }) => setForm({ ...form, [key]: e.target.value })
+
+  const save = async () => {
+    setSaving(true)
+    try {
+      await api.ersatzSpeichern(platz.platz, {
+        ladeplan: form.ladeplan === '' ? null : form.ladeplan as PlatzErsatz['ladeplan'],
+        prioritat: zahl(form.prioritat), min_technisch_w: zahl(form.min_technisch_w), max_technisch_w: zahl(form.max_technisch_w),
+      })
+      toast(`Ersatzwerte für ${platz.platz} gespeichert.`)
+      setErrors({})
+      await onSaved()
+    } catch (cause) {
+      setErrors((cause as ApiError).fieldErrors ?? {})
+      toast((cause as Error).message, 'err')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  return (
+    <>
+      <div className="section-title">Ersatzwerte</div>
+      <p className="hint-box">Gelten, wenn ein Helfer <span className="mono">input_*.evms_{platz.platz}_*</span> fehlt oder ungültig ist.
+        Ohne Helfer und ohne Ersatzwert lädt das Fahrzeug nicht. Die Freigabe <span className="mono">input_boolean.evms_{platz.platz}_freigabe</span> hat nie einen Ersatz.</p>
+      <div className="form-grid">
+        <Field label="Ladeplan" error={errors.ladeplan}>
+          <select value={form.ladeplan} onChange={set('ladeplan')}>
+            <option value="">– kein Ersatz –</option><option value="ueberschuss">Überschuss</option><option value="schnell">Schnell</option>
+          </select>
+        </Field>
+        <Field label="Priorität" error={errors.prioritat} hint="Kleinere Zahl hat Vorrang"><input inputMode="numeric" value={form.prioritat} onChange={set('prioritat')} /></Field>
+        <Field label="Technisches Minimum (W)" error={errors.min_technisch_w} hint="0 = kein Minimum"><input inputMode="numeric" value={form.min_technisch_w} onChange={set('min_technisch_w')} /></Field>
+        <Field label="Technisches Maximum (W)" error={errors.max_technisch_w} hint="0 = keine Leistung"><input inputMode="numeric" value={form.max_technisch_w} onChange={set('max_technisch_w')} /></Field>
+      </div>
+      <div className="inline-actions card-actions">
+        <button type="button" className="btn btn-primary" disabled={saving} onClick={() => void save()}><Icon name="check" size={16} />{saving ? 'Speichern…' : 'Ersatzwerte speichern'}</button>
+      </div>
+    </>
+  )
+}
 
 export function Plaetze() {
   const [rows, setRows] = useState<Platz[] | null>(null)
@@ -67,6 +126,7 @@ export function Plaetze() {
               {row.verlauf.map((entry) => (
                 <div className="kv-row" key={entry.gueltig_ab}><span className="k">ab {fmtZeit(entry.gueltig_ab)}</span><span className="v">{name(entry.fahrzeug_id)}</span></div>
               ))}
+              <ErsatzForm platz={row} onSaved={load} />
             </div>
           </div>
         ))}

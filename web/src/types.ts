@@ -44,10 +44,35 @@ export interface PlatzEintrag {
   gueltig_ab: string
 }
 
+export interface PlatzErsatz {
+  ladeplan: 'ueberschuss' | 'schnell' | null
+  prioritat: number | null
+  min_technisch_w: number | null
+  max_technisch_w: number | null
+}
+
 export interface Platz {
   platz: string
   fahrzeug_id: string | null
   verlauf: PlatzEintrag[]
+  /** Ersatzwerte, falls Helfer des Platzes fehlen; die Freigabe wird nie ersetzt. */
+  ersatz: PlatzErsatz | null
+}
+
+/** Live-Zustand eines verknüpften Ladepunkts aus der Ladevermittlung. */
+export interface LadepunktLive {
+  verbunden: boolean | null
+  zuordnung_art: 'fahrzeug' | 'gast' | 'keine'
+  fahrzeug_name: string | null
+  fahrzeugplatz: string | null
+  freigabe: boolean
+  sperrgrund: string | null
+  budget_w: number
+  istleistung_w: number | null
+  vorgang_beginn: string | null
+  hinweis: string | null
+  hems_lebenszeichen: boolean
+  provider_ok: boolean
 }
 
 export interface Ladepunkt {
@@ -57,6 +82,35 @@ export interface Ladepunkt {
   zugang: string | null
   leistung_w: number | null
   grund: string | null
+  im_hems: boolean
+  anschluss: string | null
+  live: LadepunktLive | null
+}
+
+export interface Anschluss {
+  anschluss: string
+  befehlsweg: string
+  verbunden: boolean | null
+}
+
+export interface Ladepunkte {
+  ladepunkte: Ladepunkt[]
+  hems_erreichbar: boolean
+  anschluesse: Anschluss[]
+  provider_erreichbar: boolean
+}
+
+export interface Vorgang {
+  vorgang_id: string
+  revision: number
+  ladepunkt: string
+  beginn: string
+  ende: string | null
+  zulassung: 'fahrzeug' | 'gast'
+  fahrzeug_id: string | null
+  merkmal_id: string | null
+  erkannt_ab: string | null
+  korrektur_grund?: string
 }
 
 export interface AuswertungZeile {
@@ -92,4 +146,6 @@ export interface Status {
   datei_fehler: string | null
   anzahl: { fahrzeuge: number; merkmale: number; plaetze: number }
   provider_kopplung: boolean
+  /** null = noch kein Zyklus gelaufen (oder kein Supervisor). */
+  home_assistant: boolean | null
 }
