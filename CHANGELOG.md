@@ -4,7 +4,7 @@
 
 - Neu: **Seite „Ladepunkte“** – HEMS-Ladepunkt mit dem Anschluss im Wallbox-Provider verknüpfen, Live-Zustand (Fahrzeug, Budget, Ladeleistung, Sperrgrund) und die letzten Ladevorgänge; ein Vorgang lässt sich mit Grund einem anderen Fahrzeug zuordnen.
 - Neu: **Ladevermittlung.** Das EVMS veröffentlicht `sensor.evms_schnittstelle`: Rückmeldung je HEMS-Ladepunkt nach Watt-Ladeprotokoll 1 mit Zuordnungsart und Fahrzeugwerten, Budget je Anschluss für den Provider und ein Lebenszeichen. Das Budget kommt aus dem HEMS-Helfer und wird nie erhöht.
-- Neu: **Fahrzeugerkennung per RFID** (Karte bis 2 Minuten vor dem Anstecken, einstellbar mit `rfid_fenster_s`), Zulassung nach dem Zugang des Ladepunkts, Gastladung im freien Modus, späte Erkennung eines Gasts, Hinweis bei einer zweiten Karte. Unbekannte Karten werden als Gastkennung angelegt.
+- Neu: **Fahrzeugerkennung per RFID** (Karte bis 2 Minuten vor dem Anstecken, einstellbar mit `rfid_fenster_s`), Zulassung nach dem Zugang des Ladepunkts, Gastladung im freien Modus, späte Erkennung eines Gasts, Hinweis bei einer zweiten Karte. Unbekannte Karten werden ignoriert.
 - Neu: **Ersatzwerte je Fahrzeugplatz** (Ladeplan, Priorität, technisches Minimum und Maximum), wenn ein Helfer `input_*.evms_<platz>_*` fehlt. Die Freigabe hat nie einen Ersatz.
 - Neu: **Ladevorgänge** gehen als Revisionen nach Data Insight; nach einem Neustart wird ein laufender Vorgang mit gleichem Steckvorgang fortgesetzt, das Budget beginnt neu.
 - Verträge: HEMS–EVMS 0.14, EVMS–Provider 0.5, EVMS–Data Insight 0.8 und Watt-Ladeprotokoll 1 melden das EVMS als implementiert.

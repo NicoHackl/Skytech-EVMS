@@ -220,16 +220,15 @@ def test_zweite_karte_ergibt_nur_einen_hinweis(tmp_path):
     assert "Audi" in sim.engine.link_status()[0]["hinweis"]
 
 
-def test_unbekannte_karte_wird_gastkennung(tmp_path):
+def test_unbekannte_karte_wird_ignoriert(tmp_path):
     sim = Sim(tmp_path)
     sim.measure(verbunden=True)
     sim.step()
     sim.scan("s1", "0042")
-    sim.step()
+    out = sim.step()
     session = sim.store.running(A)
-    feature = sim.store.feature_by_code("0042")
-    assert feature and feature["fahrzeug_id"] is None and session["merkmal_id"] == feature["merkmal_id"]
-    assert session["fahrzeug_id"] is None
+    assert sim.store.feature_by_code("0042") is None and sim.store.features() == []
+    assert session["merkmal_id"] is None and out[f"{P}_zuordnung_art"] == "gast"
 
 
 def test_ersatzwerte_des_platzes_aber_nie_fuer_die_freigabe(tmp_path):

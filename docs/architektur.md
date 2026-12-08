@@ -22,7 +22,7 @@ Paar HEMS-Präfix ↔ Anschluss:
 - **Vorgang** vom Anstecken bis zum Abstecken, abgelegt in `/data/evms.json` (`laufend`),
   nach Data Insight ab der Zulassung als Revisionen (`evms_vorgang_schreiben`).
 - **Erkennung** über `<a>_rfid_scan` im Fenster `rfid_fenster_s` (Option, 120 s) vor dem
-  Anstecken bis zum Abstecken; unbekannte Karten werden als Gastkennung angelegt.
+  Anstecken bis zum Abstecken; unbekannte Karten werden ignoriert.
 - **Zulassung** nach dem Zugang des HEMS-Ladepunkts; **Rückmeldung** an das HEMS mit
   verrechneten Grenzen, Freigabe, Sperrgrund und Fahrzeugwerten; **Budget** an den Provider
   aus dem HEMS-Helfer (Watt-Ladeprotokoll 1, Pflicht 4), höchstens das wirksame Maximum.

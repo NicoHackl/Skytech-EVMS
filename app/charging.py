@@ -12,7 +12,7 @@ und EVMS–Provider 0.5. Je verknüpftem Paar (HEMS-Präfix `p`, Anschluss `a`) 
    (Entscheidung 07.12.2026), sonst endet er zum letzten gesicherten Zeitpunkt.
 3. **Erkennung** (F-02, F-14): RFID-Scans ab `rfid_fenster_s` vor dem Anstecken bis zum Abstecken.
    Eine Karte mit Fahrzeug ordnet zu; eine Karte ohne Fahrzeug ist eine Gastkennung; eine
-   unbekannte Karte wird als Gastkennung angelegt. Ist der Vorgang einem Fahrzeug zugeordnet,
+   unbekannte Karte wird ignoriert. Ist der Vorgang einem Fahrzeug zugeordnet,
    ergibt eine andere Fahrzeugkarte nur einen Hinweis.
 4. **Zulassung** nach dem Zugang des HEMS-Ladepunkts: Fahrzeug immer, Gast nur bei „Frei“.
 5. **Rückmeldung an das HEMS** je `p`: Felder des Protokolls, Grenzen mit denen des Fahrzeugplatzes
@@ -36,7 +36,6 @@ import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Callable, Mapping
-from zoneinfo import ZoneInfo
 
 from store import Store
 
@@ -53,7 +52,6 @@ DEFAULT_SCAN_WINDOW_S = 120
 SCAN_KEEP_S = 1800
 PLAN_OPTIONS = {"Überschuss": "ueberschuss", "Schnell": "schnell"}
 _INVALID_STATES = frozenset({"unknown", "unavailable"})
-_BERLIN = ZoneInfo("Europe/Berlin")
 
 State = tuple[str, Mapping[str, Any]] | None  # (State, Attribute) oder None = Entität fehlt
 
@@ -350,9 +348,9 @@ class ChargingEngine:
     def _apply_card(self, link: LinkState, session: dict[str, Any], code: str, access: Any) -> dict[str, Any]:
         feature = self.store.feature_by_code(code)
         if feature is None:
-            name = "Gastkarte " + self._wall().astimezone(_BERLIN).strftime("%d.%m.%Y %H:%M")
-            feature = self.store.guest_card(code, name)
-            log.info("EVMS [%s] unbekannte Karte als Gastkennung %s angelegt.", link.prefix, feature["merkmal_id"])
+            # Unbekannte Karten werden ignoriert (Entscheidung 08.12.2026); angelegt wird nur von Hand.
+            log.info("EVMS [%s] unbekannte Karte gelesen – ignoriert.", link.prefix)
+            return session
         vehicle = feature.get("fahrzeug_id")
         if session["fahrzeug_id"]:
             if vehicle and vehicle != session["fahrzeug_id"]:

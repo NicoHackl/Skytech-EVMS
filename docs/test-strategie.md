@@ -9,7 +9,7 @@ Abgleich gegen eine von Data Insight migrierte Datenbank (auch Vorgänge mit Rev
 `tests/test_charging.py` prüft die Ladevermittlung gegen einen simulierten Provider und ein
 simuliertes HEMS: Gast im freien Modus, Budget nur mit Lebenszeichen, Weg und Zuordnung,
 Rückmeldezähler, RFID im Fenster vor dem Anstecken, späte Erkennung, zweite Karte als Hinweis,
-unbekannte Karte, Ersatzwerte ohne Ersatz der Freigabe, Wiederanlauf mit und ohne gleiche
+unbekannte Karte wird ignoriert, Ersatzwerte ohne Ersatz der Freigabe, Wiederanlauf mit und ohne gleiche
 Provider-Zuordnung, Umordnung. `tests/test_ha_link.py` prüft Veröffentlichung und
 Lebenszeichen gegen ein simuliertes Home Assistant. Softwaretests des HEMS liegen im
 HEMS-Repository.

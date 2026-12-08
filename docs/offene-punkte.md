@@ -71,8 +71,8 @@
   eine neue EVMS-`zuordnung_id` (Budget beginnt neu). Umgesetzt 08.12.2026 (Add-on 0.2.0).
 - Umsetzung P5b (08.12.2026), Annahmen zur Bestätigung: Ein Fahrzeug ohne Fahrzeugplatz lädt
   nicht (Sperrgrund „Fahrzeug hat keinen Fahrzeugplatz“), weil die Fahrzeugfreigabe am Platz
-  hängt. Eine unbekannte RFID-Karte wird als Gastkennung „Gastkarte TT.MM.JJJJ hh:mm“ angelegt,
-  damit Gastladungen je Karte auswertbar sind. Ohne gemeldeten Zugang gilt „Nur bekannte
+  hängt. Eine unbekannte RFID-Karte wird ignoriert (entschieden 08.12.2026); Karten legt der
+  Betreiber von Hand an. Die UID im Provider-Attribut bleibt im HA-Verlauf (entschieden 08.12.2026). Ohne gemeldeten Zugang gilt „Nur bekannte
   Fahrzeuge“. Ohne gestecktes Fahrzeug meldet EVMS keine Freigabe. Das Budget an den Provider
   ist höchstens das wirksame Maximum.
 - Feldschema EVMS–Provider (07.12.2026): Watt-Ladeprotokoll 1 mit EVMS als Befehlsgeber,

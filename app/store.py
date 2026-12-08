@@ -243,10 +243,6 @@ class Store:
                 return copy.deepcopy(feature)
         return None
 
-    def guest_card(self, code: str, name: str) -> dict[str, Any]:
-        """Unbekannte Karte als Gastkennung anlegen, damit Gastladungen je Karte auswertbar sind."""
-        return self.save_feature(None, {"art": "rfid", "name": name, "kennung": code})
-
     @staticmethod
     def _public_feature(feature: dict[str, Any]) -> dict[str, Any]:
         public = {key: value for key, value in feature.items() if key != "kennung"}
