@@ -30,9 +30,24 @@ in [docs/umsetzungsplan.md](docs/umsetzungsplan.md) vor jeder Erweiterung lesen.
   Vor einer UI-Implementierung Frontend- und Designregeln aus SkytechHEMS übernehmen:
   Home-Assistant-Design, sichtbarer Hell-/Dunkel-Schalter, Design-Tokens,
   keine UI-/CSS-Bibliothek oder gestaltenden Inline-Styles.
-- Prüfung: `python3 scripts/check_contracts.py`, `pytest -q`, `ruff check app tests`, bei
-  Arbeit an `web/` zusätzlich `npm run build`; das Bundle in `app/static/` wird mit committet.
+- Prüfung: `bash scripts/check.sh` (Befehle siehe unten), bei Arbeit an `web/` zusätzlich
+  `npm run build`; das Bundle in `app/static/` wird mit committet.
   Vor jedem Commit müssen Tests und Linting fehlerfrei durchlaufen.
+
+## Befehle
+
+| Zweck | Befehl |
+|---|---|
+| Abhängigkeiten installieren | `python3.12 -m venv .venv && .venv/bin/pip install -q --only-binary=:all: -r requirements-dev.txt -r app/requirements.txt` |
+| Tests | `.venv/bin/pytest -q && python3 scripts/check_contracts.py` |
+| Linting / Formatierung | `.venv/bin/ruff check app tests` |
+| Build | `cd web && npm install && npm run build` (schreibt das Bundle nach `app/static/`) |
+
+Vor jedem Commit läuft `bash scripts/check.sh` fehlerfrei durch. Der Einstieg liest Installation,
+Linting und Tests aus dieser Tabelle; Skytech X prüft das Repo mit genau diesem Befehl. Python-Pakete
+landen ausschließlich in `.venv/`, nie systemweit; das Frontend (Build) gehört nicht zur Prüfung.
+`scripts/check_contracts.py` vergleicht die Vertragskopien mit den Nachbar-Repos im gemeinsamen
+Arbeitsordner und braucht sie daher neben diesem Repo.
 
 ## Einstieg
 

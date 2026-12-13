@@ -1,5 +1,7 @@
 # Teststrategie
 
+`bash scripts/check.sh` legt `.venv/` an und führt Linting, Tests und die Vertragsprüfung nach der
+Tabelle „Befehle“ in `AGENTS.md` aus — genau so prüft auch Skytech X.
 `python3 scripts/check_contracts.py` prüft die Vertragskopien im gemeinsamen Arbeitsordner.
 `pytest -q` prüft das Add-on: lokale Ablage (Pflichtfelder, Revisionen, RFID-Kennung bleibt
 lokal, 1:1-Platzzuordnung, Postausgang mit Warnung nach 25 und Verdichtung nach 30 Tagen,
