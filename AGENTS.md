@@ -39,7 +39,7 @@ in [docs/umsetzungsplan.md](docs/umsetzungsplan.md) vor jeder Erweiterung lesen.
 | Zweck | Befehl |
 |---|---|
 | Abhängigkeiten installieren | `python3.12 -m venv .venv && .venv/bin/pip install -q --only-binary=:all: -r requirements-dev.txt -r app/requirements.txt` |
-| Tests | `.venv/bin/pytest -q && python3 scripts/check_contracts.py` |
+| Tests | `.venv/bin/pytest -q` |
 | Linting / Formatierung | `.venv/bin/ruff check app tests` |
 | Build | `cd web && npm install && npm run build` (schreibt das Bundle nach `app/static/`) |
 
@@ -47,7 +47,8 @@ Vor jedem Commit läuft `bash scripts/check.sh` fehlerfrei durch. Der Einstieg l
 Linting und Tests aus dieser Tabelle; Skytech X prüft das Repo mit genau diesem Befehl. Python-Pakete
 landen ausschließlich in `.venv/`, nie systemweit; das Frontend (Build) gehört nicht zur Prüfung.
 `scripts/check_contracts.py` vergleicht die Vertragskopien mit den Nachbar-Repos im gemeinsamen
-Arbeitsordner und braucht sie daher neben diesem Repo.
+Arbeitsordner und braucht sie daher neben diesem Repo. Deshalb gehört sie nicht zu `scripts/check.sh`
+(Skytech X prüft jedes Repo einzeln); vor Vertragsänderungen von Hand mit `python3 scripts/check_contracts.py` ausführen.
 
 ## Einstieg
 
