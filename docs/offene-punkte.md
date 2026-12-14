@@ -1,6 +1,6 @@
 # Offene Punkte
 
-**Stand: 08.12.2026. Keine offene Frage gilt als stillschweigend entschieden.**
+**Stand: 14.12.2026. Keine offene Frage gilt als stillschweigend entschieden.**
 
 ## Bereits entschieden
 
@@ -96,6 +96,24 @@
 F-11 umfasst seit 06.12.2026 auch die Umrechnung Watt → Strom/Phasen und die
 Ermittlung der Istleistung. Beides liegt vollständig beim Wallbox-Provider; EVMS
 reicht nur Watt weiter. Teilfragen: [Provider-Plan](https://github.com/NicoHackl/Skytech-HEMS-Wallbox-Provider/blob/agent/main/docs/evms-plan.md).
+
+## Abweichungen zur Vorlage (Stand 14.12.2026)
+
+Seit dem 14.12.2026 ist das Repo an die Vorlage angebunden (`.skytech/vorlage.json`, Profile
+home-assistant, python und web). Die übernommenen Basisregeln in `AGENTS.md` verlangen Folgendes,
+das im Repo noch fehlt. Über jeden Punkt entscheidet Nico in einem eigenen Auftrag; bis dahin ist
+nichts davon stillschweigend festgelegt.
+
+- **Regel 1 (Git-Weg):** Es gibt keinen GitHub-Actions-Workflow (`.github/` fehlt) und keinen Branch
+  `dev/main`. Der Weg vom Arbeitsbranch `agent/main` nach `dev/main` und `main` ist offen.
+  `scripts/ci-fallback.sh` pusht nach `dev/main` und wird erst benutzt, wenn dieser Weg festgelegt ist.
+- **Regel 8 (Design-System):** Die Oberfläche nutzt `web/src/styles.css` statt unveränderter Kopien
+  von `tokens.css` und `components.css` aus der Vorlage mit projekteigenen Klassen in `app.css`.
+- **Regel 14 (Lizenz und Unterstützung):** `LICENSE` sowie die Abschnitte „Lizenz“ und „Unterstützen“
+  in `README.md` fehlen.
+- **Doku-Dateien:** Die Basisregeln verweisen auf `docs/git-workflow.md`, `docs/konfiguration.md`,
+  `docs/frontend.md`, `docs/design-system.md` und `docs/nutzertexte.md`. Keine davon gibt es im Repo;
+  die Verweise stehen in `AGENTS.md` deshalb ohne Link.
 
 ## Hardwareabhängige Fragen
 

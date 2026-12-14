@@ -1,5 +1,13 @@
 # Changelog
 
+## Dokumentation — 14.12.2026 (Vorlage angebunden)
+
+- Das Repo ist an die Vorlage (Git-Template) angebunden: `.skytech/vorlage.json` mit den Profilen home-assistant, python und web.
+- Neu aus der Vorlage: `CLAUDE.md` und `GEMINI.md` als Verweise auf `AGENTS.md` sowie `scripts/ci-fallback.sh` (Arbeitsbranch `agent/main`).
+- `AGENTS.md` enthält zusätzlich die Basisregeln, die Prüfung durch Skytech X und die Regeln der drei Profile; die bisherigen Regeln des Repos bleiben unverändert.
+- Was die Basisregeln verlangen und noch fehlt, steht unter „Abweichungen zur Vorlage“ in [docs/offene-punkte.md](docs/offene-punkte.md).
+- Keine Funktionsänderung am Add-on; die Version in `config.yaml` bleibt 0.3.0.
+
 ## 0.3.0 — 08.12.2026 (Erkennung und Ersteinrichtung)
 
 - Neu: **Geführte Ersteinrichtung** auf der Seite „Fahrzeuge“. Beim Anlegen wird der nächste freie Fahrzeugplatz vorgeschlagen; eine Prüfliste zeigt, ob Erkennungsmerkmal, Platz und die Helfer in Home Assistant (oder Ersatzwerte) vorhanden sind, und liefert die Helfer als YAML zum Kopieren.
