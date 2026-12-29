@@ -1,5 +1,9 @@
 # Changelog
 
+## Dokumentation — 29.12.2026 (Weg nach agent/main)
+
+- Skytech X prüft jeden Stand auf `dev/dev` und schiebt grüne nach `dev/main`; nach `agent/main` übernimmt sie nur der Repo-Besitzer. `scripts/ci-fallback.sh` entfällt. Keine Änderung am Add-on.
+
 ## Dokumentation — 14.12.2026 (Vorlage angebunden)
 
 - Das Repo ist an die Vorlage (Git-Template) angebunden: `.skytech/vorlage.json` mit den Profilen home-assistant, python und web.

@@ -26,19 +26,13 @@ Wenn `docs/` dieser Datei widerspricht, ist `docs/` falsch und wird korrigiert �
 
 ## Eiserne Regeln (nicht verhandelbar)
 
-1. **Git:** Commit und Push erfolgen ausschließlich im Arbeitsbranch `agent/main` — nie
+1. **Git:** Commit und Push erfolgen ausschließlich im Arbeitsbranch `dev/dev` — nie
    direkt auf `dev/main` oder `main`. Existiert der Branch weder lokal noch remote, wird er beim
    ersten Arbeitspaket neu angelegt, nicht auf einen anderen Branch ausgewichen. Nach jeder
-   abgeschlossenen Aufgabe wird committet und gepusht. Danach prüft die CI und führt bei grünen
-   Tests selbsttätig nach `dev/main` zusammen (nur in diese Richtung). Nach `main` geht
-   **ein** Pull Request von `dev/main`, den die CI selbsttätig öffnet und dem Repo-Besitzer zuweist
-   und den der User freigibt — nie ein Agent. Details:
+   abgeschlossenen Aufgabe wird committet und gepusht. Danach prüft Skytech X den Stand mit allen
+   Tests und schiebt ihn bei Grün selbst nach `dev/main`. Nach `main` kommt ein Stand nur durch den
+   Repo-Besitzer (Knopf in Skytech X oder Merge auf GitHub) — nie durch einen Agenten. Details:
    docs/git-workflow.md.
-   **Ausnahme bei Actions-Ausfall:** Nach erfolgreicher vollständiger lokaler Prüfung darf
-   [scripts/ci-fallback.sh](scripts/ci-fallback.sh) den veröffentlichten Arbeitsstand per
-   Fast-Forward nach `dev/main` übernehmen und den PR öffnen oder aktualisieren. Nur bei
-   Kontingentmangel oder bestätigter Actions-Störung, nie zum Umgehen roter Tests. Nach `main`
-   merged weiterhin nur der User. Ablauf: lokaler CI-Fallback.
 2. **Sprache Code:** Variablen, Funktionen, Klassen, Dateinamen **englisch**.
 3. **Sprache Text:** Kommentare, Commit-Messages, Log-Meldungen, UI-Texte, Labels und
    User-Hinweise **deutsch**.
@@ -76,7 +70,7 @@ Wenn `docs/` dieser Datei widerspricht, ist `docs/` falsch und wird korrigiert �
    dürfen intern abweichen; bei der Ausgabe an den User wird nach Berliner Zeit in dieses Format
    umgesetzt. Wie viel davon überhaupt angezeigt wird, regelt Regel 12 und
    docs/nutzertexte.md.
-10. **Designsprache:** Es gibt vier festgelegte, **einen Default gibt es nicht**, und geraten wird
+10. **Designsprache:** Es gibt fünf festgelegte, **einen Default gibt es nicht**, und geraten wird
     nie:
     - **FCR** (`data-design="fcr"`) — Vereinsfarben des FC Ruderting — für Aufgaben und Projekte
       mit Bezug zum **FC Ruderting**.
@@ -85,6 +79,10 @@ Wenn `docs/` dieser Datei widerspricht, ist `docs/` falsch und wird korrigiert �
       **Home Assistant**.
     - **Skytech** (`data-design="skytech"`) — Markenblau `#007ACC` (hell) / `#3AA0E8` (dunkel) —
       für Web-Oberflächen der **Skytech**-Projekte.
+    - **Skytech-X** (`data-design="skytech-x"`) — Blau des X-Zeichens `#18BCF2` mit Orange
+      `#F24E18` als einzelner Kontrastfarbe, grauer Grund wie die übrigen Sprachen, dazu die Form
+      der Oberfläche von Skytech X — für Web-Oberflächen, die wie **Skytech X** aussehen
+      sollen, wenn der User das so festlegt.
     - **Skytech iOS** (`skytech-ios`) — dieselbe Markenfarbe als natives SwiftUI-Theme, ohne
       `data-design` — für **iOS-Apps** der Skytech-Projekte.
 
@@ -121,10 +119,10 @@ Wenn `docs/` dieser Datei widerspricht, ist `docs/` falsch und wird korrigiert �
     Wurzelverzeichnis, und die `README.md` nennt sie im Abschnitt „Lizenz". Dieselbe `README.md`
     verlinkt im Abschnitt „Unterstützen" den BuyMeACoffee-Link. Fehlt eines von beidem, ist das
     Repo nicht fertig eingerichtet.
-15. **Lokal = CI:** Die Befehle in der Tabelle „Befehle" sind die **einzige** Definition der
-    Prüfung. Die CI führt exakt diese Befehle aus — keine zweite, abweichende Befehlsliste in
+15. **Lokal = Skytech X:** Die Befehle in der Tabelle „Befehle" sind die **einzige** Definition der
+    Prüfung. Skytech X führt genau diese Befehle aus — keine zweite, abweichende Befehlsliste in
     `.github/workflows/`. Vor jedem Push läuft die **vollständige** Prüfung lokal, nicht nur der
-    gerade betroffene Test. Ein roter CI-Lauf nach dem Push hat Vorrang vor jeder neuen Aufgabe
+    gerade betroffene Test. Eine rote Prüfung nach dem Push hat Vorrang vor jeder neuen Aufgabe
     und wird in der Reihenfolge behoben: Ursache finden, **lokal nachstellen**, beheben, erneut
     pushen. Details: [docs/test-strategie.md](docs/test-strategie.md).
 16. **Projektübergreifende Verträge:** Hat das Projekt eine Schnittstelle zu einem anderen Repo,
@@ -141,7 +139,8 @@ Wenn `docs/` dieser Datei widerspricht, ist `docs/` falsch und wird korrigiert �
 - Direkte Nutzeranweisungen haben Vorrang. Unklare Anforderungen erfragen und in
   [docs/offene-punkte.md](docs/offene-punkte.md) festhalten; keine offenen Entscheidungen still festlegen.
 - Codebezeichner und Dateinamen für Code englisch; Doku, Kommentare, UI und Commits deutsch.
-- Arbeitsbranch `agent/main`; nie direkt nach `main` committen oder mergen.
+- Der freigegebene Branch heißt hier `agent/main`: Wo die Basisregeln `main` nennen, ist er gemeint.
+  Arbeitsbranch ist `dev/dev`; nie direkt nach `agent/main` committen oder mergen.
   Abgeschlossene Arbeitspakete committen und auf den eingerichteten Remote pushen.
   Noch nicht festgelegte Remote-Sichtbarkeit vor der Veröffentlichung klären.
 - Deutsche Conventional Commits. Änderungen im selben Arbeitspaket dokumentieren.
@@ -171,6 +170,7 @@ Wenn `docs/` dieser Datei widerspricht, ist `docs/` falsch und wird korrigiert �
 
 - Python-Version, Abhängigkeiten und Prüfbefehle kommen aus der gebundenen Projektkonfiguration. Bestehende virtuelle Umgebung und festgelegten Prüfeinstieg verwenden; keine Paketinstallation aus Regeltexten ausführen.
 - Fehlerfälle und beobachtbare Zustandsübergänge mit den vorhandenen Testwerkzeugen prüfen; echte Anbieter-/Betriebsaufrufe von synthetischen Tests unterscheiden.
+- Ein Installationsbefehl mit eigenem venv legt die Umgebung mit --clear neu an (python3.12 -m venv --clear .venv && .venv/bin/pip install …). Ohne --clear scheitert er, wenn .venv aus einem früheren Lauf einem anderen Benutzer gehört, etwa nach einer lokalen Prüfung durch einen Agenten und der anschließenden Prüfung durch Skytech X.
 <!-- vorlage:profil:python:end -->
 
 <!-- vorlage:profil:web:start -->
@@ -178,6 +178,7 @@ Wenn `docs/` dieser Datei widerspricht, ist `docs/` falsch und wird korrigiert �
 
 - Die festgelegten Webtechnologien und das vorhandene Design-System weiterverwenden. Fachlogik und Berechtigungsentscheidungen bleiben bei der zuständigen Backendgrenze.
 - Echte Interaktionsregressionen verwenden, wenn Zustand oder Bedienverhalten betroffen sind. Statische Komponentenprüfungen nicht als Browserabnahme ausgeben.
+- Testskripte finden Testdateien per Muster, etwa vitest oder node --test ohne Dateiliste. Führt ein Skript Testdateien einzeln auf, gleicht ein eigener Test jede Testdatei des Projekts mit dem Skript ab und schlägt bei fehlenden Einträgen fehl. So bleibt keine neue oder vergessene Testdatei unbemerkt außen vor.
 - Hell-/Dunkelmodus, schmale Darstellung, Tastaturbedienung sowie Lade-/Fehler-/Leerzustände berücksichtigen. Fremde Inhalte nur über sichere Textdarstellung ausgeben.
 <!-- vorlage:profil:web:end -->
 
@@ -185,7 +186,7 @@ Wenn `docs/` dieser Datei widerspricht, ist `docs/` falsch und wird korrigiert �
 
 | Zweck | Befehl |
 |---|---|
-| Abhängigkeiten installieren | `python3.12 -m venv .venv && .venv/bin/pip install -q --only-binary=:all: -r requirements-dev.txt -r app/requirements.txt` |
+| Abhängigkeiten installieren | `python3.12 -m venv --clear .venv && .venv/bin/pip install -q --only-binary=:all: -r requirements-dev.txt -r app/requirements.txt` |
 | Tests | `.venv/bin/pytest -q` |
 | Linting / Formatierung | `.venv/bin/ruff check app tests` |
 | Build | `cd web && npm install && npm run build` (schreibt das Bundle nach `app/static/`) |
@@ -210,7 +211,8 @@ für alle Projekte, eigene Prüfskripte daneben werden nicht aufgerufen.
 - **Befehle nur in der Tabelle oben pflegen** — nicht im Skript, nicht in der Prüfung selbst.
 - **Nie systemweit installieren:** Python mit uv
   (`UV_PYTHON_DOWNLOADS=never uv sync --frozen --python 3.13`, danach `uv run --frozen …`) oder mit
-  eigenem venv (`python3.12 -m venv .venv && .venv/bin/pip install …`). `.venv/` steht in
+  eigenem venv (`python3.12 -m venv --clear .venv && .venv/bin/pip install …`; `--clear`, weil
+  eine `.venv` aus einem früheren Lauf einem anderen Benutzer gehören kann). `.venv/` steht in
   `.gitignore`. Den Interpreter liefert die Prüfumgebung; geladen wird keiner.
 <!-- vorlage:basis:pruefung:end -->
 
