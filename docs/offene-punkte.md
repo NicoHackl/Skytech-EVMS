@@ -104,9 +104,6 @@ home-assistant, python und web). Die übernommenen Basisregeln in `AGENTS.md` ve
 das im Repo noch fehlt. Über jeden Punkt entscheidet Nico in einem eigenen Auftrag; bis dahin ist
 nichts davon stillschweigend festgelegt.
 
-- **Regel 1 (Git-Weg):** Es gibt keinen GitHub-Actions-Workflow (`.github/` fehlt) und keinen Branch
-  `dev/main`. Der Weg vom Arbeitsbranch `agent/main` nach `dev/main` und `main` ist offen.
-  `scripts/ci-fallback.sh` pusht nach `dev/main` und wird erst benutzt, wenn dieser Weg festgelegt ist.
 - **Regel 8 (Design-System):** Die Oberfläche nutzt `web/src/styles.css` statt unveränderter Kopien
   von `tokens.css` und `components.css` aus der Vorlage mit projekteigenen Klassen in `app.css`.
 - **Regel 14 (Lizenz und Unterstützung):** `LICENSE` sowie die Abschnitte „Lizenz“ und „Unterstützen“
